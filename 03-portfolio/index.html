@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>林小满 · 产品设计师 / 前端开发者 — 个人作品集</title>
+<meta name="description" content="设计师、开发者与自由职业者个人作品集演示站，可替换为真实资料。">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;overflow-x:hidden;background:var(--bg);color:var(--text);transition:background .3s,color .3s}
+:root{--bg:#f7f8fc;--surface:#fff;--text:#172033;--muted:#5b657a;--line:#e3e8f2;--brand:#4f46e5;--brand2:#06b6d4;--shadow:0 12px 34px rgba(31,41,70,.12)}
+[data-theme=dark]{--bg:#0c1120;--surface:#151c30;--text:#eef2ff;--muted:#a9b4cf;--line:#273356;--shadow:0 12px 34px rgba(0,0,0,.35)}
+a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}
+.wrap{width:min(1120px,100% - 32px);margin:auto}
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.logo{font-weight:800;font-size:20px}.logo span{color:var(--brand)}
+.links{display:flex;gap:22px;align-items:center}.links a{color:var(--muted)}.links a:hover{color:var(--brand)}
+.iconbtn,.menubtn{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer}
+.menubtn{display:none}
+.hero{position:relative;overflow:hidden;padding:76px 0 64px}
+.hero:before{content:"";position:absolute;inset:-30%;background:radial-gradient(circle at 20% 30%,rgba(79,70,229,.35),transparent 34%),radial-gradient(circle at 82% 20%,rgba(6,182,212,.32),transparent 32%),radial-gradient(circle at 60% 90%,rgba(236,72,153,.22),transparent 30%);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(3%,2%) scale(1.06) rotate(2deg)}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.eyebrow{color:var(--brand);font-weight:700;letter-spacing:.12em}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.08;margin:12px 0}
+.role{font-size:clamp(20px,3vw,28px);font-weight:700}
+.lead{color:var(--muted);font-size:18px;max-width:620px}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:700;border:1px solid var(--line);background:var(--surface);cursor:pointer}
+.btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border:0}
+.social{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}.social a{border:1px solid var(--line);background:var(--surface);padding:7px 14px;border-radius:999px;color:var(--muted)}
+.avatarcard{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:28px;box-shadow:var(--shadow);text-align:center}
+.avatar{width:min(260px,72vw);height:auto}
+.demo{font-size:13px;color:var(--muted);border:1px dashed var(--line);border-radius:12px;padding:8px;margin-top:14px}
+section{padding:64px 0}h2{font-size:32px;margin:0 0 8px}.sub{color:var(--muted);margin-top:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+.tags{display:flex;flex-wrap:wrap;gap:9px}.tag{background:color-mix(in srgb,var(--brand) 12%,var(--surface));color:var(--brand);padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600}
+.timeline{list-style:none;padding:0;margin:0}.timeline li{padding:14px 0;border-bottom:1px solid var(--line)}.timeline li:last-child{border:0}.timeline b{display:block}.timeline span{color:var(--muted);font-size:14px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.filter{border:1px solid var(--line);background:var(--surface);color:var(--text);padding:9px 18px;border-radius:999px;cursor:pointer;font-weight:600}
+.filter.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.project{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:transform .25s,box-shadow .25s;animation:rise .6s both}
+.project:hover{transform:translateY(-6px)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.cover{height:170px;display:grid;place-items:center;color:#fff;font-size:44px;font-weight:800}
+.project .body{padding:20px}.project h3{margin:0 0 6px}.project p{color:var(--muted);margin:0 0 14px}
+.hidden{display:none!important}
+form{display:grid;gap:16px}label{font-weight:700}input,textarea{width:100%;margin-top:6px;padding:13px 15px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--text)}
+.err{color:#dc2626;font-size:14px;min-height:20px}.ok{color:#059669;font-weight:700}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted)}
+.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+#topBtn{position:fixed;right:18px;bottom:18px;z-index:60;border:0;border-radius:999px;padding:12px 16px;background:var(--brand);color:#fff;cursor:pointer;box-shadow:var(--shadow)}
+dialog{border:0;border-radius:24px;padding:0;width:min(720px,calc(100% - 28px));background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(5,10,25,.62);backdrop-filter:blur(4px)}
+.modal{padding:28px}.modal .cover{border-radius:16px;margin-bottom:18px}.close{float:right}
+@media(max-width:900px){.projects{grid-template-columns:repeat(2,1fr)}.hero .wrap,.grid2{grid-template-columns:1fr}}
+@media(max-width:640px){.projects{grid-template-columns:1fr}.menubtn{display:block}.links{display:none;position:absolute;top:64px;left:16px;right:16px;flex-direction:column;align-items:stretch;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}.links.open{display:flex}.hero{padding-top:44px}section{padding:44px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#home">林小满<span>.</span></a>
+<button class="menubtn" id="menuBtn" aria-label="打开菜单" aria-expanded="false">☰ 菜单</button>
+<nav class="links" id="navLinks">
+<a href="#about">关于我</a><a href="#works">作品</a><a href="#contact">联系我</a>
+<button class="iconbtn" id="themeBtn" type="button">🌙 深色</button>
+</nav></div></header>
+
+<main id="home">
+<div class="hero"><div class="wrap">
+<div>
+<div class="eyebrow">PORTFOLIO · 演示人物，可替换</div>
+<h1>你好，我是林小满</h1>
+<div class="role">产品设计师 / 前端开发者</div>
+<p class="lead">把复杂需求做成干净、好用、能落地的产品。专注品牌视觉、Web 界面与交互体验，服务创业团队与自由职业客户。</p>
+<div class="btns"><a class="btn primary" href="#works">查看作品</a><a class="btn" href="#contact">联系我</a></div>
+<div class="social"><a href="https://github.com" target="_blank" rel="noopener">GitHub</a><a href="https://dribbble.com" target="_blank" rel="noopener">Dribbble</a><a href="https://www.behance.net" target="_blank" rel="noopener">Behance</a><a href="mailto:hello@example.com">邮箱</a></div>
+</div>
+<div class="avatarcard">
+<svg class="avatar" viewBox="0 0 260 260" role="img" aria-label="原创头像插画"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs><circle cx="130" cy="130" r="118" fill="url(#g)" opacity=".16"/><circle cx="130" cy="104" r="52" fill="#f2c9a4"/><path d="M74 104c0-48 28-72 56-72s56 24 56 72c0 10-8 14-14 6-10-26-26-36-42-36s-32 10-42 36c-6 8-14 4-14-6z" fill="#26324d"/><circle cx="112" cy="106" r="5" fill="#26324d"/><circle cx="148" cy="106" r="5" fill="#26324d"/><path d="M114 128q16 12 32 0" stroke="#26324d" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M58 238c10-44 38-62 72-62s62 18 72 62z" fill="url(#g)"/><circle cx="198" cy="58" r="10" fill="#f59e0b"/><circle cx="52" cy="72" r="7" fill="#06b6d4"/></svg>
+<strong>林小满</strong><div class="demo">演示人物与经历，交付后替换为真实姓名、头像和链接即可。</div>
+</div></div></div>
+
+<section id="about"><div class="wrap">
+<h2>关于我</h2><p class="sub">设计与开发双栖，能从品牌、界面一路做到可上线的前端。</p>
+<div class="grid2">
+<div class="card"><h3>个人介绍</h3><p>6 年产品设计与前端经验，参与过电商、教育与 SaaS 产品。擅长把业务目标拆成清晰的信息架构，再用克制的视觉和顺滑交互呈现。工作方式透明：先原型、再视觉、后开发，每一步可预览。</p>
+<h3>技能标签</h3><div class="tags"><span class="tag">UI / UX</span><span class="tag">品牌视觉</span><span class="tag">HTML / CSS</span><span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">Vue</span><span class="tag">Node.js</span><span class="tag">Figma</span><span class="tag">动效设计</span><span class="tag">响应式</span></div></div>
+<div class="card"><h3>工作经历</h3><ul class="timeline">
+<li><b>高级产品设计师 · 云启科技（演示）</b><span>2022 — 至今 · 主导 SaaS 工作台改版</span></li>
+<li><b>前端开发工程师 · 星野互联（演示）</b><span>2020 — 2022 · 电商活动页与组件库</span></li>
+<li><b>自由职业设计师</b><span>2019 — 2020 · 品牌与官网定制</span></li></ul>
+<h3>教育背景</h3><ul class="timeline"><li><b>视觉传达设计 本科（演示）</b><span>2015 — 2019</span></li></ul></div>
+</div></div></section>
+
+<section id="works"><div class="wrap">
+<h2>精选作品</h2><p class="sub">点击任意卡片查看详情。以下为原创演示案例。</p>
+<div class="filters" id="filters">
+<button class="filter active" data-filter="all">全部</button>
+<button class="filter" data-filter="frontend">前端</button>
+<button class="filter" data-filter="design">设计</button>
+<button class="filter" data-filter="backend">后端</button>
+<button class="filter" data-filter="other">其他</button>
+</div>
+<div class="projects" id="projects"></div>
+<p id="empty" class="hidden">该分类暂无项目。</p>
+</div></section>
+
+<section id="contact"><div class="wrap">
+<h2>联系我</h2><p class="sub">填写后保存在本机浏览器，不会发送到服务器。</p>
+<div class="card"><form id="contactForm" novalidate>
+<div><label for="name">姓名</label><input id="name" autocomplete="name" placeholder="你的名字"><div class="err" id="nameErr"></div></div>
+<div><label for="email">邮箱</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"><div class="err" id="emailErr"></div></div>
+<div><label for="msg">留言内容</label><textarea id="msg" rows="5" placeholder="想做什么项目？预算和时间大概是？"></textarea><div class="err" id="msgErr"></div></div>
+<button class="btn primary" type="submit">发送留言</button>
+<div class="ok" id="formOk" role="status"></div>
+</form></div>
+</div></section>
+</main>
+
+<footer><div class="wrap foot">
+<div>© <span id="year"></span> 林小满（演示）· 保留所有权利</div>
+<div class="social" style="margin:0"><a href="https://github.com" target="_blank" rel="noopener">GitHub</a><a href="mailto:hello@example.com">邮箱</a></div>
+<a href="#home">返回顶部 ↑</a>
+</div></footer>
+<button id="topBtn" type="button" aria-label="返回顶部">↑ 顶部</button>
+
+<dialog id="dialog"><div class="modal">
+<button class="iconbtn close" id="closeBtn" type="button">关闭 ✕</button>
+<div class="cover" id="dCover"></div>
+<h2 id="dTitle"></h2><p id="dIntro"></p>
+<h3>项目背景</h3><p id="dBg"></p>
+<h3>我的职责</h3><p id="dRole"></p>
+<h3>技术栈</h3><div class="tags" id="dTags"></div>
+<p style="margin-top:20px"><a class="btn primary" id="dLink" href="#" target="_blank" rel="noopener">查看项目链接</a></p>
+</div></dialog>
+
+<script>
+const projects=[
+{id:1,cat:'frontend',catName:'前端',title:'云启工作台',intro:'SaaS 数据工作台，复杂表格也能一眼看清。',tags:['React','TypeScript','ECharts'],color:'linear-gradient(135deg,#4f46e5,#06b6d4)',icon:'▦',bg:'旧版工作台信息层级混乱，用户找不到核心指标。',role:'信息架构、视觉设计与前端开发，主导组件库落地。',link:'https://example.com'},
+{id:2,cat:'design',catName:'设计',title:'山外山茶品牌',intro:'新中式茶饮品牌视觉与包装系统。',tags:['品牌','包装','插画'],color:'linear-gradient(135deg,#059669,#a3e635)',icon:'茶',bg:'新品牌需要在货架上快速被记住，同时保持东方气质。',role:'品牌策略、Logo、包装与门店物料全案设计。',link:'https://example.com'},
+{id:3,cat:'backend',catName:'后端',title:'订单中台 API',intro:'高并发订单与库存接口服务。',tags:['Node.js','PostgreSQL','Redis'],color:'linear-gradient(135deg,#0f172a,#475569)',icon:'{}',bg:'促销期间订单峰值导致超卖与超时。',role:'接口设计、库存锁与限流，压测后稳定支撑峰值。',link:'https://example.com'},
+{id:4,cat:'frontend',catName:'前端',title:'旅行手账 H5',intro:'手机端行程记录与分享小工具。',tags:['Vue','PWA','地图'],color:'linear-gradient(135deg,#f59e0b,#ef4444)',icon:'✈',bg:'自由行用户需要在路上快速记录地点和照片。',role:'交互、视觉与前端开发，离线可用。',link:'https://example.com'},
+{id:5,cat:'design',catName:'设计',title:'音乐 App 改版',intro:'播放器界面与动效系统升级。',tags:['UI','动效','设计系统'],color:'linear-gradient(135deg,#7c3aed,#ec4899)',icon:'♪',bg:'旧版播放页功能堆叠，核心操作不突出。',role:'用户访谈、界面改版与动效规范。',link:'https://example.com'},
+{id:6,cat:'other',catName:'其他',title:'AI 提示词工坊',intro:'提示词模板库与一键复制工具。',tags:['产品','运营','AI'],color:'linear-gradient(135deg,#0891b2,#22c55e)',icon:'AI',bg:'创作者反复写相似提示词，效率低。',role:'产品策划、模板整理与增长运营。',link:'https://example.com'},
+{id:7,cat:'backend',catName:'后端',title:'图片处理服务',intro:'批量压缩、裁剪与格式转换服务。',tags:['Python','队列','对象存储'],color:'linear-gradient(135deg,#334155,#0ea5e9)',icon:'◧',bg:'运营每天手动处理上千张商品图。',role:'服务架构与异步任务流水线。',link:'https://example.com'},
+{id:8,cat:'frontend',catName:'前端',title:'校园二手市集',intro:'学生闲置发布与搜索网站。',tags:['JavaScript','响应式','搜索'],color:'linear-gradient(135deg,#16a34a,#84cc16)',icon:'集',bg:'校园闲置信息散落在群聊里，难搜索。',role:'前端开发与移动端适配。',link:'https://example.com'}
+];
+const box=document.getElementById('projects');
+function render(filter='all'){
+ const list=projects.filter(p=>filter==='all'||p.cat===filter);
+ box.innerHTML=list.map((p,i)=>`<article class="project" data-id="${p.id}" tabindex="0" style="animation-delay:${i*60}ms"><div class="cover" style="background:${p.color}">${p.icon}</div><div class="body"><span class="tag">${p.catName}</span><h3>${p.title}</h3><p>${p.intro}</p><div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div><p style="margin-top:14px"><a href="${p.link}" target="_blank" rel="noopener" onclick="event.stopPropagation()">详情链接 ↗</a></p></div></article>`).join('');
+ document.getElementById('empty').classList.toggle('hidden',list.length>0);
+ box.querySelectorAll('.project').forEach(el=>{
+   const open=()=>openProject(+el.dataset.id);
+   el.addEventListener('click',open);
+   el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+ });
+}
+render();
+document.getElementById('filters').addEventListener('click',e=>{
+ const b=e.target.closest('.filter');if(!b)return;
+ document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));
+ b.classList.add('active');render(b.dataset.filter);
+});
+const dialog=document.getElementById('dialog');
+function openProject(id){
+ const p=projects.find(x=>x.id===id);if(!p)return;
+ dCover.style.background=p.color;dCover.textContent=p.icon;
+ dTitle.textContent=p.title;dIntro.textContent=p.intro;
+ dBg.textContent=p.bg;dRole.textContent=p.role;
+ dTags.innerHTML=p.tags.map(t=>`<span class="tag">${t}</span>`).join('');
+ dLink.href=p.link;
+ if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');
+}
+closeBtn.onclick=()=>dialog.close();
+dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const themeBtn=document.getElementById('themeBtn');
+function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem('portfolio-theme',t);themeBtn.textContent=t==='dark'?'☀️ 浅色':'🌙 深色'}
+setTheme(localStorage.getItem('portfolio-theme')||'light');
+themeBtn.onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
+menuBtn.onclick=()=>{const o=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o)};
+navLinks.addEventListener('click',e=>{if(e.target.tagName==='A')navLinks.classList.remove('open')});
+topBtn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+year.textContent=new Date().getFullYear();
+document.getElementById('contactForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=document.getElementById('name').value.trim();
+ const email=document.getElementById('email').value.trim();
+ const msg=document.getElementById('msg').value.trim();
+ nameErr.textContent=name?'':'请填写姓名';
+ emailErr.textContent=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)?'':'请填写有效邮箱';
+ msgErr.textContent=msg.length>=5?'':'留言至少 5 个字';
+ formOk.textContent='';
+ if(nameErr.textContent||emailErr.textContent||msgErr.textContent)return;
+ const all=JSON.parse(localStorage.getItem('portfolio-messages')||'[]');
+ all.push({name,email,msg,at:new Date().toISOString()});
+ localStorage.setItem('portfolio-messages',JSON.stringify(all));
+ formOk.textContent='✅ 留言已保存到本机，谢谢！（演示站不会发送到服务器）';
+ e.target.reset();
+});
+</script>
+</body>
+</html>

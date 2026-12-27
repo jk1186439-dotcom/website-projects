@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>自媒体剪辑办公楼</title><meta name="description" content="自媒体剪辑办公楼 - Website-Projects">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#070b1d;color:#eef2ff;padding-bottom:86px}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}input,select,textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid #33406e;background:#0d1430;color:#fff;outline:none}input:focus,select:focus,textarea:focus{border-color:#ffd34d}
+.wrap{max-width:1180px;margin:auto;padding:18px 14px 30px}.top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;margin:4px 0 14px}
+h1{font-size:clamp(28px,5vw,46px);margin:0;letter-spacing:.02em}.sub{color:#aeb9dd;margin-top:7px;line-height:1.6}.tour{background:#ffd34d;color:#201600;font-weight:800;padding:12px 18px;border-radius:999px;white-space:nowrap;box-shadow:0 8px 24px #ffd34d33}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.stat,.card{background:linear-gradient(160deg,#141d42,#0c1230);border:1px solid #2b3868;border-radius:18px;padding:15px}.stat b{font-size:25px;display:block}.stat span{color:#9fabd4;font-size:13px}
+.scene{position:relative;overflow:hidden;border-radius:26px;border:1px solid #344579;background:radial-gradient(circle at 82% 8%,#fff8cf 0 28px,#ffe98a33 29px 58px,transparent 59px),radial-gradient(circle at 12% 18%,#fff 0 1px,transparent 2px),radial-gradient(circle at 35% 8%,#fff 0 1px,transparent 2px),radial-gradient(circle at 63% 22%,#fff 0 1px,transparent 2px),linear-gradient(#0a1236,#111a45 62%,#071026);padding:22px 14px 18px;box-shadow:0 24px 60px #0008}
+.building{max-width:900px;margin:auto;transition:transform .8s ease,filter .8s;transform-origin:center}.building.focus{transform:scale(1.035)}
+.floor{position:relative;min-height:122px;border:3px solid #5366a5;border-bottom:0;background:linear-gradient(180deg,#1b2758,#131c44);padding:12px 12px 12px 92px;overflow:hidden;transition:.45s}
+.floor:first-child{border-radius:22px 22px 0 0}.floor:last-child{border-bottom:3px solid #5366a5;border-radius:0 0 8px 8px}.floor.dim{opacity:.28;filter:saturate(.4)}.floor.active{box-shadow:inset 0 0 0 3px #ffd34d,0 0 34px #ffd34d55;z-index:2}
+.floor:before{content:"";position:absolute;inset:auto 0 18px 76px;height:34px;background:repeating-linear-gradient(90deg,#0a102c 0 72px,#27366f 72px 76px);border-top:5px solid #6d5a3c;opacity:.9}
+.floor:after{content:"🌿  🪴";position:absolute;right:14px;top:9px;font-size:20px;opacity:.9}.flabel{position:absolute;left:10px;top:12px;width:68px}.flabel b{font-size:22px;color:#ffd34d}.flabel span{display:block;color:#c6d0f5;font-size:12px;margin-top:3px;line-height:1.35}
+.people{position:relative;z-index:3;display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;min-height:92px;padding-left:8px}
+.person{position:relative;background:transparent;color:#fff;text-align:center;width:104px;padding:2px 2px 0;animation:walk var(--d,7s) ease-in-out infinite alternate}
+.person:hover .avatar{transform:translateY(-4px) scale(1.06)}.avatar{width:48px;height:48px;margin:auto;border-radius:50% 50% 46% 46%;display:grid;place-items:center;font-size:27px;background:var(--c);border:3px solid #fff3;box-shadow:0 8px 18px #0008;transition:.2s;animation:bob 1.1s ease-in-out infinite alternate}
+.body{width:34px;height:27px;margin:-3px auto 0;background:var(--c);border-radius:14px 14px 5px 5px;opacity:.92}.pname{font-weight:800;font-size:13px;text-shadow:0 2px 5px #000}.prole{font-size:11px;color:#d5ddff;text-shadow:0 2px 5px #000}.mini{height:5px;background:#ffffff2b;border-radius:99px;margin-top:4px;overflow:hidden}.mini i{display:block;height:100%;background:#ffd34d;border-radius:99px}
+@keyframes walk{from{transform:translateX(calc(var(--r,18px) * -1))}to{transform:translateX(var(--r,18px))}}@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+.ground{max-width:980px;margin:auto;text-align:center;font-size:25px;letter-spacing:18px;padding-top:8px}.hint{text-align:center;color:#aeb9dd;font-size:13px;margin-top:5px}
+.floors{display:flex;gap:8px;overflow:auto;padding:14px 2px 4px;scrollbar-width:none}.chip{flex:0 0 auto;background:#172250;color:#dbe4ff;padding:10px 15px;border-radius:999px;border:1px solid #344579;font-weight:700}.chip.on{background:#ffd34d;color:#201600;border-color:#ffd34d}
+.view{display:none}.view.on{display:block}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+h2{margin:22px 0 12px;font-size:24px}h3{margin:0 0 8px}.muted{color:#9fabd4;line-height:1.65}.bar{height:10px;background:#ffffff1c;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#57d9ff,#ffd34d);border-radius:99px;transition:.4s}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.badge{display:inline-block;padding:4px 9px;border-radius:999px;background:#24336d;color:#dbe4ff;font-size:12px;font-weight:700}.badge.warn{background:#5a3b08;color:#ffe2a0}.badge.ok{background:#0d4d38;color:#a7f3d0}
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.stage{text-align:center}.stage .num{width:42px;height:42px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;background:#ffd34d;color:#201600;font-weight:900}
+form.card{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}form.card textarea{grid-column:span 2;min-height:44px;resize:vertical}.primary{background:#ffd34d;color:#201600;font-weight:900;border-radius:12px;padding:11px 16px}.ghost{background:#223066;color:#fff;border-radius:10px;padding:8px 12px}.danger{background:#552038;color:#ffd7e4;border-radius:10px;padding:8px 12px}
+.list{display:grid;gap:10px}.item{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.empty{text-align:center;padding:34px 16px;color:#9fabd4;border:1px dashed #3a4b86;border-radius:18px}
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom));z-index:30;width:min(680px,calc(100% - 18px));display:grid;grid-template-columns:repeat(5,1fr);background:#0c1333ee;backdrop-filter:blur(14px);border:1px solid #3a4b86;border-radius:22px;padding:7px;box-shadow:0 18px 44px #000a}
+.tab{background:transparent;color:#aeb9dd;padding:9px 2px;border-radius:16px;font-size:13px;font-weight:800}.tab span{display:block;font-size:20px;margin-bottom:2px}.tab.on{background:#ffd34d;color:#201600}
+.sheetbg{position:fixed;inset:0;background:#02040dbb;z-index:50;display:none;align-items:flex-end;justify-content:center}.sheetbg.on{display:flex}.sheet{width:min(640px,100%);max-height:92vh;overflow:auto;background:#111a42;border:1px solid #43579b;border-radius:26px 26px 0 0;padding:22px;animation:up .28s ease}@keyframes up{from{transform:translateY(35px);opacity:0}}
+.sheet .bigava{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:40px;background:var(--c)}.sheet label{display:block;color:#aeb9dd;font-size:13px;margin:14px 0 6px}.sheetbtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:16px}.notice{background:#3d2c07;border:1px solid #8a6414;color:#ffe7ae;border-radius:16px;padding:13px 15px;line-height:1.65;margin:12px 0}
+.toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,20px);background:#fff;color:#111;padding:11px 16px;border-radius:999px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:80}.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.grid,.grid2,.pipe{grid-template-columns:1fr}.pipe{gap:8px}form.card{grid-template-columns:1fr 1fr}form.card textarea{grid-column:span 2}.floor{padding-left:72px;min-height:132px}.flabel{width:54px}.flabel b{font-size:18px}.person{width:82px}.people{gap:2px}.top{align-items:center}.tour{padding:10px 13px}.item{flex-direction:column}.actions{justify-content:flex-start}}
+@media(max-width:430px){form.card{grid-template-columns:1fr}form.card textarea{grid-column:span 1}.sheetbtns{grid-template-columns:1fr}.person{width:74px}.avatar{width:42px;height:42px;font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div><h1>🏢 自媒体剪辑办公楼</h1><div class="sub">Muse 是 CEO，9 名员工分工做内容。小人会在楼里走动，点任意员工查看和推进任务。</div></div><button class="tour" id="tourBtn">▶ 转一圈</button></header>
+<section class="stats" id="stats"></section>
+
+<main id="view-building" class="view on">
+ <section class="scene"><div class="building" id="building"></div><div class="ground">🌳 🚦 🌳</div><div class="hint">点楼层聚焦 · 点员工派活 · 数据保存在本机浏览器</div></section>
+ <nav class="floors" id="floorNav"></nav>
+ <div class="notice">⚖️ 版权提醒：发布时按平台要求标注 AI 生成/辅助；只用自己拍摄、已获授权或明确可商用的素材，不搬运他人成片。</div>
+ <h2>员工花名册</h2><div class="grid" id="roster"></div>
+</main>
+
+<main id="view-overview" class="view">
+ <h2>总览 · 内容流水线</h2><div class="pipe" id="pipeline"></div>
+ <h2>各部门进度</h2><div class="grid" id="deptCards"></div>
+ <h2>待处理</h2><div class="list" id="todoList"></div>
+</main>
+
+<main id="view-content" class="view">
+ <h2>内容管理</h2>
+ <form class="card" id="contentForm"><input name="title" required placeholder="选题 / 标题"><select name="stage"><option>选题</option><option>脚本</option><option>配音</option><option>剪辑</option><option>字幕封面</option><option>审核</option><option>待发布</option><option>已发布</option></select><select name="status"><option>待做</option><option>进行中</option><option>等素材</option><option>已完成</option></select><input name="platform" placeholder="平台，如抖音"><textarea name="note" placeholder="备注：素材、链接、注意事项"></textarea><button class="primary">保存内容</button><button type="button" class="ghost" id="contentReset">清空表单</button></form>
+ <div class="list" id="contentList"></div>
+</main>
+
+<main id="view-accounts" class="view">
+ <h2>账号与发布记录</h2>
+ <form class="card" id="accountForm"><select name="platform"><option>抖音</option><option>快手</option><option>闲鱼</option><option>小红书</option><option>B站</option><option>其他</option></select><input name="account" required placeholder="账号名"><input name="title" required placeholder="发布标题"><input name="date" type="date"><input name="status" placeholder="状态，如已发布/审核中"><input name="link" placeholder="作品链接（可空）"><textarea name="note" placeholder="数据备注：播放、点赞、咨询等"></textarea><button class="primary">保存记录</button><button type="button" class="ghost" id="accountReset">清空表单</button></form>
+ <div class="list" id="accountList"></div>
+</main>
+
+<main id="view-income" class="view">
+ <h2>收益记账</h2><section class="stats"><div class="stat"><b id="incomeTotal">¥0</b><span>累计收益</span></div><div class="stat"><b id="incomeMonth">¥0</b><span>本月收益</span></div><div class="stat"><b id="incomeCount">0</b><span>记录笔数</span></div><div class="stat"><b id="incomeAvg">¥0</b><span>平均每笔</span></div></section>
+ <form class="card" id="incomeForm"><input name="date" type="date" required><input name="source" required placeholder="来源，如闲鱼订单"><input name="amount" type="number" step="0.01" min="0" required placeholder="金额（元）"><input name="platform" placeholder="平台"><textarea name="note" placeholder="备注"></textarea><button class="primary">记一笔</button><button type="button" class="ghost" id="incomeReset">清空表单</button></form>
+ <div class="list" id="incomeList"></div>
+</main>
+</div>
+
+<nav class="tabs" id="tabs">
+<button class="tab on" data-view="building"><span>🏢</span>办公大楼</button>
+<button class="tab" data-view="overview"><span>📊</span>总览</button>
+<button class="tab" data-view="content"><span>🎬</span>内容</button>
+<button class="tab" data-view="accounts"><span>👤</span>账号</button>
+<button class="tab" data-view="income"><span>💰</span>收益</button>
+</nav>
+
+<div class="sheetbg" id="sheetBg"><section class="sheet" id="sheet"></section></div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='media-office-v1';
+const seed={
+ employees:[
+  {id:'ceo',name:'Muse',role:'CEO',floor:5,dept:'CEO办公室',emoji:'🤖',color:'#ffd34d',status:'工作中',task:'定方向、统筹排期、验收成片',progress:70,duty:'决定做什么、做到什么程度，最后验收。'},
+  {id:'e1',name:'阿拆',role:'拆剧编剧',floor:4,dept:'编剧部',emoji:'🧩',color:'#7dd3fc',status:'工作中',task:'拆解选题结构，提炼开头钩子',progress:55,duty:'拆结构、定主线，让观众愿意看下去。'},
+  {id:'e2',name:'小核',role:'史料核查',floor:4,dept:'编剧部',emoji:'🔎',color:'#a7f3d0',status:'工作中',task:'核对事实、日期和说法依据',progress:60,duty:'区分演绎与事实，避免说错。'},
+  {id:'e3',name:'阿原',role:'场记素材',floor:4,dept:'编剧部',emoji:'🗂️',color:'#c4b5fd',status:'待命',task:'整理素材清单和可用片段',progress:35,duty:'记录素材来源、场次和可用范围。'},
+  {id:'e4',name:'小声',role:'配音解说',floor:3,dept:'制作部',emoji:'🎙️',color:'#fda4af',status:'工作中',task:'录制并检查解说节奏',progress:45,duty:'配音、断句、情绪和音量统一。'},
+  {id:'e5',name:'老剪',role:'原片剪辑',floor:2,dept:'后期部',emoji:'✂️',color:'#fdba74',status:'等素材',task:'等素材齐后铺画面和关键原声',progress:10,duty:'画面打底、节奏剪辑、原声点缀。'},
+  {id:'e6',name:'字幕君',role:'字幕玩梗',floor:2,dept:'后期部',emoji:'💬',color:'#93c5fd',status:'工作中',task:'加字幕和适量幽默标注',progress:30,duty:'字幕清楚、不挡画面、不抢解说。'},
+  {id:'e7',name:'大封',role:'封面设计',floor:2,dept:'后期部',emoji:'🖼️',color:'#f0abfc',status:'工作中',task:'做一句钩子大字的封面',progress:50,duty:'手机小图也能一眼看清主题。'},
+  {id:'e8',name:'小审',role:'版权审核',floor:1,dept:'运营部',emoji:'⚖️',color:'#86efac',status:'工作中',task:'查素材授权、AI标注和平台规则',progress:80,duty:'只用合法素材，发布前过审。'},
+  {id:'e9',name:'小发',role:'发布运营',floor:1,dept:'运营部',emoji:'🚀',color:'#fde68a',status:'待命',task:'排期发布并回填链接和数据',progress:45,duty:'标题话题、发布时间、数据复盘。'}
+ ],
+ contents:[
+  {id:'c1',title:'第一条选题（点编辑改成你的）',stage:'选题',status:'待做',platform:'抖音',note:'先定主题和开头钩子'},
+  {id:'c2',title:'脚本模板：钩子—冲突—反转—收尾',stage:'脚本',status:'进行中',platform:'抖音',note:'控制时长，口语化'}
+ ],
+ accounts:[], incomes:[]
+};
+let state;
+try{state=JSON.parse(localStorage.getItem(KEY))||structuredClone(seed)}catch(e){state=structuredClone(seed)}
+let floorFilter='all',editing={content:null,account:null,income:null},tourTimer=null;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const money=n=>'¥'+Number(n||0).toLocaleString('zh-CN',{maximumFractionDigits:2});
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1800)}
+const floors=[{n:5,name:'CEO办公室'},{n:4,name:'编剧部'},{n:3,name:'制作部'},{n:2,name:'后期部'},{n:1,name:'运营部'}];
+
+function renderStats(){
+ const avg=Math.round(state.employees.reduce((a,e)=>a+e.progress,0)/state.employees.length);
+ const doing=state.employees.filter(e=>e.status==='工作中').length;
+ $('#stats').innerHTML=`<div class="stat"><b>${state.employees.length-1} 名员工</b><span>+ Muse CEO</span></div><div class="stat"><b>${doing} 人工作中</b><span>其余待命 / 等素材</span></div><div class="stat"><b>${avg}%</b><span>全楼平均进度</span></div><div class="stat"><b>${state.contents.length} 条内容</b><span>${state.accounts.length} 条发布记录</span></div>`;
+}
+function personHTML(e,i){
+ return `<button class="person" style="--c:${e.color};--d:${5.5+(i%4)*1.4}s;--r:${12+(i%3)*10}px" onclick="openEmployee('${e.id}')" aria-label="查看${esc(e.name)}"><div class="avatar">${e.emoji}</div><div class="body"></div><div class="pname">${esc(e.name)}</div><div class="prole">${esc(e.role)} · ${e.progress}%</div><div class="mini"><i style="width:${e.progress}%"></i></div></button>`;
+}
+function renderBuilding(){
+ $('#building').innerHTML=floors.map(f=>{
+  const people=state.employees.filter(e=>e.floor===f.n);
+  const cls=floorFilter==='all'?'':(floorFilter===f.n?'active':'dim');
+  return `<section class="floor ${cls}" data-floor="${f.n}"><div class="flabel"><b>${f.n}F</b><span>${f.name}</span></div><div class="people">${people.map(personHTML).join('')}</div></section>`;
+ }).join('');
+ $('#building').classList.toggle('focus',floorFilter!=='all');
+ $('#floorNav').innerHTML=[['all','全楼'],[5,'5F CEO办公室'],[4,'4F 编剧部'],[3,'3F 制作部'],[2,'2F 后期部'],[1,'1F 运营部']].map(([v,t])=>`<button class="chip ${floorFilter===v?'on':''}" onclick="setFloor(${typeof v==='string'?`'${v}'`:v})">${t}</button>`).join('');
+ $('#roster').innerHTML=state.employees.map(e=>`<article class="card"><div class="row"><h3>${e.emoji} ${esc(e.name)} · ${esc(e.role)}</h3><span class="badge ${e.status==='等素材'?'warn':e.status==='工作中'?'ok':''}">${esc(e.status)}</span></div><div class="muted">${e.floor}F ${esc(e.dept)}<br>${esc(e.duty)}<br>当前：${esc(e.task)}</div><div class="row" style="margin-top:10px"><div class="bar" style="flex:1"><i style="width:${e.progress}%"></i></div><b>${e.progress}%</b></div><button class="ghost" style="margin-top:11px" onclick="openEmployee('${e.id}')">查看任务</button></article>`).join('');
+}
+function setFloor(v){floorFilter=v;renderBuilding();if(v!=='all')document.querySelector(`[data-floor="${v}"]`)?.scrollIntoView({behavior:'smooth',block:'center'})}
+function stopTour(){if(tourTimer){clearInterval(tourTimer);tourTimer=null;$('#tourBtn').textContent='▶ 转一圈'}}
+$('#tourBtn').onclick=()=>{
+ if(tourTimer){stopTour();setFloor('all');return}
+ const seq=[5,4,3,2,1,'all'];let i=0;$('#tourBtn').textContent='■ 停止巡览';setFloor(seq[i++]);
+ tourTimer=setInterval(()=>{if(i>=seq.length){stopTour();return}setFloor(seq[i++])},1500);
+};
+function openEmployee(id){
+ const e=state.employees.find(x=>x.id===id);if(!e)return;
+ $('#sheet').innerHTML=`<div class="row"><div style="display:flex;gap:14px;align-items:center"><div class="bigava" style="--c:${e.color}">${e.emoji}</div><div><h2 style="margin:0">${esc(e.name)} · ${esc(e.role)}</h2><div class="muted">${e.floor}F ${esc(e.dept)} · ${esc(e.duty)}</div></div></div><button class="ghost" onclick="closeSheet()">关闭</button></div>
+ <label>状态</label><select id="empStatus">${['工作中','待命','等素材','已完成'].map(s=>`<option ${s===e.status?'selected':''}>${s}</option>`).join('')}</select>
+ <label>当前任务（改派活就改这里）</label><textarea id="empTask" rows="3">${esc(e.task)}</textarea>
+ <label>进度 <b id="empPct">${e.progress}%</b></label><input id="empProgress" type="range" min="0" max="100" step="5" value="${e.progress}" oninput="document.querySelector('#empPct').textContent=this.value+'%'">
+ <div class="bar" style="margin-top:10px"><i style="width:${e.progress}%"></i></div>
+ <div class="sheetbtns"><button class="primary" onclick="advanceEmployee('${e.id}')">推进 10%</button><button class="ghost" onclick="saveEmployee('${e.id}')">改派活 / 保存</button><button class="ghost" onclick="closeSheet();setFloor('all')">看全楼</button></div>`;
+ $('#sheetBg').classList.add('on');
+}
+function closeSheet(){$('#sheetBg').classList.remove('on')}
+$('#sheetBg').addEventListener('click',e=>{if(e.target.id==='sheetBg')closeSheet()});
+function advanceEmployee(id){const e=state.employees.find(x=>x.id===id);e.progress=Math.min(100,e.progress+10);if(e.progress===100)e.status='已完成';else if(e.status!=='等素材')e.status='工作中';save();renderAll();openEmployee(id);toast(e.name+' 已推进到 '+e.progress+'%')}
+function saveEmployee(id){const e=state.employees.find(x=>x.id===id);e.status=$('#empStatus').value;e.task=$('#empTask').value.trim()||e.task;e.progress=+$('#empProgress').value;save();renderAll();closeSheet();toast('已保存 '+e.name+' 的任务')}
+
+function renderOverview(){
+ const stages=[['定方向','CEO办公室'],['编剧核查','编剧部'],['配音制作','制作部'],['剪辑后期','后期部'],['审核发布','运营部']];
+ $('#pipeline').innerHTML=stages.map(([t,d],i)=>{const es=state.employees.filter(e=>e.dept===d);const p=Math.round(es.reduce((a,e)=>a+e.progress,0)/es.length);return `<article class="card stage"><div class="num">${i+1}</div><h3>${t}</h3><div class="muted">${es.map(e=>e.name).join(' · ')}</div><div class="bar" style="margin:11px 0"><i style="width:${p}%"></i></div><b>${p}%</b></article>`}).join('');
+ $('#deptCards').innerHTML=floors.map(f=>{const es=state.employees.filter(e=>e.floor===f.n);const p=Math.round(es.reduce((a,e)=>a+e.progress,0)/es.length);return `<article class="card"><div class="row"><h3>${f.n}F ${f.name}</h3><b>${p}%</b></div><div class="bar"><i style="width:${p}%"></i></div><div class="muted" style="margin-top:9px">${es.map(e=>`${e.emoji} ${esc(e.name)}：${esc(e.task)}`).join('<br>')}</div></article>`}).join('');
+ const todos=[...state.employees.filter(e=>e.status!=='已完成').map(e=>({t:`${e.emoji} ${e.name}：${e.task}`,s:e.status})),...state.contents.filter(c=>c.status!=='已完成').map(c=>({t:'🎬 '+c.title,s:c.stage+' · '+c.status}))];
+ $('#todoList').innerHTML=todos.length?todos.map(x=>`<article class="card item"><div>${esc(x.t)}</div><span class="badge warn">${esc(x.s)}</span></article>`).join(''):'<div class="empty">全部完成 🎉</div>';
+}
+function itemActions(kind,id){return `<div class="actions"><button class="ghost" onclick="editItem('${kind}','${id}')">编辑</button><button class="danger" onclick="deleteItem('${kind}','${id}')">删除</button></div>`}
+function renderContent(){
+ $('#contentList').innerHTML=state.contents.length?state.contents.map(c=>`<article class="card item"><div><h3>${esc(c.title)}</h3><span class="badge">${esc(c.stage)}</span> <span class="badge ${c.status==='已完成'?'ok':'warn'}">${esc(c.status)}</span> <span class="badge">${esc(c.platform||'未定平台')}</span><div class="muted" style="margin-top:8px">${esc(c.note||'')}</div></div>${itemActions('content',c.id)}</article>`).join(''):'<div class="empty">还没有内容，先在上面加一条选题。</div>';
+}
+function renderAccounts(){
+ $('#accountList').innerHTML=state.accounts.length?state.accounts.map(a=>`<article class="card item"><div><h3>${esc(a.platform)} · ${esc(a.account)}</h3><div>${esc(a.title)}</div><div class="muted">${esc(a.date||'未填日期')} · ${esc(a.status||'未填状态')}${a.note?' · '+esc(a.note):''}</div>${a.link?`<a href="${esc(a.link)}" target="_blank" rel="noopener" style="color:#ffd34d">打开作品链接</a>`:''}</div>${itemActions('account',a.id)}</article>`).join(''):'<div class="empty">还没有发布记录。抖音、快手、闲鱼发布后记在这里。</div>';
+}
+function renderIncome(){
+ const total=state.incomes.reduce((a,x)=>a+ +x.amount,0),now=new Date(),ym=now.toISOString().slice(0,7);
+ const month=state.incomes.filter(x=>(x.date||'').startsWith(ym)).reduce((a,x)=>a+ +x.amount,0);
+ $('#incomeTotal').textContent=money(total);$('#incomeMonth').textContent=money(month);$('#incomeCount').textContent=state.incomes.length;$('#incomeAvg').textContent=money(state.incomes.length?total/state.incomes.length:0);
+ $('#incomeList').innerHTML=state.incomes.length?[...state.incomes].sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<article class="card item"><div><h3>${money(x.amount)} · ${esc(x.source)}</h3><div class="muted">${esc(x.date)} · ${esc(x.platform||'未填平台')}${x.note?' · '+esc(x.note):''}</div></div>${itemActions('income',x.id)}</article>`).join(''):'<div class="empty">暂无收益记录，有第一笔收入就记在这里。</div>';
+}
+const plural={content:'contents',account:'accounts',income:'incomes'};
+function bindForm(kind,formId){
+ const form=$(formId);
+ form.addEventListener('submit',ev=>{ev.preventDefault();const data=Object.fromEntries(new FormData(form).entries());if(kind==='income')data.amount=+data.amount;
+  if(editing[kind]){Object.assign(state[plural[kind]].find(x=>x.id===editing[kind]),data);editing[kind]=null;toast('已更新')}else{state[plural[kind]].unshift({id:uid(),...data});toast('已保存')}
+  save();form.reset();renderAll();});
+}
+function editItem(kind,id){const x=state[plural[kind]].find(v=>v.id===id);const form=$('#'+kind+'Form');Object.entries(x).forEach(([k,v])=>{if(form.elements[k])form.elements[k].value=v});editing[kind]=id;form.scrollIntoView({behavior:'smooth'});toast('已载入表单，改完点保存')}
+function deleteItem(kind,id){if(!confirm('确定删除这条记录？'))return;state[plural[kind]]=state[plural[kind]].filter(x=>x.id!==id);save();renderAll();toast('已删除')}
+bindForm('content','#contentForm');bindForm('account','#accountForm');bindForm('income','#incomeForm');
+['content','account','income'].forEach(k=>{$('#'+k+'Reset').onclick=()=>{editing[k]=null;$('#'+k+'Form').reset()}});
+$('#incomeForm').elements.date.value=new Date().toISOString().slice(0,10);
+$('#accountForm').elements.date.value=new Date().toISOString().slice(0,10);
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;$$('.tab').forEach(x=>x.classList.toggle('on',x===b));$$('.view').forEach(x=>x.classList.toggle('on',x.id==='view-'+b.dataset.view));window.scrollTo({top:0,behavior:'smooth'})});
+function renderAll(){renderStats();renderBuilding();renderOverview();renderContent();renderAccounts();renderIncome()}
+save();renderAll();
+</script>
+</body>
+</html>

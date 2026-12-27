@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星核文档中心 · 知识库</title>
+<meta name="description" content="产品帮助中心：安装、配置、快速开始、API、权限管理、数据导出与故障排查文档。">
+<style>
+:root{--bg:#fff;--bg2:#f6f8fb;--card:#fff;--text:#172033;--muted:#64748b;--border:#e2e8f0;--accent:#2563eb;--accent2:#7c3aed;--code:#0f172a;--codeText:#e2e8f0;--info:#eff6ff;--warn:#fffbeb;--ok:#ecfdf5;--shadow:0 10px 30px rgba(15,23,42,.08)}
+html[data-theme=dark]{--bg:#0b1220;--bg2:#0f172a;--card:#111c31;--text:#e5edf9;--muted:#94a3b8;--border:#23314d;--accent:#60a5fa;--accent2:#a78bfa;--code:#020617;--info:#172a4a;--warn:#3a2d10;--ok:#0d2f24;--shadow:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text)}
+a{color:var(--accent);text-decoration:none}button,input{font:inherit}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:60}
+header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:16px;padding:12px 20px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;white-space:nowrap}.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#fff;font-style:normal}
+.searchWrap{flex:1;max-width:560px;margin:0 auto;position:relative}.searchWrap input{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:12px;background:var(--bg2);color:var(--text);outline:none}.searchWrap input:focus{border-color:var(--accent)}
+#results{position:absolute;top:calc(100% + 8px);left:0;right:0;background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;display:none;max-height:60vh;overflow-y:auto}
+#results button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--border);padding:12px 14px;color:var(--text);cursor:pointer}#results button:hover{background:var(--bg2)}#results small{color:var(--muted);display:block;margin-top:3px;line-height:1.5}mark{background:#fde68a;color:#111;border-radius:3px}
+.iconBtn{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:11px;padding:9px 13px;cursor:pointer;white-space:nowrap}.iconBtn:hover{border-color:var(--accent)}
+#menuBtn{display:none}
+.layout{display:grid;grid-template-columns:272px minmax(0,1fr) 230px;gap:28px;max-width:1440px;margin:0 auto;padding:26px 22px 60px;align-items:start}
+aside{position:sticky;top:82px;max-height:calc(100vh - 100px);overflow-y:auto}
+.cat{margin-bottom:8px}.catBtn{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;color:var(--text);font-weight:750;padding:10px 10px;cursor:pointer;border-radius:10px}.catBtn:hover{background:var(--bg2)}
+.docLink{display:block;width:100%;text-align:left;background:none;border:0;color:var(--muted);padding:8px 12px 8px 22px;cursor:pointer;border-radius:9px;line-height:1.45}.docLink:hover{color:var(--text);background:var(--bg2)}.docLink.active{color:var(--accent);background:var(--info);font-weight:700}
+main{min-width:0}.crumb{color:var(--muted);font-size:13px}h1{font-size:34px;line-height:1.25;margin:10px 0 8px}.meta{color:var(--muted);font-size:14px;margin-bottom:22px}
+article{line-height:1.85;font-size:16.5px}article h2{font-size:23px;margin:34px 0 10px;scroll-margin-top:90px}article h3{font-size:18px;margin:24px 0 8px;scroll-margin-top:90px}article p{margin:10px 0}article ul,article ol{padding-left:24px}article li{margin:6px 0}
+article code.inline{background:var(--bg2);border:1px solid var(--border);padding:1px 6px;border-radius:6px;font-size:.92em}
+.codeBox{position:relative;background:var(--code);border-radius:14px;margin:16px 0;overflow:hidden}.codeBox pre{margin:0;padding:18px;overflow-x:auto;color:var(--codeText);font:13.5px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+.copyBtn{position:absolute;top:9px;right:9px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;border-radius:8px;padding:5px 11px;cursor:pointer;font-size:13px}.copyBtn.done{background:#166534}
+.callout{border-radius:13px;padding:14px 17px;margin:16px 0;border:1px solid var(--border)}.callout b{display:block;margin-bottom:3px}.callout.info{background:var(--info)}.callout.warn{background:var(--warn)}.callout.ok{background:var(--ok)}
+.fig{margin:18px 0;border:1px solid var(--border);border-radius:16px;padding:22px;background:linear-gradient(135deg,var(--info),var(--ok));text-align:center}.fig .flow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;font-weight:700}.fig .node{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 16px}.fig figcaption{color:var(--muted);font-size:13px;margin-top:12px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px}th,td{border:1px solid var(--border);padding:9px 12px;text-align:left}th{background:var(--bg2)}
+.toc h4{margin:6px 0 10px;font-size:13px;color:var(--muted);letter-spacing:.08em}.toc a{display:block;color:var(--muted);padding:6px 10px;border-left:2px solid var(--border);font-size:14px;line-height:1.45}.toc a:hover,.toc a.active{color:var(--accent);border-color:var(--accent)}
+.feedback{margin-top:42px;border:1px solid var(--border);border-radius:16px;padding:20px;text-align:center;background:var(--bg2)}.feedback button{margin:6px;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:9px 20px;cursor:pointer}.feedback button:hover{border-color:var(--accent)}.feedback .count{color:var(--muted);font-size:13px}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}.pager button{text-align:left;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:14px;padding:15px;cursor:pointer}.pager button:hover{border-color:var(--accent)}.pager small{color:var(--muted);display:block;margin-bottom:4px}.pager .next{text-align:right}.pager button:disabled{opacity:.4;cursor:default}
+#mask{display:none}
+@media(max-width:1080px){.layout{grid-template-columns:250px minmax(0,1fr)}.toc{display:none}}
+@media(max-width:760px){header{padding:10px 12px;gap:9px}.logo span{display:none}#menuBtn{display:block}.layout{grid-template-columns:minmax(0,1fr);padding:20px 16px 50px}h1{font-size:27px}
+#sidebar{position:fixed;top:0;left:0;bottom:0;width:292px;max-height:none;background:var(--bg);z-index:55;padding:20px 14px;transform:translateX(-105%);transition:transform .25s;box-shadow:var(--shadow)}#sidebar.open{transform:none}
+#mask{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:54}#mask.show{display:block}.pager{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header>
+  <button class="iconBtn" id="menuBtn" aria-label="打开目录">☰ 目录</button>
+  <div class="logo"><i>✦</i><span>星核文档中心</span></div>
+  <div class="searchWrap">
+    <input id="search" type="search" placeholder="搜索文档：标题、摘要、正文关键词…" aria-label="搜索文档">
+    <div id="results" role="listbox"></div>
+  </div>
+  <button class="iconBtn" id="themeBtn">🌙 深色</button>
+</header>
+<div id="mask"></div>
+<div class="layout">
+  <aside id="sidebar" aria-label="文档目录"></aside>
+  <main>
+    <div class="crumb" id="crumb"></div>
+    <h1 id="title"></h1>
+    <div class="meta" id="meta"></div>
+    <article id="article"></article>
+    <section class="feedback">
+      <b>这篇文档对你有帮助吗？</b><br>
+      <button id="helpYes">👍 有帮助</button><button id="helpNo">👎 没帮助</button>
+      <div class="count" id="fbCount"></div>
+    </section>
+    <nav class="pager">
+      <button id="prevBtn"></button><button id="nextBtn" class="next"></button>
+    </nav>
+  </main>
+  <aside class="toc" aria-label="本页目录"><h4>本页目录</h4><div id="toc"></div></aside>
+</div>
+
+<script>
+const DOCS=[
+{id:"install",cat:"入门",title:"安装指南",updated:"2026-12-20",summary:"在 Windows、macOS 与 Linux 上安装星核客户端，含环境要求与验证方法。",body:`
+<p>星核客户端支持 Windows 10 以上、macOS 12 以上与主流 Linux 发行版。安装前请确认设备至少有 2GB 可用空间与稳定网络。</p>
+<h2>环境要求</h2><ul><li>内存：4GB 以上（推荐 8GB）</li><li>磁盘：2GB 可用空间</li><li>网络：可访问官方下载源</li></ul>
+<h2>安装步骤</h2><ol><li>从官方网站下载对应系统的安装包。</li><li>运行安装程序，按提示完成安装。</li><li>首次启动时完成账号登录与工作区选择。</li></ol>
+<div class="callout info"><b>提示</b>企业批量部署可使用静默安装参数，见下方命令。</div>
+<div class="codeBox"><pre>starcore --version
+starcore doctor</pre></div>
+<h2>验证安装</h2><p>终端运行 <code class="inline">starcore --version</code> 能输出版本号，且 <code class="inline">starcore doctor</code> 全部检查为通过，即安装成功。</p>
+<figure class="fig"><div class="flow"><span class="node">下载安装包</span>→<span class="node">运行安装</span>→<span class="node">登录账号</span>→<span class="node">验证版本</span></div><figcaption>图：标准安装流程</figcaption></figure>`},
+{id:"quickstart",cat:"入门",title:"快速开始",updated:"2026-12-21",summary:"五分钟创建第一个项目：新建、编辑、保存与分享的完整最短路径。",body:`
+<p>本篇用最短路径带你完成第一个项目，全程约五分钟。</p>
+<h2>创建项目</h2><p>点击左上角「新建项目」，选择模板或空白项目，填写名称后确认。项目会自动保存在云端与本地缓存中。</p>
+<h2>编辑与保存</h2><p>编辑区支持实时自动保存，右上角显示「已保存」即同步完成。断网时修改会暂存本地，恢复网络后自动补传。</p>
+<div class="codeBox"><pre>starcore create my-first-project
+cd my-first-project
+starcore dev</pre></div>
+<h2>分享给同事</h2><p>点击「分享」，选择权限（可查看 / 可编辑）后复制链接。被邀请者打开链接即可加入。</p>
+<div class="callout ok"><b>完成</b>你已经跑通创建、编辑、分享的完整闭环，接下来可阅读「配置说明」做个性化设置。</div>`},
+{id:"config",cat:"入门",title:"配置说明",updated:"2026-12-18",summary:"配置文件位置、常用字段与环境变量，含主题、代理与自动保存设置。",body:`
+<p>星核的配置保存在用户目录的 <code class="inline">starcore.config.json</code> 中，也可在设置界面图形化修改，两者实时同步。</p>
+<h2>常用字段</h2>
+<table><tr><th>字段</th><th>说明</th><th>默认值</th></tr><tr><td>theme</td><td>界面主题 light / dark / auto</td><td>auto</td></tr><tr><td>autosave</td><td>自动保存间隔（秒）</td><td>5</td></tr><tr><td>proxy</td><td>网络代理地址</td><td>空</td></tr></table>
+<h2>示例配置</h2>
+<div class="codeBox"><pre>{
+  "theme": "dark",
+  "autosave": 5,
+  "language": "zh-CN"
+}</pre></div>
+<div class="callout warn"><b>注意</b>手动编辑配置文件后需重启客户端生效；JSON 格式错误时客户端会回退到默认配置并给出提示。</div>
+<h2>环境变量</h2><p>可用 <code class="inline">STARCORE_HOME</code> 指定数据目录，<code class="inline">STARCORE_PROXY</code> 覆盖代理设置，优先级高于配置文件。</p>`},
+{id:"api",cat:"开发",title:"API 说明",updated:"2026-12-22",summary:"REST API 鉴权、项目与文档接口、分页与错误码说明。",body:`
+<p>星核开放 REST API 供第三方系统集成。所有请求使用 HTTPS，数据格式为 JSON。</p>
+<h2>鉴权</h2><p>在请求头携带访问令牌。令牌在「设置 → 开发者」中创建，请妥善保管，不要写死在前端代码中。</p>
+<div class="codeBox"><pre>curl https://api.example.com/v1/projects \\
+  -H "Authorization: Bearer YOUR_TOKEN"</pre></div>
+<h2>常用接口</h2>
+<table><tr><th>方法</th><th>路径</th><th>说明</th></tr><tr><td>GET</td><td>/v1/projects</td><td>项目列表（分页）</td></tr><tr><td>POST</td><td>/v1/projects</td><td>创建项目</td></tr><tr><td>GET</td><td>/v1/docs/:id</td><td>文档详情</td></tr></table>
+<h2>分页与限流</h2><p>列表接口使用 <code class="inline">page</code> 与 <code class="inline">page_size</code> 参数，默认每页 20 条。每令牌每分钟限 120 次请求，超限返回 429。</p>
+<h2>错误码</h2><ul><li>401：令牌无效或过期</li><li>403：无权限访问该资源</li><li>404：资源不存在</li><li>429：请求过于频繁</li></ul>`},
+{id:"permission",cat:"管理",title:"权限管理",updated:"2026-12-15",summary:"工作区角色、项目权限与成员邀请，含最小权限最佳实践。",body:`
+<p>星核采用工作区与项目两级权限。工作区决定成员资格，项目决定具体资源的查看与编辑权。</p>
+<h2>角色一览</h2>
+<table><tr><th>角色</th><th>权限</th></tr><tr><td>所有者</td><td>全部权限，含删除工作区</td></tr><tr><td>管理员</td><td>成员与项目管理</td></tr><tr><td>成员</td><td>创建与编辑项目</td></tr><tr><td>访客</td><td>仅查看被分享内容</td></tr></table>
+<h2>邀请成员</h2><p>在「工作区设置 → 成员」中输入邮箱或生成邀请链接，并为新成员选择角色。邀请链接 7 天内有效，可随时撤销。</p>
+<div class="callout info"><b>最佳实践</b>遵循最小权限原则：先给访客或成员角色，确有需要时再提升；定期清理离职成员账号。</div>
+<h2>审计日志</h2><p>管理员可在「设置 → 审计」查看成员变更、权限调整与删除操作记录，日志保留 180 天。</p>`},
+{id:"export",cat:"管理",title:"数据导出",updated:"2026-12-10",summary:"导出项目、文档与成员数据为 ZIP、CSV、JSON，含自动备份设置。",body:`
+<p>你的数据随时可以完整导出，不被平台锁定。</p>
+<h2>手动导出</h2><ol><li>进入「设置 → 数据」。</li><li>选择范围：单个项目 / 整个工作区。</li><li>选择格式：ZIP（含附件）、CSV（表格数据）、JSON（结构化数据）。</li><li>点击导出，完成后下载链接会发送到你的邮箱。</li></ol>
+<div class="codeBox"><pre>starcore export --project my-project --format zip</pre></div>
+<h2>自动备份</h2><p>管理员可开启每周自动备份，备份包加密后存放在指定位置。建议同时保留一份离线副本。</p>
+<div class="callout warn"><b>注意</b>导出文件包含全部成员可见内容，请按内部数据规范保管与传输。</div>`},
+{id:"faq",cat:"支持",title:"常见问题",updated:"2026-12-23",summary:"账号、同步、离线使用与订阅相关的高频问题解答。",body:`
+<h2>忘记密码怎么办？</h2><p>在登录页点击「忘记密码」，按邮箱验证码流程重置。若邮箱无法使用，请联系工作区管理员协助。</p>
+<h2>数据没有同步？</h2><p>先确认网络连接与右上角同步状态；仍异常时重启客户端，或查看「故障排查」中的同步章节。</p>
+<h2>可以离线使用吗？</h2><p>可以。离线修改保存在本地，恢复网络后自动同步；多人同时修改同一内容时，系统会提示冲突并保留两个版本供选择。</p>
+<h2>免费版有什么限制？</h2><p>免费版包含核心编辑与协作功能，项目数量与历史版本保留天数有限；升级后解除限制并获得优先支持。</p>
+<div class="callout info"><b>没找到答案？</b>使用顶部搜索框搜索关键词，或通过页面底部反馈告诉我们。</div>`},
+{id:"troubleshoot",cat:"支持",title:"故障排查",updated:"2026-12-24",summary:"启动失败、同步异常、性能卡顿与日志收集的排查步骤。",body:`
+<p>遇到问题先运行诊断命令，它会检查版本、网络、配置与磁盘状态。</p>
+<div class="codeBox"><pre>starcore doctor --verbose</pre></div>
+<h2>启动失败</h2><ul><li>确认系统版本满足环境要求。</li><li>删除损坏的配置文件后重试（配置会按默认值重建）。</li><li>查看日志目录中最新日志的报错行。</li></ul>
+<h2>同步异常</h2><ul><li>检查代理设置是否正确。</li><li>确认系统时间准确，时间偏差过大会导致鉴权失败。</li><li>在设置中手动触发「立即同步」。</li></ul>
+<h2>性能卡顿</h2><p>大型项目建议关闭实时预览、清理本地缓存，并确保设备剩余内存充足。持续卡顿时导出日志联系支持。</p>
+<div class="callout ok"><b>联系支持</b>提交问题时附上诊断输出与版本号，能大幅缩短定位时间。</div>`},
+{id:"shortcuts",cat:"支持",title:"快捷键一览",updated:"2026-12-08",summary:"编辑、导航与搜索的常用键盘快捷键，提高日常操作效率。",body:`
+<h2>通用</h2>
+<table><tr><th>快捷键</th><th>功能</th></tr><tr><td>Ctrl / Cmd + K</td><td>全局搜索</td></tr><tr><td>Ctrl / Cmd + S</td><td>立即保存</td></tr><tr><td>Ctrl / Cmd + /</td><td>快捷键面板</td></tr></table>
+<h2>编辑</h2>
+<table><tr><th>快捷键</th><th>功能</th></tr><tr><td>Ctrl / Cmd + B</td><td>加粗</td></tr><tr><td>Ctrl / Cmd + Z</td><td>撤销</td></tr><tr><td>Ctrl / Cmd + Shift + Z</td><td>重做</td></tr></table>
+<p>快捷键可在「设置 → 快捷键」中自定义，冲突时系统会给出提示。</p>`}
+];
+const $=s=>document.querySelector(s);
+const cats=[...new Set(DOCS.map(d=>d.cat))];
+let current=localStorage.getItem('docs-current')||DOCS[0].id;
+if(!DOCS.some(d=>d.id===current))current=DOCS[0].id;
+let collapsed=JSON.parse(localStorage.getItem('docs-collapsed')||'{}');
+let feedback=JSON.parse(localStorage.getItem('docs-feedback')||'{}');
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function strip(html){const t=document.createElement('div');t.innerHTML=html;return t.textContent}
+function renderSidebar(){
+  $('#sidebar').innerHTML=cats.map(cat=>{
+    const open=!collapsed[cat];
+    const links=open?DOCS.filter(d=>d.cat===cat).map(d=>`<button class="docLink ${d.id===current?'active':''}" data-id="${d.id}">${d.title}</button>`).join(''):'';
+    return `<div class="cat"><button class="catBtn" data-cat="${cat}"><span>${cat}</span><span>${open?'▾':'▸'}</span></button>${links}</div>`;
+  }).join('');
+  document.querySelectorAll('.catBtn').forEach(b=>b.onclick=()=>{collapsed[b.dataset.cat]=!collapsed[b.dataset.cat];localStorage.setItem('docs-collapsed',JSON.stringify(collapsed));renderSidebar()});
+  document.querySelectorAll('.docLink').forEach(b=>b.onclick=()=>{openDoc(b.dataset.id);closeDrawer()});
+}
+function renderFeedback(){
+  const f=feedback[current]||{yes:0,no:0};
+  $('#fbCount').textContent=`已有 ${f.yes} 人觉得有帮助，${f.no} 人觉得没帮助（保存在本机浏览器）`;
+}
+function openDoc(id){
+  current=id;localStorage.setItem('docs-current',id);
+  const d=DOCS.find(x=>x.id===id),idx=DOCS.indexOf(d);
+  document.title=d.title+' · 星核文档中心';
+  $('#crumb').textContent='文档中心 / '+d.cat;
+  $('#title').textContent=d.title;
+  $('#meta').textContent='最后更新：'+d.updated+' · '+d.summary;
+  $('#article').innerHTML=d.body;
+  // code copy buttons
+  document.querySelectorAll('.codeBox').forEach(box=>{
+    const btn=document.createElement('button');btn.className='copyBtn';btn.textContent='复制';
+    btn.onclick=async()=>{const text=box.querySelector('pre').innerText;
+      try{await navigator.clipboard.writeText(text)}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}
+      btn.textContent='已复制 ✓';btn.classList.add('done');setTimeout(()=>{btn.textContent='复制';btn.classList.remove('done')},1600)};
+    box.appendChild(btn);
+  });
+  // toc
+  const heads=[...document.querySelectorAll('#article h2,#article h3')];
+  heads.forEach((h,i)=>h.id='sec-'+i);
+  $('#toc').innerHTML=heads.map((h,i)=>`<a href="#sec-${i}" data-sec="sec-${i}" style="${h.tagName==='H3'?'padding-left:22px':''}">${h.textContent}</a>`).join('')||'<a>（无小标题）</a>';
+  document.querySelectorAll('#toc a[data-sec]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.sec).scrollIntoView({behavior:'smooth'})});
+  // pager
+  const prev=DOCS[idx-1],next=DOCS[idx+1];
+  const pb=$('#prevBtn'),nb=$('#nextBtn');
+  pb.disabled=!prev;pb.innerHTML=prev?`<small>← 上一篇</small>${prev.title}`:'<small>← 上一篇</small>没有了';
+  nb.disabled=!next;nb.innerHTML=next?`<small>下一篇 →</small>${next.title}`:'<small>下一篇 →</small>没有了';
+  pb.onclick=()=>prev&&openDoc(prev.id);nb.onclick=()=>next&&openDoc(next.id);
+  renderSidebar();renderFeedback();window.scrollTo({top:0});
+}
+$('#helpYes').onclick=()=>vote('yes');$('#helpNo').onclick=()=>vote('no');
+function vote(k){feedback[current]=feedback[current]||{yes:0,no:0};feedback[current][k]++;localStorage.setItem('docs-feedback',JSON.stringify(feedback));renderFeedback()}
+// search
+const searchInput=$('#search'),results=$('#results');
+searchInput.addEventListener('input',()=>{
+  const q=searchInput.value.trim().toLowerCase();
+  if(!q){results.style.display='none';return}
+  const hits=DOCS.map(d=>{
+    const text=strip(d.body);let score=0;
+    if(d.title.toLowerCase().includes(q))score+=3;
+    if(d.summary.toLowerCase().includes(q))score+=2;
+    if(text.toLowerCase().includes(q))score+=1;
+    const pos=text.toLowerCase().indexOf(q);
+    const snip=pos>=0?text.slice(Math.max(0,pos-24),pos+48):d.summary;
+    return{d,score,snip};
+  }).filter(h=>h.score>0).sort((a,b)=>b.score-a.score);
+  const hi=s=>esc(s).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),m=>'<mark>'+m+'</mark>');
+  results.innerHTML=hits.length?hits.map(h=>`<button data-id="${h.d.id}"><b>${hi(h.d.title)}</b> <small>${h.d.cat} · ${hi(h.snip)}…</small></button>`).join(''):'<button disabled>没有找到相关文档，换个关键词试试</button>';
+  results.style.display='block';
+  results.querySelectorAll('button[data-id]').forEach(b=>b.onclick=()=>{openDoc(b.dataset.id);results.style.display='none';searchInput.value=''});
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.searchWrap'))results.style.display='none'});
+// theme
+function applyTheme(t){document.documentElement.dataset.theme=t;$('#themeBtn').textContent=t==='dark'?'☀️ 浅色':'🌙 深色';localStorage.setItem('docs-theme',t)}
+applyTheme(localStorage.getItem('docs-theme')||'light');
+$('#themeBtn').onclick=()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+// drawer
+function closeDrawer(){$('#sidebar').classList.remove('open');$('#mask').classList.remove('show')}
+$('#menuBtn').onclick=()=>{$('#sidebar').classList.add('open');$('#mask').classList.add('show')};
+$('#mask').onclick=closeDrawer;
+// progress + toc highlight
+addEventListener('scroll',()=>{
+  const h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+  $('#progress').style.width=(max>0?h.scrollTop/max*100:0)+'%';
+  let cur=null;document.querySelectorAll('#article h2,#article h3').forEach(s=>{if(s.getBoundingClientRect().top<130)cur=s.id});
+  document.querySelectorAll('#toc a').forEach(a=>a.classList.toggle('active',a.dataset.sec===cur));
+},{passive:true});
+openDoc(current);
+</script>
+</body>
+</html>

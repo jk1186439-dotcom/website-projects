@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>任务管理看板</title><meta name="description" content="任务管理看板 - Website-Projects">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(160deg,#eef4ff,#f7f3ff 55%,#fff7ed);color:#17233f;min-height:100vh}
+header{padding:22px 18px 10px;max-width:1280px;margin:auto}
+h1{margin:0;font-size:30px}.sub{color:#5b6b8c;margin:6px 0 14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:14px 0}
+.stat{background:#fff;border-radius:16px;padding:14px;box-shadow:0 6px 24px rgba(30,50,110,.08)}
+.stat b{font-size:26px;display:block}.stat span{color:#66779b;font-size:13px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);padding:12px;border-radius:16px;box-shadow:0 6px 24px rgba(30,50,110,.08)}
+.toolbar input,.toolbar select{padding:10px 12px;border:1px solid #d6deef;border-radius:10px;font-size:14px;background:#fff}
+.toolbar input[type=search]{flex:1;min-width:170px}
+button{border:0;border-radius:10px;padding:10px 16px;cursor:pointer;font-size:14px;background:#e8eeff;color:#24408f}
+button.primary{background:linear-gradient(135deg,#3b6cff,#7c4dff);color:#fff;font-weight:600}
+button.danger{background:#ffe8e8;color:#b42318}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1280px;margin:16px auto 30px;padding:0 18px;align-items:start}
+.col{background:rgba(226,234,250,.75);border-radius:18px;padding:14px;min-height:300px;border:2px dashed transparent;transition:.15s}
+.col.dragover{border-color:#3b6cff;background:#dbe7ff}
+.col h2{margin:2px 4px 12px;font-size:17px;display:flex;justify-content:space-between}
+.count{background:#fff;border-radius:999px;padding:1px 10px;font-size:13px;color:#52648c}
+.card{background:#fff;border-radius:14px;padding:13px;margin-bottom:11px;box-shadow:0 4px 16px rgba(30,50,110,.10);cursor:grab;border-left:5px solid #98a8c8}
+.card:active{cursor:grabbing}.card.dragging{opacity:.45;transform:rotate(1.5deg) scale(.98)}
+.card.p-high{border-left-color:#e5484d}.card.p-medium{border-left-color:#f5a524}.card.p-low{border-left-color:#30a46c}
+.card h3{margin:0 0 6px;font-size:16px;word-break:break-word}
+.card p{margin:0 0 9px;color:#5b6b8c;font-size:13.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px}
+.badge{padding:2px 9px;border-radius:999px;font-weight:600}
+.b-high{background:#ffe8e8;color:#b42318}.b-medium{background:#fff2d9;color:#9a6200}.b-low{background:#e2f6ec;color:#157347}
+.tag{background:#edf1ff;color:#3d55a5;padding:2px 9px;border-radius:999px}
+.due{color:#52648c}.due.over{color:#d92d20;font-weight:700}
+.doneTxt{color:#157347;font-weight:700}
+.card .ops{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.card .ops button{padding:6px 10px;font-size:12.5px;border-radius:8px}
+.empty{border:2px dashed #b9c7e4;border-radius:14px;padding:26px 12px;text-align:center;color:#7a8bb1;background:rgba(255,255,255,.5)}
+.modalWrap{position:fixed;inset:0;background:rgba(15,25,55,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modalWrap.open{display:flex}
+.modal{background:#fff;border-radius:20px;padding:22px;width:min(520px,100%);max-height:92vh;overflow:auto}
+.modal h2{margin:0 0 14px}
+.modal label{display:block;font-size:13px;color:#52648c;margin:12px 0 5px}
+.modal input,.modal textarea,.modal select{width:100%;padding:11px 12px;border:1px solid #d6deef;border-radius:10px;font-size:15px;font-family:inherit}
+.modal textarea{min-height:84px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modalBtns{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#17233f;color:#fff;padding:11px 20px;border-radius:999px;transition:.25s;z-index:30;opacity:0}
+.toast.show{transform:translateX(-50%);opacity:1}
+@media(max-width:820px){.board{grid-template-columns:1fr}.col{min-height:180px}h1{font-size:25px}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>📋 任务管理看板</h1>
+  <p class="sub">拖拽卡片或用「移动到」按钮调整状态 · 数据保存在本机浏览器 · 示例任务已标注演示</p>
+  <div class="stats" id="stats"></div>
+  <div class="toolbar">
+    <input type="search" id="q" placeholder="搜索标题或描述…" aria-label="搜索">
+    <select id="fPri" aria-label="优先级筛选"><option value="">全部优先级</option><option value="high">高</option><option value="medium">中</option><option value="low">低</option></select>
+    <select id="fTag" aria-label="标签筛选"><option value="">全部标签</option></select>
+    <select id="fDue" aria-label="截止筛选"><option value="">全部截止</option><option value="overdue">已逾期</option><option value="today">今天到期</option><option value="week">7天内</option><option value="none">无截止日期</option></select>
+    <button id="clearBtn">清除筛选</button>
+    <button class="primary" id="newBtn">＋ 新建任务</button>
+  </div>
+</header>
+<main class="board" id="board"></main>
+
+<div class="modalWrap" id="modalWrap" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h2 id="modalTitle">新建任务</h2>
+    <form id="form">
+      <label>标题 *</label><input id="inTitle" required maxlength="80" placeholder="要做什么？">
+      <label>描述</label><textarea id="inDesc" maxlength="500" placeholder="补充说明（可选）"></textarea>
+      <div class="row">
+        <div><label>优先级</label><select id="inPri"><option value="high">高</option><option value="medium" selected>中</option><option value="low">低</option></select></div>
+        <div><label>状态</label><select id="inStatus"><option value="todo">待办</option><option value="doing">进行中</option><option value="done">已完成</option></select></div>
+      </div>
+      <div class="row">
+        <div><label>截止日期</label><input type="date" id="inDue"></div>
+        <div><label>标签（逗号分隔）</label><input id="inTags" placeholder="如：学习, 重要"></div>
+      </div>
+      <div class="modalBtns">
+        <button type="button" class="danger" id="delBtn" style="display:none;margin-right:auto">删除任务</button>
+        <button type="button" id="cancelBtn">取消</button>
+        <button type="submit" class="primary">保存</button>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* 数据结构（方便以后接后端）:
+   Task { id, title, desc, priority:'high|medium|low', status:'todo|doing|done',
+          due:'YYYY-MM-DD'|'' , tags:[string], createdAt, updatedAt } */
+const KEY="kanban-v1";
+const COLS=[["todo","📌 待办"],["doing","🚀 进行中"],["done","✅ 已完成"]];
+const PRI={high:"高优先级",medium:"中优先级",low:"低优先级"};
+const $=id=>document.getElementById(id);
+const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const offset=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function seed(){const now=Date.now();return[
+ {id:"demo1",title:"【演示】整理本周学习计划",desc:"把课程、作业和复习安排排进日历，留出运动时间。",priority:"high",status:"todo",due:offset(1),tags:["学习","演示"],createdAt:now,updatedAt:now},
+ {id:"demo2",title:"【演示】完成作品集首页",desc:"补齐项目卡片和联系方式，检查手机端布局。",priority:"medium",status:"doing",due:offset(3),tags:["项目","演示"],createdAt:now,updatedAt:now},
+ {id:"demo3",title:"【演示】回复社团活动消息",desc:"确认周末活动集合时间和分工。",priority:"low",status:"doing",due:offset(-1),tags:["生活","演示"],createdAt:now,updatedAt:now},
+ {id:"demo4",title:"【演示】备份重要文件",desc:"把课程资料和照片备份到移动硬盘。",priority:"medium",status:"done",due:offset(-2),tags:["生活","演示"],createdAt:now,updatedAt:now},
+ {id:"demo5",title:"【演示】准备下周汇报提纲",desc:"三页以内，先结论后过程，附数据图。",priority:"high",status:"todo",due:offset(6),tags:["工作","演示"],createdAt:now,updatedAt:now}
+]}
+let tasks;
+try{tasks=JSON.parse(localStorage.getItem(KEY))||null}catch(e){tasks=null}
+if(!Array.isArray(tasks)){tasks=seed();save()}
+function save(){localStorage.setItem(KEY,JSON.stringify(tasks))}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800)}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function isOverdue(t){return t.due&&t.status!=="done"&&t.due<todayStr()}
+function filtered(){
+  const q=$("q").value.trim().toLowerCase(),p=$("fPri").value,tag=$("fTag").value,due=$("fDue").value,today=todayStr(),week=offset(7);
+  return tasks.filter(t=>{
+    if(q&&!(t.title.toLowerCase().includes(q)||(t.desc||"").toLowerCase().includes(q)))return false;
+    if(p&&t.priority!==p)return false;
+    if(tag&&!t.tags.includes(tag))return false;
+    if(due==="overdue"&&!isOverdue(t))return false;
+    if(due==="today"&&t.due!==today)return false;
+    if(due==="week"&&!(t.due&&t.due>=today&&t.due<=week))return false;
+    if(due==="none"&&t.due)return false;
+    return true;
+  });
+}
+function renderStats(){
+  const c=s=>tasks.filter(t=>t.status===s).length;
+  const items=[[tasks.length,"总任务"],[c("todo"),"待办"],[c("doing"),"进行中"],[c("done"),"已完成"],[tasks.filter(isOverdue).length,"已逾期"]];
+  $("stats").innerHTML=items.map(i=>`<div class="stat"><b>${i[0]}</b><span>${i[1]}</span></div>`).join("");
+}
+function renderTags(){
+  const cur=$("fTag").value,tags=[...new Set(tasks.flatMap(t=>t.tags))].sort();
+  $("fTag").innerHTML='<option value="">全部标签</option>'+tags.map(t=>`<option ${t===cur?"selected":""}>${esc(t)}</option>`).join("");
+}
+function cardHTML(t){
+  const over=isOverdue(t);
+  const moves=COLS.filter(c=>c[0]!==t.status).map(c=>`<button data-move="${c[0]}" data-id="${t.id}">移动到${c[1].split(" ")[1]}</button>`).join("");
+  return `<article class="card p-${t.priority}" draggable="true" data-id="${t.id}" tabindex="0" title="点击编辑，可拖拽">
+    <h3>${esc(t.title)}</h3>${t.desc?`<p>${esc(t.desc)}</p>`:""}
+    <div class="meta"><span class="badge b-${t.priority}">${PRI[t.priority]}</span>
+    ${t.tags.map(x=>`<span class="tag">#${esc(x)}</span>`).join("")}
+    ${t.due?`<span class="due ${over?"over":""}">📅 ${t.due}${over?" · 已逾期":""}</span>`:'<span class="due">无截止日期</span>'}
+    ${t.status==="done"?'<span class="doneTxt">✓ 已完成</span>':""}</div>
+    <div class="ops">${moves}<button data-edit="${t.id}">编辑</button><button data-del="${t.id}" class="danger">删除</button></div>
+  </article>`;
+}
+function render(){
+  renderStats();renderTags();
+  const list=filtered();
+  $("board").innerHTML=COLS.map(([status,name])=>{
+    const col=list.filter(t=>t.status===status);
+    return `<section class="col" data-status="${status}"><h2>${name}<span class="count">${col.length}</span></h2>
+      ${col.length?col.map(cardHTML).join(""):'<div class="empty">这里还没有任务<br>拖一张卡片过来，或新建任务</div>'}</section>`;
+  }).join("");
+  bindCards();
+}
+function moveTask(id,status){
+  const t=tasks.find(x=>x.id===id);if(!t||t.status===status)return;
+  t.status=status;t.updatedAt=Date.now();save();render();toast("已移动到「"+COLS.find(c=>c[0]===status)[1].split(" ")[1]+"」");
+}
+function bindCards(){
+  document.querySelectorAll(".card").forEach(card=>{
+    const id=card.dataset.id;
+    card.addEventListener("dragstart",e=>{card.classList.add("dragging");e.dataTransfer.setData("text/plain",id);e.dataTransfer.effectAllowed="move"});
+    card.addEventListener("dragend",()=>{card.classList.remove("dragging");document.querySelectorAll(".col").forEach(c=>c.classList.remove("dragover"))});
+    card.addEventListener("click",e=>{if(e.target.closest("button"))return;openModal(id)});
+    card.addEventListener("keydown",e=>{if(e.key==="Enter")openModal(id)});
+  });
+  document.querySelectorAll("[data-move]").forEach(b=>b.onclick=()=>moveTask(b.dataset.id,b.dataset.move));
+  document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openModal(b.dataset.edit));
+  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>delTask(b.dataset.del));
+  document.querySelectorAll(".col").forEach(col=>{
+    col.addEventListener("dragover",e=>{e.preventDefault();col.classList.add("dragover")});
+    col.addEventListener("dragleave",()=>col.classList.remove("dragover"));
+    col.addEventListener("drop",e=>{e.preventDefault();col.classList.remove("dragover");moveTask(e.dataTransfer.getData("text/plain"),col.dataset.status)});
+  });
+}
+let editingId=null;
+function openModal(id){
+  editingId=id||null;
+  const t=id?tasks.find(x=>x.id===id):null;
+  $("modalTitle").textContent=t?"编辑任务":"新建任务";
+  $("inTitle").value=t?t.title:"";$("inDesc").value=t?t.desc:"";
+  $("inPri").value=t?t.priority:"medium";$("inStatus").value=t?t.status:"todo";
+  $("inDue").value=t?t.due:"";$("inTags").value=t?t.tags.join(", "):"";
+  $("delBtn").style.display=t?"":"none";
+  $("modalWrap").classList.add("open");setTimeout(()=>$("inTitle").focus(),50);
+}
+function closeModal(){$("modalWrap").classList.remove("open");editingId=null}
+function delTask(id){
+  const t=tasks.find(x=>x.id===id);if(!t)return;
+  if(!confirm("确定删除任务「"+t.title+"」吗？删除后不能恢复。"))return;
+  tasks=tasks.filter(x=>x.id!==id);save();closeModal();render();toast("任务已删除");
+}
+$("form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const title=$("inTitle").value.trim();if(!title){alert("请填写标题");return}
+  const data={title,desc:$("inDesc").value.trim(),priority:$("inPri").value,status:$("inStatus").value,due:$("inDue").value,
+    tags:$("inTags").value.split(/[,，]/).map(s=>s.trim()).filter(Boolean),updatedAt:Date.now()};
+  if(editingId){Object.assign(tasks.find(x=>x.id===editingId),data);toast("任务已保存")}
+  else{tasks.unshift({id:"t"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),createdAt:Date.now(),...data});toast("任务已创建")}
+  save();closeModal();render();
+});
+$("newBtn").onclick=()=>openModal(null);
+$("cancelBtn").onclick=closeModal;
+$("delBtn").onclick=()=>{if(editingId)delTask(editingId)};
+$("modalWrap").addEventListener("click",e=>{if(e.target.id==="modalWrap")closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+["q","fPri","fTag","fDue"].forEach(id=>$(id).addEventListener("input",render));
+$("clearBtn").onclick=()=>{$("q").value="";$("fPri").value="";$("fTag").value="";$("fDue").value="";render()};
+render();
+</script>
+</body>
+</html>

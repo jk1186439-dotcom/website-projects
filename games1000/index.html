@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>1000个小游戏</title><meta name="description" content="1000个小游戏 - Website-Projects">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0f1226;--card:#1b1f3d;--card2:#232850;--txt:#f2f3ff;--mut:#9aa0c7;--acc:#ffd166;--acc2:#6c5ce7;--ok:#2ee6a8;--bad:#ff6b81}
+body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(1000px 500px at 80% -10%,#3a2d7a,transparent),radial-gradient(800px 400px at 0 0,#123a5e,transparent),var(--bg);color:var(--txt);min-height:100vh}
+header{padding:22px 16px 8px;text-align:center}
+h1{font-size:clamp(28px,6vw,46px);letter-spacing:1px}
+h1 b{color:var(--acc)}
+.sub{color:var(--mut);margin-top:6px;font-size:14px}
+.wrap{max-width:1100px;margin:0 auto;padding:12px 14px 40px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.toolbar input,.toolbar select{background:var(--card);color:var(--txt);border:1px solid #343a6e;border-radius:12px;padding:10px 12px;font-size:15px;outline:none}
+.toolbar input{flex:1;min-width:180px;max-width:340px}
+button{background:var(--card2);color:var(--txt);border:1px solid #3a4180;border-radius:12px;padding:10px 16px;font-size:15px;cursor:pointer}
+button:active{transform:scale(.97)}
+button.primary{background:linear-gradient(135deg,var(--acc2),#00b8d9);border:none;font-weight:700}
+button.on{background:var(--acc);color:#222;border-color:var(--acc);font-weight:700}
+.stats{text-align:center;color:var(--mut);font-size:13px;margin-bottom:10px}
+.stats b{color:var(--acc);font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid #30366b;border-radius:16px;padding:14px;cursor:pointer;position:relative;transition:.15s}
+.card:hover{transform:translateY(-3px);border-color:var(--acc2)}
+.card .ic{font-size:38px;line-height:1}
+.card .nm{font-weight:700;margin:8px 0 4px;font-size:15px}
+.card .meta{color:var(--mut);font-size:12px;line-height:1.7}
+.badge{display:inline-block;padding:1px 8px;border-radius:99px;background:#2e3570;font-size:11px;margin-right:4px}
+.badge.d0{background:#14532d}.badge.d1{background:#1e3a5f}.badge.d2{background:#5f3a1e}.badge.d3{background:#5f1e2e}
+.fav{position:absolute;top:8px;right:8px;background:none;border:none;font-size:20px;padding:4px;color:#5a6099}
+.fav.on{color:var(--acc);background:none}
+.pager{display:flex;gap:8px;justify-content:center;align-items:center;margin:20px 0;color:var(--mut)}
+.empty{text-align:center;color:var(--mut);padding:50px 0}
+#gameView{display:none}
+.gtop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:10px 0}
+.gtitle{font-size:22px;font-weight:800}
+.gdesc{color:var(--mut);font-size:13px;margin:4px 0 10px}
+.scorebar{display:flex;gap:16px;flex-wrap:wrap;background:var(--card);border:1px solid #30366b;border-radius:14px;padding:10px 16px;margin-bottom:12px;font-size:15px}
+.scorebar b{color:var(--acc);font-size:19px}
+#stage{background:rgba(10,12,30,.75);border:1px solid #30366b;border-radius:18px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:12px;min-height:340px;justify-content:center;touch-action:none;user-select:none}
+canvas{max-width:100%;height:auto;border-radius:12px;background:#12152f}
+.msg{font-size:17px;font-weight:700;text-align:center;min-height:24px}
+.msg.win{color:var(--ok)}.msg.lose{color:var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.cellgrid{display:grid;gap:6px}
+.tile{width:52px;height:52px;border-radius:10px;background:#2a2f5e;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;cursor:pointer;border:none;color:var(--txt);padding:0}
+@media(max-width:520px){.tile{width:44px;height:44px;font-size:17px}.grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}}
+input[type=number],input[type=text].gin{background:#12152f;color:var(--txt);border:1px solid #3a4180;border-radius:12px;padding:11px 14px;font-size:17px;width:170px;text-align:center;outline:none}
+.pad{display:grid;grid-template-columns:repeat(3,58px);gap:6px;justify-content:center}
+.pad button{height:52px;font-size:20px;padding:0}
+footer{text-align:center;color:#5a6099;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>🎮 <b>1000</b> 个小游戏</h1>
+<div class="sub">25 种玩法 × 40 个关卡主题 · 全部免费 · 打开就能玩</div>
+</header>
+<div class="wrap">
+<div id="homeView">
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="🔍 搜索游戏名字 / 编号">
+    <select id="catSel"><option value="">全部分类</option></select>
+    <select id="diffSel"><option value="">全部难度</option><option>简单</option><option>普通</option><option>困难</option><option>地狱</option></select>
+    <button id="randomBtn" class="primary">🎲 随机一局</button>
+    <button id="favBtn">⭐ 我的收藏</button>
+    <button id="recentBtn">🕘 最近玩过</button>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none">没有找到游戏，换个关键词试试</div>
+  <div class="pager">
+    <button id="prevBtn">⬅ 上一页</button><span id="pageInfo"></span><button id="nextBtn">下一页 ➡</button>
+  </div>
+</div>
+<div id="gameView">
+  <div class="gtop">
+    <button id="backBtn">⬅ 返回列表</button>
+    <div class="gtitle" id="gTitle"></div>
+    <button id="favBtn2">⭐ 收藏</button>
+  </div>
+  <div class="gdesc" id="gDesc"></div>
+  <div class="scorebar">
+    <span>分数 <b id="score">0</b></span>
+    <span>最佳 <b id="best">0</b></span>
+    <span id="extraInfo"></span>
+  </div>
+  <div id="stage"></div>
+  <div class="msg" id="msg"></div>
+  <div class="row" style="margin-top:10px">
+    <button id="startBtn" class="primary">▶ 开始</button>
+    <button id="pauseBtn">⏸ 暂停</button>
+    <button id="restartBtn">🔄 重开</button>
+  </div>
+  <div class="gdesc" style="text-align:center;margin-top:10px">键盘方向键 / WASD / 空格 · 手机滑动或点按</div>
+</div>
+</div>
+<footer>1000个小游戏 · 成绩与收藏保存在本机浏览器</footer>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const THEMES=["经典","极速","夜幕","森林","海洋","星空","糖果","火焰","冰雪","沙漠","彩虹","霓虹","复古","未来","花园","云端","深海","极光","熔岩","樱花","竹林","雪原","金秋","盛夏","寒冬","春日","月光","阳光","雷电","微风","山峰","河流","岛屿","城堡","太空","机器人","魔法","忍者","海盗","冠军"];
+const DIFFS=["简单","普通","困难","地狱"];
+const ENGINES=[
+{id:"snake",name:"贪吃蛇",cat:"动作",icon:"🐍",desc:"方向键/滑动控制蛇，吃食物变长，别撞墙别咬自己",play:playSnake},
+{id:"g2048",name:"2048",cat:"益智",icon:"🔢",desc:"滑动合并相同数字，冲向2048",play:play2048},
+{id:"mines",name:"扫雷",cat:"益智",icon:"💣",desc:"点开格子看数字，避开所有地雷",play:playMines},
+{id:"memory",name:"记忆翻牌",cat:"益智",icon:"🃏",desc:"翻开卡片，记住位置配对消除",play:playMemory},
+{id:"breakout",name:"打砖块",cat:"动作",icon:"🧱",desc:"移动挡板弹球，打碎所有砖块",play:playBreakout},
+{id:"tictac",name:"井字棋",cat:"棋牌",icon:"⭕",desc:"和电脑下井字棋，三连获胜",play:playTictac},
+{id:"gomoku",name:"五子棋",cat:"棋牌",icon:"⚫",desc:"和电脑下五子棋，先连五子获胜",play:playGomoku},
+{id:"guess",name:"猜数字",cat:"休闲",icon:"🎯",desc:"猜出电脑想的数字，次数越少分越高",play:playGuess},
+{id:"reaction",name:"反应速度",cat:"反应",icon:"⚡",desc:"等变绿立刻点击，测你的反应毫秒",play:playReaction},
+{id:"whack",name:"打地鼠",cat:"反应",icon:"🔨",desc:"地鼠冒头就敲，30秒拼手速",play:playWhack},
+{id:"catch",name:"接水果",cat:"动作",icon:"🧺",desc:"移动篮子接水果，躲开炸弹",play:playCatch},
+{id:"dodge",name:"躲障碍",cat:"动作",icon:"🛸",desc:"驾驶飞船躲开陨石，活得越久分越高",play:playDodge},
+{id:"math",name:"数学速算",cat:"学习",icon:"➗",desc:"限时速算，答对越多分越高",play:playMath},
+{id:"color",name:"颜色匹配",cat:"反应",icon:"🎨",desc:"点出文字的墨水颜色，别被字义骗了",play:playColor},
+{id:"sudoku",name:"数独",cat:"益智",icon:"🧩",desc:"每行每列每宫填1-9不重复",play:playSudoku},
+{id:"link",name:"连连看",cat:"益智",icon:"🔗",desc:"点两个相同图案消除，全部清完获胜",play:playLink},
+{id:"dice",name:"骰子对决",cat:"运气",icon:"🎲",desc:"掷骰子和电脑比大小，先赢5局",play:playDice},
+{id:"wheel",name:"幸运转盘",cat:"运气",icon:"🎡",desc:"转动转盘，停在高分格得分",play:playWheel},
+{id:"maze",name:"迷宫逃脱",cat:"益智",icon:"🌀",desc:"方向键/滑动走出迷宫到达终点",play:playMaze},
+{id:"match3",name:"消消乐",cat:"益智",icon:"🍬",desc:"交换相邻宝石，三连消除得分",play:playMatch3},
+{id:"shooter",name:"太空射击",cat:"射击",icon:"🚀",desc:"移动飞船射击外星人，别被撞到",play:playShooter},
+{id:"jump",name:"跳跃闯关",cat:"动作",icon:"🦘",desc:"空格/点按跳跃，越过障碍",play:playJump},
+{id:"slide",name:"数字华容道",cat:"益智",icon:"🔀",desc:"滑动数字块，按顺序排好",play:playSlide},
+{id:"typing",name:"打字挑战",cat:"学习",icon:"⌨️",desc:"快速输入屏幕上的单词",play:playTyping},
+{id:"aim",name:"瞄准训练",cat:"射击",icon:"🎯",desc:"快速点击出现的靶心，30秒拼命中",play:playAim}
+];
+const GAMES=[];
+ENGINES.forEach((e,ei)=>{for(let v=1;v<=40;v++){const id=ei*40+v;GAMES.push({id,engine:e,level:v,theme:THEMES[v-1],name:THEMES[v-1]+e.name+"·第"+v+"关",cat:e.cat,diff:DIFFS[Math.min(3,Math.floor((v-1)/10))]})}});
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let favs=new Set(store.get("g1000_fav",[])),best=store.get("g1000_best",{}),recent=store.get("g1000_recent",[]);
+let page=1,mode="all";const PER=24;
+[...new Set(ENGINES.map(e=>e.cat))].forEach(c=>{const o=document.createElement("option");o.textContent=c;$("#catSel").appendChild(o)});
+function filtered(){
+  let list=GAMES;
+  if(mode==="fav")list=list.filter(g=>favs.has(g.id));
+  if(mode==="recent")list=recent.map(id=>GAMES[id-1]).filter(Boolean);
+  const q=$("#q").value.trim(),cat=$("#catSel").value,diff=$("#diffSel").value;
+  if(q)list=list.filter(g=>g.name.includes(q)||String(g.id)===q||g.engine.name.includes(q));
+  if(cat)list=list.filter(g=>g.cat===cat);
+  if(diff)list=list.filter(g=>g.diff===diff);
+  return list;
+}
+function render(){
+  const list=filtered(),pages=Math.max(1,Math.ceil(list.length/PER));
+  page=Math.min(page,pages);
+  $("#stats").innerHTML="共 <b>1000</b> 个游戏 · 当前显示 <b>"+list.length+"</b> 个 · 已收藏 <b>"+favs.size+"</b> 个";
+  $("#grid").innerHTML=list.slice((page-1)*PER,page*PER).map(g=>
+    `<div class="card" data-id="${g.id}"><button class="fav ${favs.has(g.id)?"on":""}" data-fav="${g.id}">${favs.has(g.id)?"★":"☆"}</button>
+     <div class="ic">${g.engine.icon}</div><div class="nm">${g.name}</div>
+     <div class="meta"><span class="badge">#${g.id}</span><span class="badge">${g.cat}</span><span class="badge d${DIFFS.indexOf(g.diff)}">${g.diff}</span><br>最佳成绩：${best[g.id]||0}</div></div>`).join("");
+  $("#empty").style.display=list.length?"none":"block";
+  $("#pageInfo").textContent="第 "+page+" / "+pages+" 页";
+  document.querySelectorAll(".card").forEach(c=>c.onclick=e=>{if(e.target.dataset.fav)return;openGame(+c.dataset.id)});
+  document.querySelectorAll("[data-fav]").forEach(b=>b.onclick=e=>{e.stopPropagation();toggleFav(+b.dataset.fav);render()});
+}
+function toggleFav(id){favs.has(id)?favs.delete(id):favs.add(id);store.set("g1000_fav",[...favs])}
+["q","catSel","diffSel"].forEach(id=>$("#"+id).addEventListener("input",()=>{page=1;render()}));
+$("#prevBtn").onclick=()=>{if(page>1){page--;render();scrollTo(0,0)}};
+$("#nextBtn").onclick=()=>{page++;render();scrollTo(0,0)};
+$("#randomBtn").onclick=()=>openGame(rnd(1,1000));
+$("#favBtn").onclick=()=>{mode=mode==="fav"?"all":"fav";$("#favBtn").classList.toggle("on",mode==="fav");$("#recentBtn").classList.remove("on");page=1;render()};
+$("#recentBtn").onclick=()=>{mode=mode==="recent"?"all":"recent";$("#recentBtn").classList.toggle("on",mode==="recent");$("#favBtn").classList.remove("on");page=1;render()};
+let cur=null,api=null;
+function openGame(id){
+  cur=GAMES[id-1];
+  recent=[id,...recent.filter(x=>x!==id)].slice(0,30);store.set("g1000_recent",recent);
+  $("#homeView").style.display="none";$("#gameView").style.display="block";scrollTo(0,0);
+  $("#gTitle").textContent=cur.engine.icon+" "+cur.name;
+  $("#gDesc").textContent="#"+cur.id+" · "+cur.cat+" · "+cur.diff+" · "+cur.engine.desc;
+  $("#best").textContent=best[id]||0;
+  $("#favBtn2").textContent=favs.has(id)?"★ 已收藏":"⭐ 收藏";
+  setupStage();
+}
+function setupStage(){
+  if(api)api.destroy();
+  $("#stage").innerHTML='<div style="font-size:64px">'+cur.engine.icon+'</div><div>点「开始」进入游戏</div>';
+  $("#score").textContent=0;$("#extraInfo").textContent="";setMsg("");
+  $("#startBtn").disabled=false;$("#pauseBtn").textContent="⏸ 暂停";
+  api=null;
+}
+function setMsg(t,cls){const m=$("#msg");m.textContent=t;m.className="msg "+(cls||"")}
+function startGame(){
+  if(api)api.destroy();
+  $("#stage").innerHTML="";setMsg("");
+  const a={score:0,paused:false,ended:false,dead:false,cleanups:[],keyFn:null,
+    setScore(n){a.score=n;$("#score").textContent=n},
+    add(n){a.setScore(a.score+n)},
+    info(t){$("#extraInfo").textContent=t},
+    msg:setMsg,
+    end(win,text){if(a.ended)return;a.ended=true;setMsg(text,win?"win":"lose");
+      if(a.score>(best[cur.id]||0)){best[cur.id]=a.score;store.set("g1000_best",best);$("#best").textContent=a.score}},
+    every(ms,fn){const t=setInterval(()=>{if(!a.paused&&!a.dead&&!a.ended)fn()},ms);a.cleanups.push(()=>clearInterval(t));return t},
+    after(ms,fn){const t=setTimeout(()=>{if(!a.dead)fn()},ms);a.cleanups.push(()=>clearTimeout(t));return t},
+    loop(fn){let last=performance.now();const step=t=>{if(a.dead)return;const dt=Math.min(50,t-last);last=t;
+      if(!a.paused&&!a.ended)fn(dt);requestAnimationFrame(step)};requestAnimationFrame(step)},
+    onKey(fn){a.keyFn=fn},
+    cleanup(fn){a.cleanups.push(fn)},
+    destroy(){a.dead=true;a.cleanups.forEach(f=>{try{f()}catch(e){}})}
+  };
+  api=a;$("#startBtn").disabled=true;
+  cur.engine.play($("#stage"),cur,a);
+}
+$("#startBtn").onclick=startGame;
+$("#restartBtn").onclick=()=>{startGame()};
+$("#pauseBtn").onclick=()=>{if(!api)return;api.paused=!api.paused;$("#pauseBtn").textContent=api.paused?"▶ 继续":"⏸ 暂停";setMsg(api.paused?"已暂停":"")};
+$("#backBtn").onclick=()=>{if(api)api.destroy();api=null;$("#gameView").style.display="none";$("#homeView").style.display="block";render()};
+$("#favBtn2").onclick=()=>{toggleFav(cur.id);$("#favBtn2").textContent=favs.has(cur.id)?"★ 已收藏":"⭐ 收藏"};
+document.addEventListener("keydown",e=>{
+  if(!api||!api.keyFn||$("#gameView").style.display==="none")return;
+  if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();
+  if(!api.paused)api.keyFn(e.key);
+});
+let tx=0,ty=0;
+$("#stage").addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+$("#stage").addEventListener("touchend",e=>{
+  if(!api||!api.keyFn||api.paused)return;
+  const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+  if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;
+  api.keyFn(Math.abs(dx)>Math.abs(dy)?(dx>0?"ArrowRight":"ArrowLeft"):(dy>0?"ArrowDown":"ArrowUp"));
+},{passive:true});
+function mkCanvas(stage,w,h){const c=document.createElement("canvas");c.width=w||420;c.height=h||420;stage.appendChild(c);return c}
+function el(stage,tag,html,cls){const e=document.createElement(tag);if(html!=null)e.innerHTML=html;if(cls)e.className=cls;stage.appendChild(e);return e}
+function dirPad(stage,api){const p=el(stage,"div","","pad");
+  [["","ArrowUp","⬆"],["ArrowLeft","◀"],["ArrowDown","⬇"],["ArrowRight","▶"]].forEach(()=>{});
+  p.innerHTML='<span></span><button data-k="ArrowUp">⬆</button><span></span><button data-k="ArrowLeft">◀</button><button data-k="ArrowDown">⬇</button><button data-k="ArrowRight">▶</button>';
+  p.querySelectorAll("button").forEach(b=>b.onclick=()=>api.keyFn&&api.keyFn(b.dataset.k));return p}
+const COLORS=["#ffd166","#6c5ce7","#00b8d9","#2ee6a8","#ff6b81","#ff9f43","#a55eea","#45aaf2"];
+function playSnake(stage,g,api){
+  const c=mkCanvas(stage,400,400),x=c.getContext("2d"),N=20,S=20;
+  let snake=[{x:10,y:10}],dir={x:1,y:0},nd=dir,food=place();
+  function place(){let f;do{f={x:rnd(0,N-1),y:rnd(0,N-1)}}while(snake.some(s=>s.x===f.x&&s.y===f.y));return f}
+  api.onKey(k=>{const m={ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]}[k];
+    if(m&&!(m[0]===-dir.x&&m[1]===-dir.y))nd={x:m[0],y:m[1]}});
+  dirPad(stage,api);
+  api.every(Math.max(60,190-g.level*3),()=>{
+    dir=nd;const h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
+    if(h.x<0||h.y<0||h.x>=N||h.y>=N||snake.some(s=>s.x===h.x&&s.y===h.y)){api.end(false,"💀 撞到了！得分 "+api.score);return}
+    snake.unshift(h);
+    if(h.x===food.x&&h.y===food.y){api.add(10);food=place()}else snake.pop();
+    x.fillStyle="#12152f";x.fillRect(0,0,400,400);
+    x.fillStyle="#ff6b81";x.beginPath();x.arc(food.x*S+10,food.y*S+10,8,0,7);x.fill();
+    snake.forEach((s,i)=>{x.fillStyle=i?"#2ee6a8":"#ffd166";x.fillRect(s.x*S+1,s.y*S+1,S-2,S-2)});
+  });
+}
+function play2048(stage,g,api){
+  let b=Array(16).fill(0);
+  const grid=el(stage,"div","","cellgrid");grid.style.gridTemplateColumns="repeat(4,58px)";
+  const cells=[];for(let i=0;i<16;i++){const t=el(grid,"button","","tile");t.style.width="58px";t.style.height="58px";cells.push(t)}
+  dirPad(stage,api);
+  function add(){const e=b.map((v,i)=>v?null:i).filter(v=>v!==null);if(e.length)b[e[rnd(0,e.length-1)]]=Math.random()<.9?2:4}
+  function draw(){b.forEach((v,i)=>{cells[i].textContent=v||"";cells[i].style.background=v?COLORS[Math.min(7,Math.log2(v)-1)]:"#2a2f5e";cells[i].style.color=v>4?"#fff":"#222"})}
+  function move(dx,dy){let moved=false;const idx=[...Array(16).keys()];
+    idx.sort((p,q)=>dx?(q%4-p%4)*dx:dy?(Math.floor(q/4)-Math.floor(p/4))*dy:0);
+    idx.forEach(i=>{if(!b[i])return;let cx=i%4,cy=Math.floor(i/4);
+      while(true){const nx=cx+dx,ny=cy+dy;if(nx<0||nx>3||ny<0||ny>3)break;const ni=ny*4+nx,ci=cy*4+cx;
+        if(!b[ni]){b[ni]=b[ci];b[ci]=0;cx=nx;cy=ny;moved=true}
+        else if(b[ni]===b[ci]&&b[ni]>0){b[ni]*=2;b[ci]=0;api.add(b[ni]);moved=true;break}
+        else break}});
+    if(moved){add();draw();
+      if(b.includes(2048))api.end(true,"🎉 达成2048！得分 "+api.score);
+      else if(!b.includes(0)&&![0,1,2,3].some(r=>[0,1,2].some(cc=>b[r*4+cc]===b[r*4+cc+1]))&&![0,1,2].some(r=>[0,1,2,3].some(cc=>b[r*4+cc]===b[(r+1)*4+cc])))
+        api.end(false,"😢 没路了，得分 "+api.score)}}
+  api.onKey(k=>{const m={ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]}[k];if(m)move(m[0],m[1])});
+  add();add();draw();
+}
+function playMines(stage,g,api){
+  const N=9,mines=Math.min(20,8+g.level),total=N*N;
+  const mine=new Set();while(mine.size<mines)mine.add(rnd(0,total-1));
+  const open=new Set(),flag=new Set();let flagMode=false;
+  const bar=el(stage,"div","","row");
+  const fb=el(bar,"button","🚩 插旗模式：关");fb.onclick=()=>{flagMode=!flagMode;fb.textContent="🚩 插旗模式："+(flagMode?"开":"关");fb.classList.toggle("on",flagMode)};
+  api.info("地雷 "+mines+" 颗");
+  const grid=el(stage,"div","","cellgrid");grid.style.gridTemplateColumns="repeat(9,40px)";grid.style.gap="3px";
+  const cells=[];
+  const around=i=>{const cx=i%N,cy=Math.floor(i/N),r=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const x=cx+dx,y=cy+dy;if(x>=0&&x<N&&y>=0&&y<N&&(dx||dy))r.push(y*N+x)}return r};
+  function reveal(i){if(open.has(i)||flag.has(i))return;open.add(i);
+    const n=around(i).filter(j=>mine.has(j)).length;
+    cells[i].textContent=n||"";cells[i].style.background="#171b3a";cells[i].style.color=COLORS[n%8];
+    if(!n)around(i).forEach(reveal)}
+  for(let i=0;i<total;i++){const t=el(grid,"button","","tile");t.style.width="40px";t.style.height="40px";t.style.fontSize="16px";cells.push(t);
+    t.onclick=()=>{if(api.ended||api.paused)return;
+      if(flagMode){flag.has(i)?flag.delete(i):flag.add(i);t.textContent=flag.has(i)?"🚩":"";return}
+      if(mine.has(i)){t.textContent="💣";t.style.background="#ff6b81";mine.forEach(m=>cells[m].textContent="💣");api.end(false,"💥 踩到雷了！");return}
+      reveal(i);api.setScore(open.size*10);
+      if(open.size===total-mines)api.end(true,"🎉 扫雷成功！得分 "+api.score)}}
+}
+function playMemory(stage,g,api){
+  const pairs=Math.min(12,4+Math.floor(g.level/4)),icons=shuffle(["🍎","🍌","🍇","🍓","🍑","🍍","🥝","🍒","🥭","🍋","🍉","🥥"].slice()).slice(0,pairs);
+  const deck=shuffle([...icons,...icons]);let first=null,lock=false,done=0,moves=0;
+  const cols=pairs<=6?4:6,grid=el(stage,"div","","cellgrid");grid.style.gridTemplateColumns="repeat("+cols+",56px)";
+  deck.forEach(ic=>{const t=el(grid,"button","❓","tile");t.style.width="56px";t.style.height="56px";
+    t.onclick=()=>{if(lock||api.paused||t.dataset.done||t===first)return;t.textContent=ic;
+      if(!first){first=t;return}
+      moves++;const a=first;first=null;
+      if(a.textContent===ic){a.dataset.done=t.dataset.done=1;done++;api.add(50);
+        if(done===pairs)api.end(true,"🎉 全部配对！用了 "+moves+" 步，得分 "+api.score)}
+      else{lock=true;api.after(650,()=>{a.textContent="❓";t.textContent="❓";lock=false})}}});
+}
+function playBreakout(stage,g,api){
+  const c=mkCanvas(stage,420,420),x=c.getContext("2d");
+  let px=170,bx=210,by=360,vx=3,vy=-4,lives=3;
+  const rows=Math.min(7,3+Math.floor(g.level/8)),cols=8,bricks=[];
+  for(let r=0;r<rows;r++)for(let col=0;col<cols;col++)bricks.push({x:8+col*51,y:40+r*24,on:true,c:COLORS[r%8]});
+  const setP=e=>{const r=c.getBoundingClientRect();px=Math.max(0,Math.min(340,(e.clientX-r.left)/r.width*420-40))};
+  c.addEventListener("pointermove",setP);c.addEventListener("pointerdown",setP);
+  api.onKey(k=>{if(k==="ArrowLeft"||k==="a")px=Math.max(0,px-28);if(k==="ArrowRight"||k==="d")px=Math.min(340,px+28)});
+  dirPad(stage,api);
+  api.loop(dt=>{const s=dt/16;bx+=vx*s;by+=vy*s;
+    if(bx<8||bx>412)vx*=-1;if(by<8)vy=Math.abs(vy);
+    if(by>392&&by<408&&bx>px&&bx<px+80)vy=-Math.abs(vy);
+    if(by>425){lives--;api.info("剩余生命 "+lives);bx=210;by=360;vy=-4;
+      if(lives<=0){api.end(false,"💀 球掉完了，得分 "+api.score);return}}
+    bricks.forEach(b=>{if(b.on&&bx>b.x&&bx<b.x+47&&by>b.y&&by<b.y+20){b.on=false;vy*=-1;api.add(20)}});
+    if(bricks.every(b=>!b.on)){api.end(true,"🎉 砖块全清！得分 "+api.score);return}
+    x.fillStyle="#12152f";x.fillRect(0,0,420,420);
+    bricks.forEach(b=>{if(b.on){x.fillStyle=b.c;x.fillRect(b.x,b.y,47,20)}});
+    x.fillStyle="#ffd166";x.fillRect(px,398,80,12);
+    x.fillStyle="#fff";x.beginPath();x.arc(bx,by,8,0,7);x.fill();
+  });
+}
+function playTictac(stage,g,api){
+  let b=Array(9).fill(""),turn=true;
+  const grid=el(stage,"div","","cellgrid");grid.style.gridTemplateColumns="repeat(3,84px)";
+  const cells=[];const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  const win=p=>lines.some(l=>l.every(i=>b[i]===p));
+  function draw(){cells.forEach((t,i)=>{t.textContent=b[i];t.style.color=b[i]==="X"?"#2ee6a8":"#ff6b81"})}
+  function ai(){if(api.ended)return;const empty=b.map((v,i)=>v?null:i).filter(v=>v!==null);
+    if(!empty.length){api.end(false,"🤝 平局");return}
+    let pick=null;
+    for(const p of["O","X"]){for(const i of empty){b[i]=p;if(win(p))pick=i;b[i]="";if(pick!==null)break}if(pick!==null)break}
+    if(pick===null)pick=g.level>15&&empty.includes(4)?4:empty[rnd(0,empty.length-1)];
+    b[pick]="O";draw();
+    if(win("O"))api.end(false,"😢 电脑赢了");
+    else if(!b.includes(""))api.end(false,"🤝 平局");
+    else turn=true}
+  for(let i=0;i<9;i++){const t=el(grid,"button","","tile");t.style.width="84px";t.style.height="84px";t.style.fontSize="40px";cells.push(t);
+    t.onclick=()=>{if(!turn||b[i]||api.paused||api.ended)return;b[i]="X";turn=false;draw();
+      if(win("X")){api.setScore(100+g.level*5);api.end(true,"🎉 你赢了！")}
+      else if(!b.includes(""))api.end(false,"🤝 平局");
+      else api.after(400,ai)}}
+  el(stage,"div","你是 ❌，电脑是 ⭕");
+}
+function playGomoku(stage,g,api){
+  const N=13,S=32,c=mkCanvas(stage,N*S,N*S),x=c.getContext("2d");
+  const b=Array(N*N).fill(0);let turn=true;
+  function draw(){x.fillStyle="#e8c07d";x.fillRect(0,0,N*S,N*S);x.strokeStyle="#8a6a35";
+    for(let i=0;i<N;i++){x.beginPath();x.moveTo(S/2+i*S,S/2);x.lineTo(S/2+i*S,N*S-S/2);x.stroke();
+      x.beginPath();x.moveTo(S/2,S/2+i*S);x.lineTo(N*S-S/2,S/2+i*S);x.stroke()}
+    b.forEach((v,i)=>{if(v){x.fillStyle=v===1?"#111":"#fff";x.beginPath();
+      x.arc(S/2+(i%N)*S,S/2+Math.floor(i/N)*S,13,0,7);x.fill();x.stroke()}})}
+  function check(i,p){const cx=i%N,cy=Math.floor(i/N);
+    return[[1,0],[0,1],[1,1],[1,-1]].some(([dx,dy])=>{let n=1;
+      for(const s of[1,-1]){let px=cx+dx*s,py=cy+dy*s;
+        while(px>=0&&px<N&&py>=0&&py<N&&b[py*N+px]===p){n++;px+=dx*s;py+=dy*s}}
+      return n>=5})}
+  function ai(){const cand=new Set();
+    b.forEach((v,i)=>{if(v){const cx=i%N,cy=Math.floor(i/N);
+      for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){const px=cx+dx,py=cy+dy;
+        if(px>=0&&px<N&&py>=0&&py<N&&!b[py*N+px])cand.add(py*N+px)}}});
+    const list=[...cand];if(!list.length)return;
+    let pick=null;
+    for(const p of[2,1]){for(const i of list){b[i]=p;if(check(i,p))pick=i;b[i]=0;if(pick!==null)break}if(pick!==null)break}
+    if(pick===null)pick=list[rnd(0,list.length-1)];
+    b[pick]=2;draw();
+    if(check(pick,2))api.end(false,"😢 电脑五连，你输了");else turn=true}
+  c.onclick=e=>{if(!turn||api.paused||api.ended)return;const r=c.getBoundingClientRect();
+    const cx=Math.round(((e.clientX-r.left)/r.width*N*S-S/2)/S),cy=Math.round(((e.clientY-r.top)/r.height*N*S-S/2)/S);
+    if(cx<0||cx>=N||cy<0||cy>=N)return;const i=cy*N+cx;if(b[i])return;
+    b[i]=1;turn=false;draw();api.add(10);
+    if(check(i,1)){api.add(500);api.end(true,"🎉 五连！你赢了，得分 "+api.score)}
+    else api.after(350,ai)};
+  el(stage,"div","你执黑先行，点棋盘落子");draw();
+}
+function playGuess(stage,g,api){
+  const max=50+g.level*10,target=rnd(1,max);let tries=0;
+  el(stage,"div","我心里想了一个 1 ~ "+max+" 的数字");
+  const inp=el(stage,"input");inp.type="number";inp.placeholder="输入数字";
+  const btn=el(stage,"button","猜！","primary"),hint=el(stage,"div","");
+  function go(){const v=+inp.value;if(!v)return;tries++;
+    if(v===target){api.setScore(Math.max(10,1000-tries*80));api.end(true,"🎉 猜中了！用了 "+tries+" 次")}
+    else hint.textContent=v<target?"⬆ 太小了，再大一点（已猜 "+tries+" 次）":"⬇ 太大了，再小一点（已猜 "+tries+" 次）";
+    inp.value="";inp.focus()}
+  btn.onclick=go;inp.onkeydown=e=>{if(e.key==="Enter")go()};inp.focus();
+}
+function playReaction(stage,g,api){
+  const box=el(stage,"button","点我开始","primary");
+  box.style.cssText="width:min(88vw,380px);height:260px;font-size:26px;border-radius:20px";
+  let state=0,t0=0,round=0,total=0,timer=null;
+  box.onclick=()=>{if(api.paused||api.ended)return;
+    if(state===0){state=1;box.textContent="等变绿……别急";box.style.background="#ff6b81";
+      timer=api.after(rnd(900,3200),()=>{if(state!==1)return;state=2;t0=performance.now();
+        box.textContent="点！！！";box.style.background="#2ee6a8"})}
+    else if(state===1){clearTimeout(timer);state=0;box.textContent="太急了！点我重试";box.style.background="#ffd166"}
+    else{const ms=Math.round(performance.now()-t0);round++;total+=ms;state=0;
+      api.setScore(Math.max(0,round*500-Math.round(total/2)));
+      if(round>=5)api.end(true,"⚡ 平均反应 "+Math.round(total/5)+" 毫秒，得分 "+api.score);
+      else{box.textContent=ms+" 毫秒！第 "+(round+1)+"/5 轮，点我继续";box.style.background=""}}};
+}
+function playWhack(stage,g,api){
+  const grid=el(stage,"div","","cellgrid");grid.style.gridTemplateColumns="repeat(3,92px)";
+  const cells=[];let active=-1,time=30;
+  for(let i=0;i<9;i++){const t=el(grid,"button","🕳️","tile");
+    t.style.width="92px";t.style.height="92px";t.style.fontSize="44px";cells.push(t);
+    t.onclick=()=>{if(api.paused||api.ended)return;
+      if(i===active){api.add(20);cells[i].textContent="💥";active=-1}
+      else api.add(-5)}}
+  api.info("剩余 30 秒");
+  api.every(Math.max(420,900-g.level*12),()=>{cells.forEach(t=>t.textContent="🕳️");
+    active=rnd(0,8);cells[active].textContent="🐹"});
+  api.every(1000,()=>{time--;api.info("剩余 "+time+" 秒");
+    if(time<=0)api.end(api.score>0,"⏰ 时间到！得分 "+api.score)});
+}
+function playCatch(stage,g,api){
+  const c=mkCanvas(stage,420,420),x=c.getContext("2d");
+  let px=185,lives=3,time=45;const items=[];
+  const setP=e=>{const r=c.getBoundingClientRect();px=Math.max(0,Math.min(370,(e.clientX-r.left)/r.width*420-25))};
+  c.addEventListener("pointermove",setP);c.addEventListener("pointerdown",setP);
+  api.onKey(k=>{if(k==="ArrowLeft"||k==="a")px=Math.max(0,px-30);if(k==="ArrowRight"||k==="d")px=Math.min(370,px+30)});
+  dirPad(stage,api);api.info("生命 3 · 45秒");
+  api.every(650,()=>items.push({x:rnd(20,390),y:-20,v:2+Math.random()*2+g.level*.05,bomb:Math.random()<.18,
+    e:["🍎","🍌","🍇","🍓","🍑"][rnd(0,4)]}));
+  api.every(1000,()=>{time--;api.info("生命 "+lives+" · "+time+"秒");
+    if(time<=0)api.end(true,"🎉 时间到！得分 "+api.score)});
+  api.loop(dt=>{const s=dt/16;x.fillStyle="#12152f";x.fillRect(0,0,420,420);
+    x.font="42px serif";x.fillText("🧺",px,412);
+    for(let i=items.length-1;i>=0;i--){const it=items[i];it.y+=it.v*s;
+      x.font="34px serif";x.fillText(it.bomb?"💣":it.e,it.x,it.y);
+      if(it.y>372&&it.y<420&&it.x>px-14&&it.x<px+56){items.splice(i,1);
+        if(it.bomb){lives--;api.info("生命 "+lives+" · "+time+"秒");
+          if(lives<=0){api.end(false,"💥 炸没了，得分 "+api.score);return}}
+        else api.add(20)}
+      else if(it.y>440)items.splice(i,1)}});
+}
+function playDodge(stage,g,api){
+  const c=mkCanvas(stage,420,420),x=c.getContext("2d");
+  let px=195,py=350;const rocks=[];let t=0;
+  const setP=e=>{const r=c.getBoundingClientRect();
+    px=(e.clientX-r.left)/r.width*420-18;py=(e.clientY-r.top)/r.height*420-18};
+  c.addEventListener("pointermove",setP);c.addEventListener("pointerdown",setP);
+  api.onKey(k=>{const m={ArrowUp:[0,-26],w:[0,-26],ArrowDown:[0,26],s:[0,26],ArrowLeft:[-26,0],a:[-26,0],ArrowRight:[26,0],d:[26,0]}[k];
+    if(m){px=Math.max(0,Math.min(384,px+m[0]));py=Math.max(0,Math.min(384,py+m[1]))}});
+  dirPad(stage,api);
+  api.every(420,()=>rocks.push({x:rnd(0,390),y:-30,v:2.4+Math.random()*2+g.level*.07,r:rnd(13,26)}));
+  api.loop(dt=>{const s=dt/16;t+=dt;api.setScore(Math.floor(t/100));
+    x.fillStyle="#0b0e24";x.fillRect(0,0,420,420);
+    x.font="38px serif";x.fillText("🛸",px,py+34);
+    for(let i=rocks.length-1;i>=0;i--){const r=rocks[i];r.y+=r.v*s;
+      x.font=r.r*2+"px serif";x.fillText("☄️",r.x,r.y);
+      if(Math.abs(r.x-px)<30&&Math.abs(r.y-(py+10))<34){api.end(false,"💥 撞上陨石！坚持得分 "+api.score);return}
+      if(r.y>460)rocks.splice(i,1)}});
+}
+function playMath(stage,g,api){
+  let time=60,ans=0,right=0;
+  const q=el(stage,"div","","msg");q.style.fontSize="40px";
+  const row=el(stage,"div","","row");
+  const inp=el(row,"input");inp.type="number";inp.placeholder="答案";
+  const btn=el(row,"button","提交","primary");
+  function next(){const max=10+g.level*3,op=["+","-","×"][rnd(0,g.level>8?2:1)];
+    let a=rnd(2,max),b=rnd(2,op==="×"?12:max);
+    if(op==="-"&&b>a)[a,b]=[b,a];
+    ans=op==="+"?a+b:op==="-"?a-b:a*b;
+    q.textContent=a+" "+op+" "+b+" = ?";inp.value="";inp.focus()}
+  function go(){if(+inp.value===ans){right++;api.add(30);api.msg("✅ 答对 "+right+" 题")}
+    else api.msg("❌ 答案是 "+ans,"lose");next()}
+  btn.onclick=go;inp.onkeydown=e=>{if(e.key==="Enter")go()};
+  api.info("剩余 60 秒");
+  api.every(1000,()=>{time--;api.info("剩余 "+time+" 秒 · 答对 "+right);
+    if(time<=0)api.end(right>0,"⏰ 时间到！答对 "+right+" 题，得分 "+api.score)});
+  next();
+}
+function playColor(stage,g,api){
+  const names=["红","蓝","绿","黄","紫","橙"],cols=["#ff4757","#45aaf2","#2ee6a8","#ffd166","#a55eea","#ff9f43"];
+  let time=30,right=0,ink=0;
+  const word=el(stage,"div","","msg");word.style.fontSize="72px";
+  const row=el(stage,"div","","row");
+  names.forEach((n,i)=>{const b=el(row,"button",n);b.style.background=cols[i];b.style.color="#111";b.style.fontWeight="800";
+    b.onclick=()=>{if(api.paused||api.ended)return;
+      if(i===ink){right++;api.add(25);api.msg("✅ 对！")}else{api.add(-10);api.msg("❌ 要点墨水颜色","lose")}
+      next()}});
+  function next(){ink=rnd(0,5);let w=rnd(0,5);if(w===ink)w=(w+1)%6;
+    word.textContent=names[w];word.style.color=cols[ink]}
+  api.info("剩余 30 秒");
+  api.every(1000,()=>{time--;api.info("剩余 "+time+" 秒 · 答对 "+right);
+    if(time<=0)api.end(right>0,"⏰ 时间到！答对 "+right+" 次，得分 "+api.score)});
+  next();
+}
+function playSudoku(stage,g,api){
+  const base=[...Array(9)].map((_,r)=>[...Array(9)].map((_,cc)=>(r*3+Math.floor(r/3)+cc)%9+1));
+  const dig=shuffle([1,2,3,4,5,6,7,8,9]);
+  const sol=base.map(r=>r.map(v=>dig[v-1]));
+  const holes=Math.min(55,26+g.level),puz=sol.map(r=>r.slice());
+  shuffle([...Array(81).keys()]).slice(0,holes).forEach(i=>puz[Math.floor(i/9)][i%9]=0);
+  let sel=null,wrong=0;
+  const grid=el(stage,"div","","cellgrid");grid.style.gridTemplateColumns="repeat(9,42px)";grid.style.gap="2px";
+  const cells=[];
+  for(let i=0;i<81;i++){const r=Math.floor(i/9),cc=i%9;
+    const t=el(grid,"button",puz[r][cc]||"","tile");
+    t.style.width="42px";t.style.height="42px";t.style.fontSize="18px";
+    if(puz[r][cc]){t.style.background="#171b3a";t.style.color="#9aa0c7"}
+    if(cc%3===2)t.style.marginRight="4px";if(r%3===2)t.style.marginBottom="4px";
+    cells.push(t);
+    t.onclick=()=>{if(puz[r][cc]||api.ended)return;sel=i;
+      cells.forEach((c2,j)=>c2.style.outline=j===i?"3px solid #ffd166":"")}}
+  const pad=el(stage,"div","","row");
+  for(let n=1;n<=9;n++){const b=el(pad,"button",n);b.style.width="44px";
+    b.onclick=()=>{if(sel===null||api.paused||api.ended)return;
+      const r=Math.floor(sel/9),cc=sel%9;
+      if(n===sol[r][cc]){puz[r][cc]=n;cells[sel].textContent=n;cells[sel].style.color="#2ee6a8";api.add(20);sel=null;
+        if(puz.every(row=>row.every(v=>v)))api.end(true,"🎉 数独完成！得分 "+api.score)}
+      else{wrong++;api.add(-15);api.msg("❌ 不对，已错 "+wrong+" 次","lose")}}};
+  el(stage,"div","先点空格，再点数字");
+}
+function playLink(stage,g,api){
+  const pairs=Math.min(18,8+Math.floor(g.level/3));
+  const icons=["🍎","🍌","🍇","🍓","🍑","🍍","🥝","🍒","🥭","🍋","🍉","🥥","🍐","🍊","🫐","🍈","🥑","🍆"];
+  const deck=shuffle([...icons.slice(0,pairs),...icons.slice(0,pairs)]);
+  let first=null,done=0,time=0;
+  const grid=el(stage,"div","","cellgrid");grid.style.gridTemplateColumns="repeat(6,54px)";
+  deck.forEach(ic=>{const t=el(grid,"button",ic,"tile");t.style.width="54px";t.style.height="54px";
+    t.onclick=()=>{if(api.paused||api.ended||t.dataset.done)return;
+      if(!first){first=t;t.style.outline="3px solid #ffd166";return}
+      if(first===t)return;
+      if(first.textContent===ic){first.dataset.done=t.dataset.done=1;
+        first.style.visibility=t.style.visibility="hidden";done++;api.add(40);first=null;
+        if(done===pairs)api.end(true,"🎉 全部消除！用时 "+time+" 秒，得分 "+api.score)}
+      else{first.style.outline="";first=t;t.style.outline="3px solid #ffd166"}}});
+  api.every(1000,()=>{time++;api.info("用时 "+time+" 秒")});
+}
+function playDice(stage,g,api){
+  const faces=["⚀","⚁","⚂","⚃","⚄","⚅"];let me=0,cpu=0;
+  const show=el(stage,"div","","msg");show.style.fontSize="64px";show.textContent="🎲 VS 🎲";
+  const info=el(stage,"div","你 0 : 0 电脑（先赢5局）");
+  const btn=el(stage,"button","掷骰子！","primary");btn.style.fontSize="20px";
+  btn.onclick=()=>{if(api.paused||api.ended)return;
+    const a=rnd(1,6),b=rnd(1,6);
+    show.textContent=faces[a-1]+" VS "+faces[b-1];
+    if(a>b){me++;api.add(50)}else if(b>a)cpu++;
+    info.textContent="你 "+me+" : "+cpu+" 电脑（先赢5局）"+(a===b?" · 平局":"");
+    if(me>=5)api.end(true,"🎉 你赢了整场！得分 "+api.score);
+    else if(cpu>=5)api.end(false,"😢 电脑赢了整场")};
+}
+function playWheel(stage,g,api){
+  const c=mkCanvas(stage,380,380),x=c.getContext("2d");
+  const prizes=[10,50,20,100,5,200,30,500];let ang=0,spinning=false,spins=5;
+  function draw(){x.clearRect(0,0,380,380);
+    prizes.forEach((p,i)=>{const a=ang+i*Math.PI/4;
+      x.fillStyle=COLORS[i];x.beginPath();x.moveTo(190,190);
+      x.arc(190,190,170,a,a+Math.PI/4);x.fill();
+      x.save();x.translate(190,190);x.rotate(a+Math.PI/8);
+      x.fillStyle="#111";x.font="bold 20px sans-serif";x.fillText(p,105,7);x.restore()});
+    x.fillStyle="#fff";x.beginPath();x.moveTo(190,2);x.lineTo(172,34);x.lineTo(208,34);x.fill();
+    x.fillStyle="#1b1f3d";x.beginPath();x.arc(190,190,44,0,7);x.fill();
+    x.fillStyle="#ffd166";x.font="bold 18px sans-serif";x.textAlign="center";x.fillText("转盘",190,197);x.textAlign="left"}
+  const btn=el(stage,"button","🎡 转！（剩5次）","primary");btn.style.fontSize="20px";
+  btn.onclick=()=>{if(spinning||api.paused||api.ended||spins<=0)return;
+    spinning=true;spins--;btn.textContent="🎡 转！（剩"+spins+"次）";
+    let v=.35+Math.random()*.25;
+    const step=()=>{if(api.dead)return;ang+=v;v*=.985;draw();
+      if(v>.004&&!api.paused)requestAnimationFrame(step);
+      else if(api.paused)requestAnimationFrame(step);
+      else{spinning=false;
+        const idx=((Math.floor((-Math.PI/2-ang)/(Math.PI/4))%8)+8)%8;
+        api.add(prizes[idx]);api.msg("🎉 停在 "+prizes[idx]+" 分！");
+        if(spins<=0)api.end(true,"🎡 转完啦，总分 "+api.score)}};
+    requestAnimationFrame(step)};
+  draw();
+}
+function playMaze(stage,g,api){
+  const N=Math.min(25,11+Math.floor(g.level/3)*2),S=Math.floor(420/N);
+  const c=mkCanvas(stage,N*S,N*S),x=c.getContext("2d");
+  const wall=Array(N*N).fill(1);const stack=[[1,1]];wall[N+1]=0;
+  while(stack.length){const[cx,cy]=stack[stack.length-1];
+    const nb=[[2,0],[-2,0],[0,2],[0,-2]].filter(([dx,dy])=>{
+      const nx=cx+dx,ny=cy+dy;return nx>0&&nx<N-1&&ny>0&&ny<N-1&&wall[ny*N+nx]});
+    if(!nb.length){stack.pop();continue}
+    const[dx,dy]=nb[rnd(0,nb.length-1)];
+    wall[(cy+dy/2)*N+cx+dx/2]=0;wall[(cy+dy)*N+cx+dx]=0;stack.push([cx+dx,cy+dy])}
+  let px=1,py=1,steps=0;const ex=N-2,ey=N-2;wall[ey*N+ex]=0;
+  function draw(){x.fillStyle="#12152f";x.fillRect(0,0,N*S,N*S);
+    for(let i=0;i<N*N;i++)if(wall[i]){x.fillStyle="#3a4180";
+      x.fillRect((i%N)*S,Math.floor(i/N)*S,S,S)}
+    x.font=S+"px serif";x.fillText("🏁",ex*S,ey*S+S-2);x.fillText("🐰",px*S,py*S+S-2)}
+  api.onKey(k=>{const m={ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]}[k];
+    if(!m)return;const nx=px+m[0],ny=py+m[1];
+    if(nx<0||ny<0||nx>=N||ny>=N||wall[ny*N+nx])return;
+    px=nx;py=ny;steps++;api.setScore(Math.max(0,1000-steps*5));draw();
+    if(px===ex&&py===ey)api.end(true,"🎉 走出迷宫！用了 "+steps+" 步，得分 "+api.score)});
+  dirPad(stage,api);draw();
+}
+function playMatch3(stage,g,api){
+  const N=7,icons=["🍬","🍭","🍫","🍩","🍪","🧁"];
+  let b=Array(N*N).fill(0).map(()=>rnd(0,5)),sel=null,moves=25;
+  const grid=el(stage,"div","","cellgrid");grid.style.gridTemplateColumns="repeat(7,50px)";grid.style.gap="4px";
+  const cells=[];
+  function matches(){const s=new Set();
+    for(let r=0;r<N;r++)for(let cc=0;cc<N-2;cc++){const v=b[r*N+cc];
+      if(v>=0&&v===b[r*N+cc+1]&&v===b[r*N+cc+2])[0,1,2].forEach(d=>s.add(r*N+cc+d))}
+    for(let r=0;r<N-2;r++)for(let cc=0;cc<N;cc++){const v=b[r*N+cc];
+      if(v>=0&&v===b[(r+1)*N+cc]&&v===b[(r+2)*N+cc])[0,1,2].forEach(d=>s.add((r+d)*N+cc))}
+    return s}
+  function settle(){let m=matches(),guard=0;
+    while(m.size&&guard++<20){api.add(m.size*20);m.forEach(i=>b[i]=-1);
+      for(let cc=0;cc<N;cc++){const col=[];
+        for(let r=N-1;r>=0;r--)if(b[r*N+cc]>=0)col.push(b[r*N+cc]);
+        for(let r=N-1;r>=0;r--)b[r*N+cc]=col[N-1-r]!==undefined?col[N-1-r]:rnd(0,5)}
+      m=matches()}
+    draw()}
+  function draw(){cells.forEach((t,i)=>{t.textContent=icons[b[i]];
+    t.style.outline=sel===i?"3px solid #ffd166":""});api.info("剩余步数 "+moves)}
+  for(let i=0;i<N*N;i++){const t=el(grid,"button","","tile");
+    t.style.width="50px";t.style.height="50px";cells.push(t);
+    t.onclick=()=>{if(api.paused||api.ended)return;
+      if(sel===null){sel=i;draw();return}
+      const a=sel;sel=null;
+      const adj=Math.abs(a%N-i%N)+Math.abs(Math.floor(a/N)-Math.floor(i/N))===1;
+      if(!adj){sel=i;draw();return}
+      [b[a],b[i]]=[b[i],b[a]];
+      if(matches().size){moves--;settle();
+        if(moves<=0)api.end(api.score>0,"🍬 步数用完，得分 "+api.score)}
+      else{[b[a],b[i]]=[b[i],b[a]];draw();api.msg("这样换不能消除","lose")}}};
+  settle();
+}
+function playShooter(stage,g,api){
+  const c=mkCanvas(stage,420,420),x=c.getContext("2d");
+  let px=195,lives=3;const bullets=[],foes=[];
+  const setP=e=>{const r=c.getBoundingClientRect();px=Math.max(0,Math.min(384,(e.clientX-r.left)/r.width*420-18))};
+  c.addEventListener("pointermove",setP);
+  c.addEventListener("pointerdown",e=>{setP(e);bullets.push({x:px+16,y:368})});
+  api.onKey(k=>{if(k==="ArrowLeft"||k==="a")px=Math.max(0,px-26);
+    if(k==="ArrowRight"||k==="d")px=Math.min(384,px+26);
+    if(k===" "||k==="ArrowUp")bullets.push({x:px+16,y:368})});
+  dirPad(stage,api);api.info("生命 3 · 空格/点按射击");
+  api.every(Math.max(450,1000-g.level*14),()=>foes.push({x:rnd(0,384),y:-30,v:1.6+Math.random()*1.6+g.level*.04}));
+  api.loop(dt=>{const s=dt/16;x.fillStyle="#0b0e24";x.fillRect(0,0,420,420);
+    x.font="38px serif";x.fillText("🚀",px,408);
+    x.fillStyle="#ffd166";bullets.forEach(bl=>{bl.y-=8*s;x.fillRect(bl.x,bl.y,4,14)});
+    for(let i=foes.length-1;i>=0;i--){const f=foes[i];f.y+=f.v*s;
+      x.font="36px serif";x.fillText("👾",f.x,f.y+32);
+      const hit=bullets.findIndex(bl=>Math.abs(bl.x-(f.x+16))<24&&Math.abs(bl.y-f.y)<34);
+      if(hit>=0){bullets.splice(hit,1);foes.splice(i,1);api.add(50);continue}
+      if(f.y>390){foes.splice(i,1);lives--;api.info("生命 "+lives);
+        if(lives<=0){api.end(false,"💥 防线失守，得分 "+api.score);return}}}
+    for(let i=bullets.length-1;i>=0;i--)if(bullets[i].y<-20)bullets.splice(i,1)});
+}
+function playJump(stage,g,api){
+  const c=mkCanvas(stage,440,300),x=c.getContext("2d");
+  let py=232,vy=0,ground=true;const obs=[];let t=0,speed=4+g.level*.12;
+  function jump(){if(ground){vy=-13.5;ground=false}}
+  c.addEventListener("pointerdown",jump);
+  api.onKey(k=>{if(k===" "||k==="ArrowUp"||k==="w")jump()});
+  const jb=el(stage,"button","⬆ 跳！","primary");jb.style.fontSize="22px";jb.onclick=jump;
+  api.every(1100,()=>obs.push({x:450,h:rnd(28,52)}));
+  api.loop(dt=>{const s=dt/16;t+=dt;api.setScore(Math.floor(t/100));
+    vy+=.75*s;py+=vy*s;if(py>=232){py=232;vy=0;ground=true}
+    x.fillStyle="#12152f";x.fillRect(0,0,440,300);
+    x.fillStyle="#2e3570";x.fillRect(0,272,440,28);
+    x.font="42px serif";x.fillText("🦘",56,py+40);
+    for(let i=obs.length-1;i>=0;i--){const o=obs[i];o.x-=speed*s;
+      x.fillStyle="#ff6b81";x.fillRect(o.x,272-o.h,26,o.h);
+      if(o.x<92&&o.x+26>62&&py+38>272-o.h){api.end(false,"💥 撞上障碍！得分 "+api.score);return}
+      if(o.x<-30)obs.splice(i,1)}});
+}
+function playSlide(stage,g,api){
+  const N=g.level>20?4:3;let b=[...Array(N*N-1).keys()].map(i=>i+1).concat(0);
+  for(let s=0;s<120;s++){const z=b.indexOf(0),cx=z%N,cy=Math.floor(z/N);
+    const nb=[[1,0],[-1,0],[0,1],[0,-1]].filter(([dx,dy])=>cx+dx>=0&&cx+dx<N&&cy+dy>=0&&cy+dy<N);
+    const[dx,dy]=nb[rnd(0,nb.length-1)],ni=(cy+dy)*N+cx+dx;[b[z],b[ni]]=[b[ni],b[z]]}
+  let moves=0;
+  const grid=el(stage,"div","","cellgrid");grid.style.gridTemplateColumns="repeat("+N+",62px)";
+  const cells=[];
+  function draw(){cells.forEach((t,i)=>{t.textContent=b[i]||"";
+    t.style.background=b[i]?"#2a2f5e":"transparent"})}
+  for(let i=0;i<N*N;i++){const t=el(grid,"button","","tile");
+    t.style.width="62px";t.style.height="62px";cells.push(t);
+    t.onclick=()=>{if(api.paused||api.ended)return;const z=b.indexOf(0);
+      if(Math.abs(i%N-z%N)+Math.abs(Math.floor(i/N)-Math.floor(z/N))!==1)return;
+      [b[z],b[i]]=[b[i],b[z]];moves++;api.setScore(Math.max(0,1000-moves*5));draw();
+      if(b.every((v,j)=>v===(j+1)%(N*N)))api.end(true,"🎉 排好了！用了 "+moves+" 步，得分 "+api.score)}}
+  draw();
+}
+function playTyping(stage,g,api){
+  const words=["apple","banana","computer","happy","school","friend","music","water","tiger","panda","rocket","garden","summer","winter","orange","monkey","bridge","castle","dragon","planet"];
+  let time=60,right=0,cur="";
+  const show=el(stage,"div","","msg");show.style.fontSize="44px";show.style.letterSpacing="3px";
+  const inp=el(stage,"input");inp.className="gin";inp.placeholder="照着打，回车提交";inp.autocomplete="off";
+  function next(){cur=words[rnd(0,words.length-1)];show.textContent=cur;inp.value="";inp.focus()}
+  inp.onkeydown=e=>{if(e.key!=="Enter")return;
+    if(inp.value.trim().toLowerCase()===cur){right++;api.add(40+cur.length*5);api.msg("✅ 答对 "+right+" 个")}
+    else api.msg("❌ 是 "+cur,"lose");next()};
+  api.info("剩余 60 秒");
+  api.every(1000,()=>{time--;api.info("剩余 "+time+" 秒 · 答对 "+right);
+    if(time<=0)api.end(right>0,"⏰ 时间到！答对 "+right+" 个，得分 "+api.score)});
+  next();
+}
+function playAim(stage,g,api){
+  const c=mkCanvas(stage,420,380),x=c.getContext("2d");
+  let tx=210,ty=190,time=30,hits=0;
+  function draw(){x.fillStyle="#12152f";x.fillRect(0,0,420,380);
+    [["#ff4757",34],["#fff",24],["#ff4757",14]].forEach(([col,r])=>{
+      x.fillStyle=col;x.beginPath();x.arc(tx,ty,r,0,7);x.fill()})}
+  c.onclick=e=>{if(api.paused||api.ended)return;const r=c.getBoundingClientRect();
+    const mx=(e.clientX-r.left)/r.width*420,my=(e.clientY-r.top)/r.height*380;
+    if(Math.hypot(mx-tx,my-ty)<=34){hits++;api.add(30);
+      tx=rnd(40,380);ty=rnd(40,340);draw()}
+    else api.add(-5)};
+  api.info("剩余 30 秒");
+  api.every(1000,()=>{time--;api.info("剩余 "+time+" 秒 · 命中 "+hits);
+    if(time<=0)api.end(hits>0,"⏰ 时间到！命中 "+hits+" 次，得分 "+api.score)});
+  draw();
+}
+render();
+</script>
+</body>
+</html>

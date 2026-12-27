@@ -1,0 +1,50 @@
+name: Deploy navigation homepage to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare static site (navigation homepage + static projects)
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          for d in 02-soul-test 03-portfolio 04-restaurant 06-pixellab 11-enterprise 12-shop 13-blog 14-kanban 15-weather 16-resume 17-event 18-docs ai-park media-office world-wealth games1000; do
+            mkdir -p "_site/$d"
+            cp "$d/index.html" "_site/$d/" 2>/dev/null || true
+          done
+          cp 12-shop/products.js _site/12-shop/ 2>/dev/null || true
+          for d in 01-starcore-ai 07-next-trip 09-creator-studio; do
+            if [ -d "$d/dist" ]; then mkdir -p "_site/$d"; cp -r "$d/dist/." "_site/$d/"; fi
+          done
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

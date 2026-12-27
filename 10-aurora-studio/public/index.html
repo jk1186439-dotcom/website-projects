@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>极光数字工作室 · 数字服务接单</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#07070c;color:#f2f2f5}
+a{color:#a5b4fc;text-decoration:none}button{cursor:pointer;font:inherit}
+.grad{background:linear-gradient(92deg,#818cf8,#c084fc,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(7,7,12,.78);border-bottom:1px solid #ffffff14}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;gap:22px;padding:14px 20px;flex-wrap:wrap}
+.logo{font-size:20px;font-weight:800;letter-spacing:1px}.logo span{color:#a5b4fc}
+.nav nav{display:flex;gap:18px;flex:1;flex-wrap:wrap}.nav nav a{color:#d6d6e0;font-size:14px}.nav nav a:hover{color:#fff}
+.btn{background:linear-gradient(92deg,#6366f1,#a855f7);color:#fff;border:0;padding:10px 20px;border-radius:999px;font-weight:600;transition:.25s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px #6366f166}.btn.ghost{background:transparent;border:1px solid #ffffff33;color:#eee}
+.btn.small{padding:6px 14px;font-size:13px}.btn.danger{background:#3f1d2e;color:#fda4af}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+.hero{padding:84px 0 60px;text-align:center;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-40% -10% auto;height:520px;background:radial-gradient(closest-side,#6366f155,transparent),radial-gradient(closest-side at 80% 20%,#a855f744,transparent);filter:blur(10px);pointer-events:none}
+.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.15;position:relative}
+.hero p{color:#b9b9c9;max-width:680px;margin:20px auto 30px;line-height:1.8;position:relative}
+section{padding:48px 0}h2{font-size:28px;margin-bottom:8px}.sub{color:#9a9ab0;margin-bottom:26px;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:linear-gradient(160deg,#14141f,#0d0d15);border:1px solid #ffffff14;border-radius:18px;padding:22px;transition:.3s}
+.card:hover{transform:translateY(-4px);border-color:#818cf866}
+.card .icon{font-size:30px}.card h3{margin:12px 0 8px}.card p{color:#a9a9bd;font-size:14px;line-height:1.7;min-height:48px}
+.price{font-size:20px;font-weight:800;margin:12px 0}.price small{color:#8b8ba3;font-size:12px;font-weight:400}
+.cover{height:150px;border-radius:14px;display:flex;align-items:flex-end;padding:14px;font-weight:700;color:#fff;text-shadow:0 2px 8px #0009}
+.tag{display:inline-block;background:#6366f122;color:#a5b4fc;border:1px solid #6366f144;padding:2px 10px;border-radius:999px;font-size:12px;margin:8px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.step{background:#10101a;border:1px solid #ffffff12;border-radius:16px;padding:20px}.step b{font-size:26px}
+details{background:#10101a;border:1px solid #ffffff12;border-radius:14px;padding:16px 20px;margin-bottom:10px}
+details p{color:#a9a9bd;margin-top:10px;line-height:1.8}summary{cursor:pointer;font-weight:600}
+.modal{position:fixed;inset:0;background:#000a;display:flex;align-items:flex-start;justify-content:center;z-index:50;overflow:auto;padding:24px 12px}
+.sheet{background:#12121c;border:1px solid #ffffff1f;border-radius:20px;max-width:680px;width:100%;padding:28px;animation:up .3s}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+label{display:block;font-size:13px;color:#a9a9bd;margin:14px 0 6px}
+input,select,textarea{width:100%;background:#0a0a12;border:1px solid #ffffff22;color:#fff;border-radius:10px;padding:11px 12px;font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.row{grid-template-columns:1fr}}
+.checks{display:flex;flex-wrap:wrap;gap:8px}.checks label{margin:0;background:#0a0a12;border:1px solid #ffffff22;padding:8px 12px;border-radius:999px;cursor:pointer;color:#ddd}
+.checks input{width:auto;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px;border-bottom:1px solid #ffffff14;text-align:left}
+.badge{padding:3px 10px;border-radius:999px;background:#6366f122;color:#a5b4fc;font-size:12px;white-space:nowrap}
+.timeline{border-left:2px solid #6366f144;margin:14px 0 0 8px;padding-left:18px}
+.timeline div{margin-bottom:14px;position:relative}.timeline div:before{content:"";position:absolute;left:-24px;top:5px;width:10px;height:10px;border-radius:50%;background:#818cf8}
+.timeline small{color:#8b8ba3}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1c1c2b;border:1px solid #818cf866;padding:12px 22px;border-radius:999px;z-index:99;box-shadow:0 10px 30px #000a}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:22px}
+.stat{background:#10101a;border:1px solid #ffffff12;border-radius:16px;padding:20px}.stat b{font-size:28px;display:block}
+.bar{height:10px;background:#ffffff14;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#6366f1,#a855f7)}
+footer{border-top:1px solid #ffffff14;padding:36px 0;color:#8b8ba3;font-size:13px;line-height:1.9}
+.promo{background:linear-gradient(92deg,#6366f122,#a855f722);border:1px solid #818cf844;border-radius:16px;padding:18px 22px;margin-top:26px}
+</style></head><body>
+<div id="app">
+<header><div class="nav">
+  <div class="logo">✦ 极光<span>数字工作室</span></div>
+  <nav><a href="#services">服务</a><a href="#cases">案例</a><a href="#process">流程</a><a href="#pricing">价格</a><a href="#faq">常见问题</a>
+  <a href="#" @click.prevent="openMyOrders" v-if="user">我的订单</a>
+  <a href="#" @click.prevent="openAdmin" v-if="user&&user.role==='admin'">管理后台</a></nav>
+  <template v-if="!user"><button class="btn ghost small" @click="authMode='login';showAuth=true">登录</button>
+  <button class="btn small" @click="authMode='register';showAuth=true">注册</button></template>
+  <template v-else><span style="color:#b9b9c9;font-size:14px">{{user.nickname}}（{{user.role==='admin'?'管理员':'客户'}}）</span>
+  <button class="btn ghost small" @click="logout">退出</button></template>
+</div></header>
+
+<div class="wrap">
+  <div class="hero"><h1>{{contents.hero_title||'把想法，做成作品。'}}<br><span class="grad">先看报价，再决定。</span></h1>
+  <p>{{contents.hero_sub}}</p>
+  <button class="btn" @click="scrollTo('services')">立即咨询 · 查看服务</button>
+  <div class="promo" v-for="p in promotions" :key="p.id">🎁 <b>{{p.title}}</b> — {{p.content}}</div></div>
+
+  <section id="services"><h2>服务项目</h2><p class="sub">选择服务即可在线估算价格，费用明细全部列明，不玩低价引流。</p>
+    <div class="grid"><div class="card" v-for="s in services" :key="s.id">
+      <div class="icon">{{s.icon}}</div><h3>{{s.name}}</h3><p>{{s.summary}}</p>
+      <div class="price">¥{{s.base_price}} <small>起 · 额外页面 ¥{{s.per_page_price}}/个</small></div>
+      <button class="btn small" @click="startOrder(s)">获取报价 / 下单</button></div></div></section>
+
+  <section id="cases"><h2>精选案例</h2><p class="sub">以下均为原创演示案例，用于展示风格与能力，不代表真实客户成交记录。</p>
+    <div class="grid"><div class="card" v-for="c in cases" :key="c.id">
+      <div class="cover" :style="{background:c.cover_gradient}">{{c.title}}</div>
+      <span class="tag">{{c.category}} · 演示案例 · 周期 {{c.cycle}}</span>
+      <p>{{c.intro}}</p><p style="min-height:0"><b style="color:#ddd">设计思路：</b>{{c.thinking}}</p></div></div></section>
+
+  <section id="process"><h2>制作流程</h2><p class="sub">每一步状态都会记录在订单页，随时可查。</p>
+    <div class="steps">
+      <div class="step"><b class="grad">01</b><h3>选服务看报价</h3><p class="sub">在线填写页面数、难度、周期，立即看到明细报价。</p></div>
+      <div class="step"><b class="grad">02</b><h3>提交需求</h3><p class="sub">写清需求并上传参考资料，生成订单。</p></div>
+      <div class="step"><b class="grad">03</b><h3>确认与制作</h3><p class="sub">确认后开始制作，进度状态实时更新。</p></div>
+      <div class="step"><b class="grad">04</b><h3>验收与修改</h3><p class="sub">下载交付文件，提出修改意见直至满意。</p></div>
+      <div class="step"><b class="grad">05</b><h3>完成交付</h3><p class="sub">验收通过后订单完成，文件长期可下载。</p></div>
+    </div></section>
+
+  <section id="pricing"><h2>价格说明</h2><p class="sub">基础价 × 套餐系数 + 额外页面费用，再按难度、周期、修改次数与附加功能计算。后台调整价格后报价立即生效。每个服务前 2 次修改免费。</p>
+    <table><tr><th>服务</th><th>基础价</th><th>额外页面</th><th>套餐</th></tr>
+    <tr v-for="s in services" :key="s.id"><td>{{s.icon}} {{s.name}}</td><td>¥{{s.base_price}} 起</td><td>¥{{s.per_page_price}}/个</td>
+    <td>{{s.packages.map(p=>p.name).join(' / ')}}</td></tr></table></section>
+
+  <section id="faq"><h2>常见问题</h2><p class="sub"></p>
+    <details><summary>报价准吗？会不会中途加价？</summary><p>在线报价按公开规则计算并列明明细。需求不变则价格不变；需求变更会先沟通再确认，不会先斩后奏。</p></details>
+    <details><summary>可以修改几次？</summary><p>每个订单前 2 次修改免费，超出按 ¥100/次计入报价，可在下单时预选。</p></details>
+    <details><summary>交付文件归谁？</summary><p>验收完成后的交付文件归客户使用；源文件为附加选项，下单时可选。</p></details>
+    <details><summary>怎么付款？</summary><p>本站为演示系统，使用模拟支付；微信/支付宝接口已预留，配置正式商户后启用，不会发起真实付款。</p></details>
+    <details><summary>案例是真实客户的吗？</summary><p>不是。页面案例均为原创演示案例，已明确标注，不编造客户评价与成交记录。</p></details>
+  </section>
+</div>
+<footer><div class="wrap">极光数字工作室 · 个人数字服务<br>{{contents.contact}}<br>本站为独立演示项目，支付为模拟流程。</div></footer>
+
+<!-- 登录注册 -->
+<div class="modal" v-if="showAuth" @click.self="showAuth=false"><div class="sheet">
+  <h2>{{authMode==='login'?'登录':'注册账号'}}</h2>
+  <label>用户名</label><input v-model="authForm.username">
+  <label>密码</label><input type="password" v-model="authForm.password">
+  <template v-if="authMode==='register'"><label>昵称</label><input v-model="authForm.nickname">
+  <label>联系方式（选填）</label><input v-model="authForm.contact"></template>
+  <p style="margin:18px 0"><button class="btn" @click="doAuth">{{authMode==='login'?'登录':'注册并登录'}}</button>
+  <button class="btn ghost" @click="showAuth=false">取消</button></p>
+  <p style="color:#8b8ba3;font-size:13px">演示账号：客户 demo / demo123，管理员 admin / admin123（仅本地测试）</p>
+</div></div>
+
+<!-- 下单/报价 -->
+<div class="modal" v-if="orderService" @click.self="orderService=null"><div class="sheet">
+  <h2>{{orderService.icon}} {{orderService.name}}</h2><p class="sub">{{orderService.detail}}</p>
+  <div class="row"><div><label>套餐</label><select v-model="form.package_name" @change="refreshQuote">
+    <option v-for="p in orderService.packages" :key="p.name">{{p.name}}</option></select></div>
+  <div><label>页面 / 内容数量</label><input type="number" min="1" max="200" v-model.number="form.pages" @input="refreshQuote"></div></div>
+  <div class="row"><div><label>设计难度</label><select v-model="form.difficulty" @change="refreshQuote">
+    <option value="easy">简单</option><option value="standard">标准</option><option value="hard">复杂</option><option value="expert">高难度定制</option></select></div>
+  <div><label>交付周期（天）</label><input type="number" min="1" max="90" v-model.number="form.days" @input="refreshQuote"></div></div>
+  <label>修改次数（前 2 次免费）</label><input type="number" min="0" max="10" v-model.number="form.revisions" @input="refreshQuote">
+  <label>附加功能</label><div class="checks">
+    <label v-for="(label,key) in extraLabels" :key="key"><input type="checkbox" :value="key" v-model="form.extras" @change="refreshQuote">{{label}}</label></div>
+  <div v-if="quote" style="margin-top:18px"><h3>报价明细</h3>
+    <table><tr><th>项目</th><th>计算</th><th style="text-align:right">金额</th></tr>
+    <tr v-for="(l,i) in quote.lines" :key="i"><td>{{l.item}}</td><td style="color:#9a9ab0">{{l.calc}}</td><td style="text-align:right">¥{{l.amount}}</td></tr></table>
+    <p style="text-align:right;font-size:20px;font-weight:800;margin-top:10px">预计总价 <span class="grad">¥{{quote.total}}</span></p></div>
+  <label>需求说明</label><textarea rows="4" v-model="form.requirement" placeholder="想做什么、给谁看、有什么参考、什么时候要用……"></textarea>
+  <label>上传参考资料（选填，图片/PDF/ZIP 等，单个 ≤20MB）</label>
+  <input type="file" multiple @change="onFiles">
+  <p style="margin:18px 0;display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn" @click="submitOrder">提交订单</button>
+    <button class="btn ghost" @click="exportPdf">导出 PDF 报价单</button>
+    <button class="btn ghost" @click="orderService=null">关闭</button></p>
+</div></div>
+
+<!-- 我的订单 -->
+<div class="modal" v-if="showOrders" @click.self="showOrders=false"><div class="sheet" style="max-width:820px">
+  <h2>{{user&&user.role==='admin'?'全部订单':'我的订单'}}</h2>
+  <p class="sub" v-if="!orders.length">暂无订单，去选一个服务开始吧。</p>
+  <table v-if="orders.length"><tr><th>订单号</th><th>服务</th><th>金额</th><th>状态</th><th>付款</th><th></th></tr>
+  <tr v-for="o in orders" :key="o.id"><td>{{o.order_no}}</td><td>{{o.service_name}}</td><td>¥{{o.total}}</td>
+  <td><span class="badge">{{o.status}}</span></td><td>{{o.paid?'已付（模拟）':'未付'}}</td>
+  <td><button class="btn small ghost" @click="openOrder(o.id)">查看</button></td></tr></table>
+  <p style="margin-top:16px"><button class="btn ghost" @click="showOrders=false">关闭</button></p>
+</div></div>
+
+<!-- 订单详情 -->
+<div class="modal" v-if="detail" @click.self="detail=null"><div class="sheet" style="max-width:820px">
+  <h2>{{detail.service_name}} <span class="badge">{{detail.status}}</span></h2>
+  <p class="sub">订单号 {{detail.order_no}} · {{detail.package_name}} · ¥{{detail.total}} · {{detail.paid?'已模拟付款':'未付款'}} · 客户 {{detail.username}}</p>
+  <p><b>需求：</b>{{detail.requirement}}</p>
+  <h3 style="margin-top:18px">报价明细</h3>
+  <table><tr v-for="(l,i) in detail.quote.lines" :key="i"><td>{{l.item}}</td><td style="color:#9a9ab0">{{l.calc}}</td><td style="text-align:right">¥{{l.amount}}</td></tr></table>
+  <h3 style="margin-top:18px">文件</h3>
+  <p class="sub" v-if="!detail.files.length">暂无文件</p>
+  <p v-for="f in detail.files" :key="f.id">{{f.kind==='delivery'?'📦 交付':'📎 参考'}} {{f.original_name}}
+    <button class="btn small ghost" @click="downloadFile(f)">下载</button></p>
+  <label>{{user.role==='admin'?'上传交付文件':'上传补充材料'}}</label>
+  <input type="file" multiple @change="uploadToOrder">
+  <h3 style="margin-top:18px">进度记录</h3>
+  <div class="timeline"><div v-for="e in detail.events" :key="e.id">
+    <b v-if="e.status">{{e.status}}</b> {{e.note}}<br><small>{{e.created_at}} · {{e.actor}}</small></div></div>
+  <label>提交修改意见</label><textarea rows="3" v-model="feedbackText"></textarea>
+  <p style="margin:16px 0;display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn ghost small" @click="sendFeedback">发送意见</button>
+    <button class="btn small" v-if="!detail.paid&&detail.user_id===user.id" @click="pay('mock')">模拟支付 ¥{{detail.total}}</button>
+    <button class="btn ghost small" v-if="!detail.paid&&detail.user_id===user.id" @click="pay('wechat')">微信支付（预留）</button>
+    <template v-for="t in nextStatuses" :key="t">
+      <button class="btn small" :class="{danger:t==='已取消'}" @click="changeStatus(t)">{{statusActionLabel(t)}}</button></template>
+    <button class="btn ghost small" @click="detail=null">关闭</button></p>
+</div></div>
+
+<!-- 管理后台 -->
+<div class="modal" v-if="showAdmin" @click.self="showAdmin=false"><div class="sheet" style="max-width:960px">
+  <h2>管理后台</h2>
+  <div class="stats" v-if="stats">
+    <div class="stat"><b>{{stats.order_count}}</b>订单总数</div>
+    <div class="stat"><b>¥{{stats.simulated_revenue}}</b>模拟营业额（已付）</div>
+    <div class="stat"><b>{{stats.pending}}</b>待处理任务</div>
+    <div class="stat"><b>{{stats.customers}}</b>注册客户</div></div>
+  <div class="row" v-if="stats"><div><h3>服务销量</h3>
+    <div v-for="s in stats.by_service" :key="s.name" style="margin:10px 0">{{s.name}} · {{s.c}} 单 · ¥{{s.s}}
+    <div class="bar"><i :style="{width:Math.min(100,s.c*25)+'%'}"></i></div></div>
+    <p class="sub" v-if="!stats.by_service.length">暂无订单数据</p></div>
+  <div><h3>订单趋势（近 14 天）</h3>
+    <table><tr><th>日期</th><th>订单</th><th>金额</th></tr>
+    <tr v-for="t in stats.trend" :key="t.d"><td>{{t.d}}</td><td>{{t.c}}</td><td>¥{{t.s}}</td></tr></table></div></div>
+  <h3 style="margin-top:22px">服务与价格管理</h3>
+  <table><tr><th>服务</th><th>基础价</th><th>页面价</th><th>上架</th><th></th></tr>
+  <tr v-for="s in services" :key="s.id"><td>{{s.icon}} {{s.name}}</td>
+    <td><input type="number" v-model.number="s.base_price" style="width:100px"></td>
+    <td><input type="number" v-model.number="s.per_page_price" style="width:90px"></td>
+    <td><input type="checkbox" v-model="s.active" :true-value="1" :false-value="0" style="width:auto"></td>
+    <td><button class="btn small ghost" @click="saveService(s)">保存</button></td></tr></table>
+  <h3 style="margin-top:22px">客户列表</h3>
+  <table><tr><th>用户名</th><th>昵称</th><th>角色</th><th>联系方式</th><th>注册时间</th></tr>
+  <tr v-for="u in adminUsers" :key="u.id"><td>{{u.username}}</td><td>{{u.nickname}}</td><td>{{u.role}}</td><td>{{u.contact||'-'}}</td><td>{{u.created_at}}</td></tr></table>
+  <h3 style="margin-top:22px">新增演示案例 / 优惠活动</h3>
+  <div class="row"><div><label>案例标题</label><input v-model="newCase.title">
+    <label>分类</label><input v-model="newCase.category">
+    <label>介绍</label><input v-model="newCase.intro">
+    <p style="margin-top:10px"><button class="btn small" @click="addCase">添加案例</button></p></div>
+  <div><label>优惠标题</label><input v-model="newPromo.title">
+    <label>优惠内容</label><input v-model="newPromo.content">
+    <p style="margin-top:10px"><button class="btn small" @click="addPromo">添加优惠</button></p>
+    <p v-for="p in promotions" :key="p.id">🎁 {{p.title}}
+      <button class="btn small danger" @click="delPromo(p.id)">删除</button></p></div></div>
+  <h3 style="margin-top:22px">首页内容</h3>
+  <label>主标题</label><input v-model="contents.hero_title">
+  <label>副标题</label><textarea rows="2" v-model="contents.hero_sub"></textarea>
+  <p style="margin:14px 0"><button class="btn small" @click="saveContents">保存首页内容</button>
+  <button class="btn ghost small" @click="openMyOrders">查看全部订单</button>
+  <button class="btn ghost small" @click="showAdmin=false">关闭后台</button></p>
+</div></div>
+
+<div class="toast" v-if="toast">{{toast}}</div>
+</div>
+<script src="/vendor/vue.global.prod.js"></script>
+<script>
+const {createApp}=Vue;
+createApp({
+data(){return{services:[],cases:[],promotions:[],contents:{},user:JSON.parse(localStorage.getItem('aurora_user')||'null'),
+ token:localStorage.getItem('aurora_token')||'',showAuth:false,authMode:'login',authForm:{},
+ orderService:null,form:{},quote:null,pendingFiles:[],showOrders:false,orders:[],detail:null,feedbackText:'',
+ showAdmin:false,stats:null,adminUsers:[],newCase:{},newPromo:{},toast:'',
+ extraLabels:{rush:'加急排期 ¥300',source:'源文件交付 ¥200',copywriting:'文案代写 ¥300',seo:'基础 SEO ¥400',training:'使用培训 ¥300',maintenance:'一个月维护 ¥500'}}},
+async mounted(){await this.loadHome()},
+computed:{nextStatuses(){if(!this.detail)return[];
+ const map={'待确认':['已确认','已取消'],'已确认':['制作中','已取消'],'制作中':['待验收','已取消'],'待验收':['修改中','已完成'],'修改中':['待验收','已取消'],'已完成':[],'已取消':[]};
+ return map[this.detail.status]||[]}},
+methods:{
+ msg(t){this.toast=t;setTimeout(()=>this.toast='',2600)},
+ scrollTo(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})},
+ async api(path,opt={}){const r=await fetch(path,{...opt,headers:{'Content-Type':'application/json',...(this.token?{Authorization:'Bearer '+this.token}:{})}});
+   const j=await r.json().catch(()=>({ok:false,error:'网络错误'}));
+   if(!j.ok)throw new Error(j.error||'请求失败');return j.data},
+ async loadHome(){const d=await this.api('/api/home');Object.assign(this,d)},
+ async doAuth(){try{const d=await this.api('/api/'+this.authMode,{method:'POST',body:JSON.stringify(this.authForm)});
+   this.token=d.token;this.user=d.user;localStorage.setItem('aurora_token',d.token);localStorage.setItem('aurora_user',JSON.stringify(d.user));
+   this.showAuth=false;this.msg('欢迎，'+d.user.nickname)}catch(e){this.msg(e.message)}},
+ logout(){this.user=null;this.token='';localStorage.removeItem('aurora_token');localStorage.removeItem('aurora_user');this.msg('已退出')},
+ startOrder(s){this.orderService=s;this.form={service_id:s.id,package_name:s.packages[0]?.name,pages:1,difficulty:'standard',days:7,revisions:2,extras:[],requirement:''};this.pendingFiles=[];this.refreshQuote()},
+ async refreshQuote(){try{this.quote=await this.api('/api/quote',{method:'POST',body:JSON.stringify(this.form)})}catch(e){this.msg(e.message)}},
+ onFiles(e){this.pendingFiles=[...e.target.files]},
+ async uploadFiles(files,kind,orderId){const fd=new FormData();files.forEach(f=>fd.append('files',f));
+   const q=new URLSearchParams({kind,...(orderId?{order_id:orderId}:{})});
+   const r=await fetch('/api/upload?'+q,{method:'POST',headers:{Authorization:'Bearer '+this.token},body:fd});
+   const j=await r.json();if(!j.ok)throw new Error(j.error);return j.data},
+ async submitOrder(){if(!this.user){this.showAuth=true;this.msg('请先登录再下单');return}
+   try{let fileIds=[];
+     if(this.pendingFiles.length)fileIds=(await this.uploadFiles(this.pendingFiles,'reference')).map(f=>f.id);
+     const key='order-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
+     const o=await this.api('/api/orders',{method:'POST',body:JSON.stringify({...this.form,file_ids:fileIds,idempotency_key:key})});
+     this.orderService=null;this.msg('订单已提交：'+o.order_no);this.openOrder(o.id);
+   }catch(e){this.msg(e.message)}},
+ async exportPdf(){const r=await fetch('/api/quote/pdf',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(this.form)});
+   const html=await r.text();const w=window.open('','_blank');w.document.write(html);w.document.close()},
+ async openMyOrders(){try{this.orders=await this.api('/api/orders');this.showAdmin=false;this.showOrders=true}catch(e){this.msg(e.message)}},
+ async openOrder(id){try{this.detail=await this.api('/api/orders/'+id);this.showOrders=false}catch(e){this.msg(e.message)}},
+ statusActionLabel(t){return{'已确认':'管理员确认接单','制作中':'开始制作','待验收':'提交验收','修改中':'申请修改','已完成':'验收完成','已取消':'取消订单'}[t]||t},
+ async changeStatus(t){try{this.detail=await this.api(`/api/orders/${this.detail.id}/status`,{method:'POST',body:JSON.stringify({status:t})});this.msg('状态已更新：'+t)}catch(e){this.msg(e.message)}},
+ async pay(method){try{this.detail=await this.api(`/api/orders/${this.detail.id}/pay`,{method:'POST',body:JSON.stringify({method})});this.msg('模拟支付成功')}catch(e){this.msg(e.message)}},
+ async sendFeedback(){if(!this.feedbackText)return this.msg('请填写修改意见');
+   try{this.detail=await this.api(`/api/orders/${this.detail.id}/feedback`,{method:'POST',body:JSON.stringify({content:this.feedbackText})});this.feedbackText='';this.msg('意见已提交')}catch(e){this.msg(e.message)}},
+ async uploadToOrder(e){try{const kind=this.user.role==='admin'?'delivery':'supplement';
+   await this.uploadFiles([...e.target.files],kind,this.detail.id);this.detail=await this.api('/api/orders/'+this.detail.id);this.msg('上传成功')}catch(err){this.msg(err.message)}},
+ async downloadFile(f){const r=await fetch(`/api/files/${f.id}/download`,{headers:{Authorization:'Bearer '+this.token}});
+   if(!r.ok)return this.msg('下载失败');const blob=await r.blob();const a=document.createElement('a');
+   a.href=URL.createObjectURL(blob);a.download=f.original_name;a.click()},
+ async openAdmin(){try{this.stats=await this.api('/api/admin/stats');this.adminUsers=await this.api('/api/admin/users');this.showAdmin=true}catch(e){this.msg(e.message)}},
+ async saveService(s){try{await this.api('/api/admin/services/'+s.id,{method:'PUT',body:JSON.stringify(s)});await this.loadHome();this.msg('价格已保存，报价立即生效')}catch(e){this.msg(e.message)}},
+ async addCase(){try{await this.api('/api/admin/cases',{method:'POST',body:JSON.stringify(this.newCase)});this.newCase={};await this.loadHome();this.msg('案例已添加（演示案例）')}catch(e){this.msg(e.message)}},
+ async addPromo(){try{await this.api('/api/admin/promotions',{method:'POST',body:JSON.stringify(this.newPromo)});this.newPromo={};await this.loadHome();this.msg('优惠已添加')}catch(e){this.msg(e.message)}},
+ async delPromo(id){await this.api('/api/admin/promotions/'+id,{method:'DELETE'});await this.loadHome()},
+ async saveContents(){try{await this.api('/api/admin/contents',{method:'PUT',body:JSON.stringify(this.contents)});this.msg('首页内容已保存')}catch(e){this.msg(e.message)}},
+}}).mount('#app');
+</script></body></html>

@@ -1,0 +1,145 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>简选商城 · 商品展示与购物车</title><meta name="description" content="前端演示电商：商品展示、购物车、收藏与模拟结算，不接真实支付">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#17202b;background:#f7f8fa}
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid #e6e9ee}
+.bar{max-width:1180px;margin:auto;display:flex;gap:14px;align-items:center;padding:14px 18px;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:800}.logo span{color:#ff6a2a}
+.search{flex:1;min-width:180px;display:flex}.search input{flex:1;padding:11px 14px;border:1px solid #d9dee6;border-radius:999px 0 0 999px;outline:0}.search button{border:0;background:#17202b;color:#fff;padding:0 20px;border-radius:0 999px 999px 0;cursor:pointer}
+.btn{border:1px solid #d9dee6;background:#fff;border-radius:999px;padding:10px 16px;cursor:pointer;font-weight:600}.btn.primary{background:#ff6a2a;border-color:#ff6a2a;color:#fff}.btn.dark{background:#17202b;color:#fff}
+nav{max-width:1180px;margin:auto;padding:0 18px 12px;display:flex;gap:8px;overflow:auto}nav button{white-space:nowrap;border:0;background:#eef1f5;padding:8px 16px;border-radius:999px;cursor:pointer}nav button.on{background:#17202b;color:#fff}
+main{max-width:1180px;margin:auto;padding:20px 18px 60px}
+.banner{border-radius:24px;padding:38px;color:#fff;background:linear-gradient(120deg,#17202b,#5b3df0 55%,#ff6a2a);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.banner h1{font-size:38px;margin:0 0 10px}.banner p{opacity:.9}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0;align-items:center}.filters select{padding:10px;border:1px solid #d9dee6;border-radius:10px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.card{background:#fff;border-radius:18px;overflow:hidden;border:1px solid #e8ebef;transition:.25s;position:relative}.card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(20,30,50,.12)}
+.pic{aspect-ratio:4/3;display:grid;place-items:center;color:#fff;font-size:56px;font-weight:800;cursor:pointer;position:relative}
+.tag{position:absolute;left:12px;top:12px;background:#ff6a2a;color:#fff;font-size:12px;padding:4px 10px;border-radius:999px}
+.fav{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.92);cursor:pointer;font-size:18px}.fav.on{color:#e0245e}
+.info{padding:16px}.info h3{margin:0 0 6px;cursor:pointer}.muted{color:#748094;font-size:14px}.price{color:#ff5a1f;font-size:22px;font-weight:800}.old{color:#9aa4b2;text-decoration:line-through;margin-left:6px}
+.add{width:100%;margin-top:12px;opacity:0;transform:translateY(4px);transition:.2s}.card:hover .add,.add:focus{opacity:1;transform:none}
+@media(hover:none){.add{opacity:1;transform:none}}
+.mask{position:fixed;inset:0;background:rgba(10,15,25,.45);z-index:40;display:none}.mask.open{display:block}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(420px,94vw);background:#fff;z-index:50;transform:translateX(105%);transition:.3s;display:flex;flex-direction:column}
+.drawer.open{transform:none}.drawer h2{margin:0;padding:18px;border-bottom:1px solid #eee;display:flex;justify-content:space-between}
+.cartItems{flex:1;overflow:auto;padding:14px}.ci{display:flex;gap:12px;border-bottom:1px solid #f0f2f5;padding:12px 0}.thumb{width:72px;height:56px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;flex:none}
+.qty{display:inline-flex;align-items:center;gap:8px}.qty button{width:28px;height:28px;border-radius:50%;border:1px solid #ddd;background:#fff;cursor:pointer}
+.foot{padding:16px;border-top:1px solid #eee}.row{display:flex;justify-content:space-between;margin:6px 0}.total{font-size:20px;font-weight:800}
+.empty{text-align:center;padding:50px 10px;color:#748094}
+.modal{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:16px;background:rgba(10,15,25,.5)}.modal.open{display:grid}
+.sheet{background:#fff;border-radius:22px;max-width:860px;width:100%;max-height:92dvh;overflow:auto;padding:22px}
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:22px}.big{aspect-ratio:4/3;border-radius:16px;display:grid;place-items:center;color:#fff;font-size:90px;font-weight:800}
+.thumbs{display:flex;gap:8px;margin-top:10px}.thumbs button{width:64px;height:48px;border:2px solid transparent;border-radius:10px;color:#fff;font-weight:800;cursor:pointer}.thumbs button.on{border-color:#ff6a2a}
+.spec{border:1px solid #d9dee6;background:#fff;padding:8px 14px;border-radius:999px;margin:0 6px 8px 0;cursor:pointer}.spec.on{background:#17202b;color:#fff}
+form{display:grid;gap:12px;max-width:640px}label{font-weight:600}input,textarea{width:100%;padding:12px;border:1px solid #d9dee6;border-radius:10px;margin-top:6px;font:inherit}
+.err{color:#d92d20;font-size:14px;min-height:18px}.panel{background:#fff;border:1px solid #e8ebef;border-radius:18px;padding:22px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#17202b;color:#fff;padding:12px 20px;border-radius:999px;z-index:80;transition:.3s}.toast.show{transform:translateX(-50%)}
+@media(max-width:640px){.banner h1{font-size:28px}.detail{grid-template-columns:1fr}.grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}}
+</style></head><body>
+<header><div class="bar"><div class="logo">简选<span>商城</span></div>
+<div class="search"><input id="q" placeholder="搜索商品，如 耳机"><button onclick="render()">搜索</button></div>
+<button class="btn" onclick="showView('fav')">收藏 <span id="favN"></span></button>
+<button class="btn dark" onclick="openCart()">购物车 <span id="cartN"></span></button></div>
+<nav id="cats"></nav></header>
+<main>
+<section id="view-home">
+<div class="banner"><div><h1>夏日精选 · 低至五折</h1><p>演示商城，不接真实支付。购物车、收藏、订单保存在本机。</p><button class="btn primary" onclick="document.getElementById('list').scrollIntoView({behavior:'smooth'})">逛热门商品</button></div><div style="font-size:90px;font-weight:800;opacity:.85">SALE</div></div>
+<div class="filters">
+<label>价格 <select id="priceF" onchange="render()"><option value="">全部</option><option value="0-200">200元内</option><option value="200-500">200–500</option><option value="500-99999">500以上</option></select></label>
+<label>评分 <select id="rateF" onchange="render()"><option value="0">全部</option><option value="4.7">4.7分以上</option><option value="4.8">4.8分以上</option></select></label>
+<label>排序 <select id="sort" onchange="render()"><option value="hot">热门（销量）</option><option value="priceAsc">价格低到高</option><option value="priceDesc">价格高到低</option><option value="rating">评分高到低</option><option value="sales">销量高到低</option></select></label>
+<span class="muted" id="count"></span></div>
+<div class="grid" id="list"></div>
+</section>
+<section id="view-fav" hidden><h2>我的收藏</h2><div class="grid" id="favList"></div><div id="favEmpty" class="empty" hidden>还没有收藏，去逛逛吧。<br><br><button class="btn primary" onclick="showView('home')">去购物</button></div></section>
+<section id="view-checkout" hidden><h2>结算（模拟）</h2><div class="panel"><div id="summary"></div>
+<form id="orderForm"><label>收货人<input id="rName" placeholder="姓名"></label><label>手机号<input id="rPhone" placeholder="11位手机号"></label><label>收货地址<textarea id="rAddr" placeholder="省市区 + 详细地址"></textarea></label><div class="err" id="formErr"></div><button class="btn primary" type="submit">模拟提交订单</button><button class="btn" type="button" onclick="showView('home')">继续购物</button></form></div></section>
+<section id="view-success" hidden><div class="panel" style="text-align:center"><h2>下单成功（模拟）</h2><p id="successInfo"></p><button class="btn primary" onclick="showView('home')">继续购物</button></div></section>
+</main>
+<div class="mask" id="mask" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer" aria-label="购物车"><h2>购物车 <button class="btn" onclick="closeCart()">关闭</button></h2>
+<div class="cartItems" id="cartItems"></div>
+<div class="foot" id="cartFoot"></div></aside>
+<div class="modal" id="modal" onclick="if(event.target===this)closeDetail()"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<script src="products.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>"¥"+n.toFixed(2);
+let cat="全部";
+let cart=JSON.parse(localStorage.getItem("shop12_cart")||"[]");
+let favs=JSON.parse(localStorage.getItem("shop12_favs")||"[]");
+let orders=JSON.parse(localStorage.getItem("shop12_orders")||"[]");
+let detail=null,dSpec="",dQty=1,dHueShift=0;
+const cats=["全部",...new Set(PRODUCTS.map(p=>p.cat))];
+function save(){localStorage.setItem("shop12_cart",JSON.stringify(cart));localStorage.setItem("shop12_favs",JSON.stringify(favs));localStorage.setItem("shop12_orders",JSON.stringify(orders));badges()}
+function badges(){$("cartN").textContent=cart.reduce((s,i)=>s+i.qty,0)||"";$("favN").textContent=favs.length||""}
+function bg(p,shift=0){return `background:linear-gradient(135deg,hsl(${p.hue+shift} 75% 55%),hsl(${p.hue+shift+45} 80% 42%))`}
+function toast(t){$("toast").textContent=t;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1800)}
+function renderCats(){$("cats").innerHTML=cats.map(c=>`<button class="${c===cat?'on':''}" onclick="cat='${c}';renderCats();render()">${c}</button>`).join("")}
+function filtered(){
+ let q=$("q").value.trim(),pf=$("priceF").value,rf=parseFloat($("rateF").value),s=$("sort").value;
+ let a=PRODUCTS.filter(p=>(cat==="全部"||p.cat===cat)&&(!q||p.name.includes(q)||p.cat.includes(q))&&p.rating>=rf);
+ if(pf){let[lo,hi]=pf.split("-").map(Number);a=a.filter(p=>p.price>=lo&&p.price<=hi)}
+ if(s==="priceAsc")a.sort((x,y)=>x.price-y.price);else if(s==="priceDesc")a.sort((x,y)=>y.price-x.price);
+ else if(s==="rating")a.sort((x,y)=>y.rating-x.rating);else a.sort((x,y)=>y.sales-x.sales);
+ return a;
+}
+function card(p){return `<article class="card"><div class="pic" style="${bg(p)}" onclick="openDetail(${p.id})"><span class="tag">${p.tag}</span>${p.name[0]}</div>
+<button class="fav ${favs.includes(p.id)?'on':''}" onclick="toggleFav(${p.id})" aria-label="收藏">${favs.includes(p.id)?'♥':'♡'}</button>
+<div class="info"><h3 onclick="openDetail(${p.id})">${p.name}</h3><div class="muted">${p.cat} · ★${p.rating} · 已售${p.sales} · 库存${p.stock}</div>
+<div><span class="price">${money(p.price)}</span><span class="old">${money(p.old)}</span></div>
+<button class="btn primary add" onclick="addCart(${p.id},'${p.specs[0]}',1)">加入购物车</button></div></article>`}
+function render(){let a=filtered();$("count").textContent="共 "+a.length+" 件";$("list").innerHTML=a.length?a.map(card).join(""):'<div class="empty">没有符合条件的商品</div>'}
+function toggleFav(id){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];save();render();renderFavs();toast(favs.includes(id)?"已收藏":"已取消收藏")}
+function renderFavs(){let a=PRODUCTS.filter(p=>favs.includes(p.id));$("favList").innerHTML=a.map(card).join("");$("favEmpty").hidden=a.length>0}
+function showView(v){["home","fav","checkout","success"].forEach(x=>$("view-"+x).hidden=x!==v);if(v==="fav")renderFavs();window.scrollTo({top:0,behavior:"smooth"})}
+function openDetail(id){detail=PRODUCTS.find(p=>p.id===id);dSpec=detail.specs[0];dQty=1;dHueShift=0;drawDetail();$("modal").classList.add("open")}
+function closeDetail(){$("modal").classList.remove("open")}
+function drawDetail(){let p=detail;$("sheet").innerHTML=`<div class="detail"><div><div class="big" style="${bg(p,dHueShift)}">${p.name[0]}</div>
+<div class="thumbs">${[0,40,90].map(s=>`<button class="${dHueShift===s?'on':''}" style="${bg(p,s)}" onclick="dHueShift=${s};drawDetail()">${p.name[0]}</button>`).join("")}</div></div>
+<div><h2>${p.name}</h2><p class="muted">${p.desc}</p><p><span class="price">${money(p.price)}</span><span class="old">${money(p.old)}</span></p>
+<p class="muted">★${p.rating} · 已售${p.sales} · 库存 ${p.stock} 件</p><p><b>规格</b></p>
+${p.specs.map(s=>`<button class="spec ${s===dSpec?'on':''}" onclick="dSpec='${s}';drawDetail()">${s}</button>`).join("")}
+<p><b>数量</b> <span class="qty"><button onclick="dQty=Math.max(1,dQty-1);drawDetail()">−</button>${dQty}<button onclick="dQty=Math.min(${p.stock},dQty+1);drawDetail()">+</button></span></p>
+<p>小计 <b>${money(p.price*dQty)}</b></p>
+<button class="btn primary" onclick="addCart(${p.id},dSpec,dQty);closeDetail();openCart()">加入购物车</button>
+<button class="btn" onclick="toggleFav(${p.id});drawDetail()">${favs.includes(p.id)?'取消收藏':'收藏'}</button>
+<button class="btn" onclick="closeDetail()">关闭</button></div></div>`}
+function addCart(id,spec,qty){let p=PRODUCTS.find(x=>x.id===id);let it=cart.find(i=>i.id===id&&i.spec===spec);
+ if(it)it.qty=Math.min(p.stock,it.qty+qty);else cart.push({id,spec,qty});
+ save();renderCart();toast("已加入购物车："+p.name)}
+function cartTotal(){return cart.reduce((s,i)=>{let p=PRODUCTS.find(x=>x.id===i.id);return s+p.price*i.qty},0)}
+function renderCart(){
+ if(!cart.length){$("cartItems").innerHTML='<div class="empty">购物车是空的<br><br><button class="btn primary" onclick="closeCart();showView(\'home\')">去购物</button></div>';$("cartFoot").innerHTML="";return}
+ $("cartItems").innerHTML=cart.map((i,idx)=>{let p=PRODUCTS.find(x=>x.id===i.id);return `<div class="ci"><div class="thumb" style="${bg(p)}">${p.name[0]}</div>
+ <div style="flex:1"><b>${p.name}</b><div class="muted">规格：${i.spec} · 单价 ${money(p.price)}</div>
+ <span class="qty"><button onclick="chgQty(${idx},-1)">−</button>${i.qty}<button onclick="chgQty(${idx},1)">+</button></span>
+ <button class="btn" onclick="delItem(${idx})">删除</button></div><b>${money(p.price*i.qty)}</b></div>`}).join("");
+ let t=cartTotal(),ship=t>=99?0:8;
+ $("cartFoot").innerHTML=`<div class="row"><span>商品小计</span><span>${money(t)}</span></div><div class="row"><span>运费（满99免邮）</span><span>${money(ship)}</span></div><div class="row total"><span>合计</span><span>${money(t+ship)}</span></div><button class="btn primary" style="width:100%" onclick="goCheckout()">去结算</button>`;
+}
+function chgQty(idx,d){let i=cart[idx],p=PRODUCTS.find(x=>x.id===i.id);i.qty+=d;if(i.qty<1)cart.splice(idx,1);if(i.qty>p.stock)i.qty=p.stock;save();renderCart()}
+function delItem(idx){cart.splice(idx,1);save();renderCart();toast("已删除")}
+function openCart(){renderCart();$("drawer").classList.add("open");$("mask").classList.add("open")}
+function closeCart(){$("drawer").classList.remove("open");$("mask").classList.remove("open")}
+function goCheckout(){if(!cart.length)return;closeCart();let t=cartTotal(),ship=t>=99?0:8;
+ $("summary").innerHTML=cart.map(i=>{let p=PRODUCTS.find(x=>x.id===i.id);return `<div class="row"><span>${p.name}（${i.spec}）×${i.qty}</span><span>${money(p.price*i.qty)}</span></div>`}).join("")
+ +`<div class="row"><span>运费</span><span>${money(ship)}</span></div><div class="row total"><span>应付（模拟）</span><span>${money(t+ship)}</span></div><hr>`;
+ showView("checkout")}
+$("orderForm").onsubmit=e=>{e.preventDefault();
+ let name=$("rName").value.trim(),phone=$("rPhone").value.trim(),addr=$("rAddr").value.trim();
+ if(!name)return $("formErr").textContent="请填写收货人";
+ if(!/^1[3-9]\d{9}$/.test(phone))return $("formErr").textContent="手机号格式错误，请输入11位手机号";
+ if(addr.length<6)return $("formErr").textContent="请填写完整收货地址";
+ $("formErr").textContent="";
+ let t=cartTotal(),ship=t>=99?0:8,no="SIM"+Date.now();
+ let eta=new Date(Date.now()+3*864e5).toLocaleDateString("zh-CN");
+ orders.push({no,name,phone,addr,items:cart,total:t+ship,eta,at:new Date().toISOString()});
+ cart=[];save();
+ $("successInfo").innerHTML=`模拟订单号：<b>${no}</b><br>预计送达：${eta}<br>应付金额：${money(t+ship)}（模拟，未真实付款）`;
+ showView("success")};
+$("q").addEventListener("input",render);
+renderCats();render();badges();
+</script></body></html>

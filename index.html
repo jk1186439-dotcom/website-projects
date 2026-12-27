@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website-Projects · 21个独立网站合集</title>
+<meta name="description" content="21个独立网站项目合集：AI工具导航、动物人格测评、图片处理、旅行规划、奶茶点单、短视频创作、1000个小游戏等，19个已上线。">
+<meta property="og:title" content="Website-Projects · 21个独立网站合集">
+<meta property="og:description" content="AI工具、测评、电商、全栈、创作、游戏一站导航，19个在线可打开。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236a11cb'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EW%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#0b1020;--card:#151c36;--line:#2a3560;--text:#eef2ff;--muted:#b9c2e6;--dim:#7f8cbd;--accent:#6a8cff}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:var(--bg);color:var(--text);transition:.25s}
+body.light{--bg:#f4f6fb;--card:#fff;--line:#dfe5f2;--text:#17203a;--muted:#4c5878;--dim:#8490b3}
+header{padding:52px 20px 34px;text-align:center;background:linear-gradient(135deg,#1d2b64,#6a11cb);color:#fff}
+h1{margin:0;font-size:clamp(28px,5vw,42px);letter-spacing:.5px}.sub{opacity:.9;margin:10px 0 0}
+.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:10px 20px;min-width:96px}
+.stat b{font-size:24px;display:block}.stat span{font-size:12px;opacity:.85}
+.toolbar{max-width:1150px;margin:22px auto 0;padding:0 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#q{flex:1;min-width:200px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:15px;outline:none}
+#q:focus{border-color:var(--accent)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer;font-size:14px}
+.chip.on{background:linear-gradient(90deg,#3b6cff,#8a3ffc);color:#fff;border-color:transparent}
+#theme{padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+.grid{max-width:1150px;margin:20px auto;padding:0 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.card h2{font-size:18px;margin:0}.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{padding:2px 10px;border-radius:999px;font-size:12px;background:#0a7a42;color:#fff}
+.tag.local{background:#7a5a00}.tag.cat{background:transparent;border:1px solid var(--line);color:var(--dim)}
+p{color:var(--muted);line-height:1.6;margin:0;flex:1;font-size:14px}
+.dir{font-size:12px;color:var(--dim);font-family:ui-monospace,monospace}
+.row{display:flex;gap:8px}.btn{flex:1;display:inline-block;text-align:center;background:linear-gradient(90deg,#3b6cff,#8a3ffc);color:#fff;text-decoration:none;padding:10px;border-radius:10px;font-weight:600;font-size:14px}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}
+span.btn{background:var(--line);color:var(--dim)}
+.empty{text-align:center;color:var(--dim);padding:50px 0;display:none}
+footer{text-align:center;color:var(--dim);font-size:13px;padding:26px 16px 44px;line-height:1.9}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+<h1>Website-Projects</h1>
+<p class="sub">21 个独立网站 · 一站导航</p>
+<div class="stats">
+<div class="stat"><b>21</b><span>网站项目</span></div>
+<div class="stat"><b>19</b><span>已上线</span></div>
+<div class="stat"><b>2</b><span>全栈本地版</span></div>
+<div class="stat"><b>1000</b><span>小游戏条目</span></div>
+</div>
+</header>
+<div class="toolbar">
+<input id="q" type="search" placeholder="搜索项目，如 AI、游戏、奶茶…" aria-label="搜索项目">
+<div class="chips" id="chips"></div>
+<button id="theme" aria-label="切换深浅色">浅色</button>
+</div>
+<main class="grid" id="g"></main>
+<div class="empty" id="empty">没有匹配的项目，换个关键词试试</div>
+<footer>
+源码：<a href="https://github.com/jk1186439-dotcom/website-projects" target="_blank" rel="noopener">github.com/jk1186439-dotcom/website-projects</a><br>
+演示数据均为虚构/模拟 · MIT License
+</footer>
+<script>
+const REPO="https://github.com/jk1186439-dotcom/website-projects/tree/main/";
+const items=[
+["01 星核 AI","AI工具导航：28个工具搜索筛选收藏对比","01-starcore-ai","https://singular-hummingbird-50f94a.netlify.app","AI工具","React+Vite"],
+["02 灵魂图鉴","动物人格测评：24题雷达图海报","02-soul-test","https://stately-biscotti-6a18db.netlify.app/","测评","单文件"],
+["03 个人作品集","项目筛选弹窗联系表单","03-portfolio","https://celebrated-lokum-3fc74e.netlify.app/","展示","单文件"],
+["04 餐厅菜单与预订","20道菜菜单分类搜索在线订座","04-restaurant","https://dancing-salmiakki-d99830.netlify.app/","生活服务","单文件"],
+["06 PixelLab 像素实验室","15个图片处理工具，本地处理","06-pixellab","https://fascinating-peony-b715fa.netlify.app/","AI工具","Canvas+Worker"],
+["07 下一站","旅行规划行程预算AA结算","07-next-trip","https://exquisite-naiad-98ba6f.netlify.app/","生活服务","React+Vite"],
+["08 一杯见面","奶茶点单+商家后台+制作看板","08-tea-store","","全栈","React+Express+SQLite"],
+["09 灵感引擎","短视频选题文案分镜提示词","09-creator-studio","https://lambent-palmier-309a82.netlify.app","创作","React+TS"],
+["10 极光数字工作室","数字服务接单报价交付","10-aurora-studio","","全栈","Vue3+Express+SQLite"],
+["11 企业官网","产品解决方案案例新闻FAQ","11-enterprise","https://gorgeous-ganache-5f01b6.netlify.app/","展示","单文件"],
+["12 商品购物车","电商演示：筛选购物车结算","12-shop","https://sensational-sherbet-8a6782.netlify.app/","生活服务","单文件"],
+["13 个人博客","9篇文章搜索分类目录评论","13-blog","https://silly-meerkat-15b97d.netlify.app","创作","单文件"],
+["14 任务管理看板","三列拖拽任务看板统计","14-kanban","https://stunning-lolly-e8c4d2.netlify.app/","AI工具","单文件"],
+["15 天气查询","12城市模拟天气逐小时7天","15-weather","https://brilliant-croquembouche-e39e6c.netlify.app/","生活服务","单文件"],
+["16 在线简历","编辑保存双模板打印PDF","16-resume","https://splendid-tiramisu-b3ae81.netlify.app","展示","单文件"],
+["17 活动报名","沙龙倒计时议程分步报名","17-event","https://dazzling-kangaroo-8ceeb6.netlify.app","生活服务","单文件"],
+["18 知识库文档中心","三栏文档全文搜索反馈","18-docs","https://celadon-gumdrop-fdae96.netlify.app","AI工具","单文件"],
+["AI自动化乐园","四层大屏员工工作台羊毛雷达","ai-park","https://gentle-toffee-af7747.netlify.app","AI工具","单文件"],
+["自媒体剪辑办公楼","5层9员工派活看板收益","media-office","https://celebrated-tartufo-4cbcc6.netlify.app","创作","单文件"],
+["世界财富实时排行","富豪前50筛选排序图表","world-wealth","https://incandescent-haupia-04b227.netlify.app","展示","单文件"],
+["1000个小游戏","25引擎1000个可玩条目","games1000","https://loquacious-bunny-c69aac.netlify.app/","游戏","单文件"]];
+const cats=["全部",...new Set(items.map(i=>i[4]))];
+let cat="全部";
+const chips=document.getElementById('chips');
+chips.innerHTML=cats.map(c=>`<button class="chip${c===cat?' on':''}" data-c="${c}">${c}</button>`).join('');
+chips.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.c===cat));render()};
+document.getElementById('q').oninput=render;
+function render(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  const list=items.filter(i=>(cat==="全部"||i[4]===cat)&&(!q||(i[0]+i[1]+i[2]+i[5]).toLowerCase().includes(q)));
+  document.getElementById('g').innerHTML=list.map(i=>`<article class="card"><h2>${i[0]}</h2><div class="tags"><span class="tag ${i[3]?'':'local'}">${i[3]?'已上线':'本地版'}</span><span class="tag cat">${i[4]}</span><span class="tag cat">${i[5]}</span></div><p>${i[1]}</p><div class="dir">${i[2]}/</div><div class="row">${i[3]?`<a class="btn" href="${i[3]}" target="_blank" rel="noopener">打开网址</a>`:`<span class="btn">本地运行</span>`}<a class="btn ghost" href="${REPO}${i[2]}" target="_blank" rel="noopener">源码</a></div></article>`).join('');
+  document.getElementById('empty').style.display=list.length?'none':'block';
+}
+render();
+const themeBtn=document.getElementById('theme');
+if(localStorage.getItem('wp-theme')==='light'){document.body.classList.add('light');themeBtn.textContent='深色'}
+themeBtn.onclick=()=>{const l=document.body.classList.toggle('light');themeBtn.textContent=l?'深色':'浅色';localStorage.setItem('wp-theme',l?'light':'dark')};
+</script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>世界财富实时排行</title><meta name="description" content="世界财富实时排行 - Website-Projects">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0b0e17;--card:#141a2b;--card2:#1a2138;--gold:#f5c542;--gold2:#ffdf8a;--txt:#eef1f8;--mut:#98a2bd;--line:#26304d;--up:#ff5a5a;--dn:#2ecc71}
+body{background:radial-gradient(1000px 500px at 50% -10%,#2a2f55 0,var(--bg) 60%);color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+header{text-align:center;padding:28px 0 10px}
+h1{font-size:clamp(28px,6vw,46px);letter-spacing:2px;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);margin-top:8px;font-size:14px;line-height:1.7}
+.badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:2px 12px;font-size:12px;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--gold2)}
+.stat span{color:var(--mut);font-size:13px}
+.podium{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:12px;align-items:end;margin:10px 0 24px}
+.pod{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:20px 12px;text-align:center;cursor:pointer;transition:.2s}
+.pod:hover{transform:translateY(-4px);border-color:var(--gold)}
+.pod.first{padding:34px 12px;border-color:var(--gold);box-shadow:0 0 34px rgba(245,197,66,.25)}
+.medal{font-size:34px}.pod.first .medal{font-size:46px}
+.pod h3{margin:8px 0 2px;font-size:18px}.pod .en{color:var(--mut);font-size:12px}
+.pod .worth{font-size:clamp(18px,3.4vw,28px);font-weight:800;color:var(--gold2);margin-top:8px}
+.pod .meta{color:var(--mut);font-size:13px;margin-top:4px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.controls input,.controls select{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:11px 13px;font-size:15px;outline:none}
+.controls input{flex:2;min-width:170px}.controls select{flex:1;min-width:120px}
+.controls button{background:linear-gradient(90deg,#d9a71f,var(--gold));border:0;color:#241a00;font-weight:700;border-radius:10px;padding:11px 18px;font-size:15px;cursor:pointer}
+#status{color:var(--mut);font-size:13px;margin:4px 2px 12px;line-height:1.6}
+.tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:16px}
+table{width:100%;border-collapse:collapse;min-width:860px}
+th,td{padding:13px 12px;text-align:left;border-bottom:1px solid var(--line);font-size:14px;white-space:nowrap}
+th{color:var(--gold2);background:var(--card2);position:sticky;top:0}
+tbody tr{cursor:pointer}tbody tr:hover{background:#1c2440}
+.rank{font-weight:800;color:var(--gold);font-size:17px}
+.name b{font-size:15px}.name small{display:block;color:var(--mut)}
+.worth{font-weight:800}.worth small{display:block;color:var(--mut);font-weight:400}
+.up{color:var(--up)}.dn{color:var(--dn)}.flat{color:var(--mut)}
+.bar{height:6px;background:#232c47;border-radius:99px;margin-top:6px;min-width:110px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#d9a71f,var(--gold2));border-radius:99px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.panel h2{font-size:18px;margin-bottom:14px;color:var(--gold2)}
+.row{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:13px}
+.row .lab{width:110px;flex:none;color:var(--txt)}
+.row .track{flex:1;height:14px;background:#232c47;border-radius:99px;overflow:hidden}
+.row .track i{display:block;height:100%;background:linear-gradient(90deg,#7b5cff,var(--gold))}
+.row .val{width:118px;flex:none;text-align:right;color:var(--mut)}
+footer{color:var(--mut);font-size:13px;line-height:1.9;margin-top:26px;text-align:center}
+footer a{color:var(--gold2)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal.on{display:flex}
+.box{background:var(--card2);border:1px solid var(--gold);border-radius:20px;max-width:440px;width:100%;padding:26px;position:relative}
+.box h2{font-size:24px}.box .en{color:var(--mut);margin:4px 0 16px}
+.kv{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.kv span{color:var(--mut)}
+.close{position:absolute;right:14px;top:10px;background:none;border:0;color:var(--mut);font-size:26px;cursor:pointer}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}.podium{grid-template-columns:1fr 1fr 1fr;gap:7px}.pod{padding:14px 6px}.pod h3{font-size:15px}.row .lab{width:82px}.row .val{width:96px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>🌍 世界财富实时排行</h1>
+<p class="sub">全球前 50 位富豪净资产榜 · 数据为公开估算，随股价变动，不是实时成交价，也不是现金余额</p>
+<span class="badge" id="snapBadge">快照数据</span>
+</header>
+
+<section class="stats" id="stats"></section>
+<section class="podium" id="podium"></section>
+
+<div class="controls">
+<input id="q" type="search" placeholder="🔍 搜索姓名 / 公司…">
+<select id="country"><option value="">全部国家/地区</option></select>
+<select id="industry"><option value="">全部行业</option></select>
+<select id="sort">
+<option value="rank">按排名</option>
+<option value="worth">按净资产 ↓</option>
+<option value="gain">按当日涨幅 ↓</option>
+<option value="loss">按当日跌幅 ↓</option>
+</select>
+<button id="refresh">↻ 尝试实时刷新</button>
+</div>
+<p id="status"></p>
+
+<div class="tablewrap"><table>
+<thead><tr><th>排名</th><th>姓名</th><th>净资产</th><th>当日涨跌</th><th>国家/地区</th><th>行业</th><th>主要公司</th></tr></thead>
+<tbody id="tbody"></tbody>
+</table></div>
+
+<div class="grid2">
+<section class="panel"><h2>🏭 行业财富占比（前50）</h2><div id="indChart"></div></section>
+<section class="panel"><h2>🗺️ 国家/地区分布（前50）</h2><div id="ctyChart"></div></section>
+</div>
+
+<footer>
+数据来源：Forbes Real-Time Billionaires 公开榜单快照（经公开页面 stockalert.pro / wealthrank.my 整理核对）<br>
+快照时间：2026-12-27 查询（周末休市，显示最近交易日数据）· 人民币为参考换算（1美元≈<span id="fxTxt"></span>元，可在代码中调整）<br>
+原榜：<a href="https://www.forbes.com/real-time-billionaires/" target="_blank" rel="noopener">forbes.com/real-time-billionaires</a>
+</footer>
+</div>
+
+<div class="modal" id="modal"><div class="box">
+<button class="close" onclick="modal.classList.remove('on')">×</button>
+<div id="detail"></div>
+</div></div>
+
+<script>
+// [排名,中文名,英文名,净资产(十亿美元),当日变化(十亿美元),当日变化%,国家,行业,主要公司]
+const SNAPSHOT=[
+[1,"埃隆·马斯克","Elon Musk",969.0,0,0,"美国","科技","Tesla / SpaceX"],
+[2,"杰夫·贝索斯","Jeff Bezos",391.0,0,0,"美国","科技","Amazon"],
+[3,"马克·扎克伯格","Mark Zuckerberg",252.6,0,0,"美国","科技","Meta / Facebook"],
+[4,"拉里·佩奇","Larry Page",242.1,0,0,"美国","科技","Alphabet / Google"],
+[5,"谢尔盖·布林","Sergey Brin",222.9,0,0,"美国","科技","Alphabet / Google"],
+[6,"迈克尔·戴尔","Michael Dell",218.1,0,0,"美国","科技","Dell Technologies"],
+[7,"拉里·埃里森","Larry Ellison",161.0,0,0,"美国","科技","Oracle"],
+[8,"史蒂夫·鲍尔默","Steve Ballmer",147.7,0,0,"美国","科技","Microsoft"],
+[9,"罗伯·沃尔顿及家族","Rob Walton & family",147.5,0,0,"美国","时尚与零售","Walmart"],
+[10,"阿曼西奥·奥特加","Amancio Ortega",147.2,0,0,"西班牙","时尚与零售","Inditex / Zara"],
+[11,"吉姆·沃尔顿及家族","Jim Walton & family",144.2,0,0,"美国","时尚与零售","Walmart / Arvest"],
+[12,"艾丽斯·沃尔顿","Alice Walton",133.7,0,0,"美国","时尚与零售","Walmart"],
+[13,"黄仁勋","Jensen Huang",124.0,0,0,"美国","科技","NVIDIA"],
+[14,"卡洛斯·斯利姆·埃卢及家族","Carlos Slim Helu & family",121.3,0,0,"墨西哥","电信","América Móvil / Grupo Carso"],
+[15,"比尔·盖茨","Bill Gates",118.8,0,0,"美国","科技","Microsoft"],
+[16,"赵长鹏","Changpeng Zhao",114.6,0,0,"加拿大","金融与投资","Binance"],
+[17,"伯纳德·阿尔诺及家族","Bernard Arnault & family",108.8,0,0,"法国","时尚与零售","LVMH"],
+[18,"弗朗索瓦丝·贝当古·迈耶斯及家族","Francoise Bettencourt Meyers & family",102.4,0,0,"法国","时尚与零售","L'Oréal"],
+[19,"托马斯·彼得菲","Thomas Peterffy",96.4,0,0,"美国","金融与投资","Interactive Brokers"],
+[20,"迈克尔·布隆伯格","Michael Bloomberg",94.9,0,0,"美国","金融与投资","Bloomberg LP"],
+[21,"詹卡洛·德瓦西尼","Giancarlo Devasini",89.3,0,0,"意大利","金融与投资","Tether"],
+[22,"穆克什·安巴尼","Mukesh Ambani",86.0,0,0,"印度","多元化","Reliance Industries"],
+[23,"茱莉亚·科赫及家族","Julia Koch & family",84.6,0,0,"美国","多元化","Koch"],
+[24,"张一鸣","Zhang Yiming",84.0,0,0,"中国","科技","字节跳动 / TikTok"],
+[25,"杰夫·亚斯","Jeff Yass",77.8,0,0,"美国","金融与投资","Susquehanna"],
+[26,"查尔斯·科赫及家族","Charles Koch & family",76.9,0,0,"美国","多元化","Koch"],
+[27,"高塔姆·阿达尼","Gautam Adani",74.0,0,0,"印度","多元化","Adani Group"],
+[28,"钟睒睒","Zhong Shanshan",66.5,-0.1,-0.2,"中国","食品饮料","农夫山泉 / 万泰"],
+[29,"柳井正及家族","Tadashi Yanai & family",64.2,0.3,0.5,"日本","时尚与零售","Fast Retailing / Uniqlo"],
+[30,"埃里克·施密特","Eric Schmidt",59.7,0,0,"美国","科技","Alphabet / Google"],
+[31,"梁文锋","Liang Wenfeng",59.2,0,0,"中国","科技","深度求索 / 幻方"],
+[32,"迪特尔·施瓦茨","Dieter Schwarz",58.7,0,0,"德国","时尚与零售","Schwarz Group / Lidl"],
+[33,"格尔曼·拉利阿及家族","Germán Larrea Mota Velasco & family",56.7,0,0,"墨西哥","金属与矿业","Grupo México"],
+[34,"肯·格里芬","Ken Griffin",56.4,0,0,"美国","金融与投资","Citadel"],
+[35,"阿里科·丹格特","Aliko Dangote",53.6,0,0,"尼日利亚","制造业","Dangote Group"],
+[36,"孙正义","Masayoshi Son",53.5,-0.8,-1.5,"日本","金融与投资","SoftBank"],
+[37,"约翰·马尔斯","John Mars",50.3,0,0,"美国","食品饮料","Mars"],
+[37,"杰奎琳·马尔斯","Jacqueline Mars",50.3,0,0,"美国","食品饮料","Mars"],
+[39,"卢卡斯·沃尔顿","Lukas Walton",49.4,0,0,"美国","时尚与零售","Walmart / Arvest"],
+[40,"李嘉诚","Li Ka-shing",48.0,0,0,"中国香港","多元化","长江和记 / 长江实业"],
+[41,"安德里亚斯·冯·贝托尔斯海姆及家族","Andreas von Bechtolsheim & family",45.8,0,0,"德国","科技","Google / Arista Networks"],
+[42,"乔瓦尼·费列罗","Giovanni Ferrero",44.2,0,0,"意大利","食品饮料","Ferrero"],
+[43,"拉斐拉·阿庞特","Rafaela Aponte-Diamant",44.2,0,0,"瑞士","物流","MSC"],
+[43,"吉安路易吉·阿庞特","Gianluigi Aponte",44.2,0,0,"瑞士","物流","MSC"],
+[45,"阿比盖尔·约翰逊","Abigail Johnson",41.6,0,0,"美国","金融与投资","Fidelity Investments"],
+[46,"马克·马特希茨","Mark Mateschitz",41.5,0,0,"奥地利","食品饮料","Red Bull"],
+[47,"史蒂芬·施瓦茨曼","Stephen Schwarzman",41.4,0,0,"美国","金融与投资","Blackstone"],
+[48,"小托马斯·弗里斯特及家族","Thomas Frist Jr & family",41.4,0,0,"美国","医疗健康","HCA Healthcare"],
+[49,"爱德华多·萨维林","Eduardo Saverin",40.7,0,0,"巴西","科技","Meta / B Capital"],
+[50,"何享健及家族","He Xiangjian & family",40.6,0.4,1.0,"中国","制造业","美的集团"]
+];
+const FX=7.0; // 人民币参考汇率(估算)
+let data=SNAPSHOT.map(a=>({rank:a[0],cn:a[1],en:a[2],worth:a[3],chg:a[4],pct:a[5],country:a[6],industry:a[7],company:a[8]}));
+const $=id=>document.getElementById(id);
+const fmtB=v=>v>=1000?"$"+(v/1000).toFixed(2)+" 万亿":"$"+v.toFixed(1)+" 十亿";
+const fmtCNY=v=>"≈ ¥"+(v*FX/10).toFixed(2)+" 万亿";
+const chgCls=p=>p>0?"up":p<0?"dn":"flat";
+const chgTxt=d=>(d.pct>0?"▲ +":d.pct<0?"▼ ":"— ")+Math.abs(d.chg).toFixed(1)+" 十亿 ("+(d.pct>0?"+":"")+d.pct.toFixed(1)+"%)";
+$("fxTxt").textContent=FX.toFixed(2);
+$("snapBadge").textContent="快照：2026-12-27 查询 · Forbes 公开估算";
+
+function fillFilters(){
+  const cs=[...new Set(data.map(d=>d.country))],is=[...new Set(data.map(d=>d.industry))];
+  $("country").innerHTML='<option value="">全部国家/地区</option>'+cs.map(c=>`<option>${c}</option>`).join("");
+  $("industry").innerHTML='<option value="">全部行业</option>'+is.map(c=>`<option>${c}</option>`).join("");
+}
+function renderStats(){
+  const total=data.reduce((s,d)=>s+d.worth,0),top10=[...data].sort((a,b)=>a.rank-b.rank).slice(0,10).reduce((s,d)=>s+d.worth,0);
+  const countries=new Set(data.map(d=>d.country)).size;
+  $("stats").innerHTML=[
+    [fmtB(total),"前50总财富"],["≈ ¥"+(total*FX/10).toFixed(1)+" 万亿","人民币参考"],
+    [fmtB(top10),"前10总财富"],[data.length+" 位","上榜人数"],[countries+" 个","国家/地区"]
+  ].map(x=>`<div class="stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
+}
+function renderPodium(){
+  const t=[...data].sort((a,b)=>a.rank-b.rank).slice(0,3),order=[t[1],t[0],t[2]],medals=["🥈","🥇","🥉"];
+  $("podium").innerHTML=order.map((d,i)=>`<div class="pod ${i===1?"first":""}" onclick="showDetail('${d.en.replace(/'/g,"")}')">
+    <div class="medal">${medals[i]}</div><h3>${d.cn}</h3><div class="en">${d.en}</div>
+    <div class="worth">${fmtB(d.worth)}</div><div class="meta">${fmtCNY(d.worth)} · ${d.company}</div></div>`).join("");
+}
+function current(){
+  const q=$("q").value.trim().toLowerCase(),c=$("country").value,i=$("industry").value,s=$("sort").value;
+  let list=data.filter(d=>(!q||(d.cn+d.en+d.company).toLowerCase().includes(q))&&(!c||d.country===c)&&(!i||d.industry===i));
+  if(s==="worth")list.sort((a,b)=>b.worth-a.worth);
+  else if(s==="gain")list.sort((a,b)=>b.pct-a.pct||b.chg-a.chg);
+  else if(s==="loss")list.sort((a,b)=>a.pct-b.pct||a.chg-b.chg);
+  else list.sort((a,b)=>a.rank-b.rank||b.worth-a.worth);
+  return list;
+}
+function renderTable(){
+  const list=current(),max=Math.max(...data.map(d=>d.worth));
+  $("tbody").innerHTML=list.length?list.map(d=>`<tr onclick="showDetail('${d.en.replace(/'/g,"")}')">
+    <td class="rank">${d.rank}</td>
+    <td class="name"><b>${d.cn}</b><small>${d.en}</small></td>
+    <td class="worth">${fmtB(d.worth)}<small>${fmtCNY(d.worth)}</small><div class="bar"><i style="width:${Math.max(2,d.worth/max*100)}%"></i></div></td>
+    <td class="${chgCls(d.pct)}">${chgTxt(d)}</td>
+    <td>${d.country}</td><td>${d.industry}</td><td>${d.company}</td></tr>`).join("")
+    :'<tr><td colspan="7" style="text-align:center;color:var(--mut)">没有符合条件的人，换个关键词试试</td></tr>';
+  $("status").textContent=`当前显示 ${list.length} / ${data.length} 位 · 红涨绿跌（当日变化，休市日多为 0）· 点击任意一行看详情`;
+}
+function chart(el,key,byCount){
+  const m={};data.forEach(d=>{m[d[key]]=m[d[key]]||{sum:0,n:0};m[d[key]].sum+=d.worth;m[d[key]].n++});
+  const rows=Object.entries(m).sort((a,b)=>byCount?b[1].n-a[1].n:b[1].sum-a[1].sum);
+  const max=byCount?rows[0][1].n:rows[0][1].sum,total=data.reduce((s,d)=>s+d.worth,0);
+  $(el).innerHTML=rows.map(([k,v])=>`<div class="row"><div class="lab">${k}</div>
+    <div class="track"><i style="width:${(byCount?v.n:v.sum)/max*100}%"></i></div>
+    <div class="val">${byCount?v.n+" 人 · "+fmtB(v.sum):fmtB(v.sum)+" · "+(v.sum/total*100).toFixed(1)+"%"}</div></div>`).join("");
+}
+function renderAll(){renderStats();renderPodium();renderTable();chart("indChart","industry",false);chart("ctyChart","country",true)}
+function showDetail(en){
+  const d=data.find(x=>x.en.replace(/'/g,"")===en);if(!d)return;
+  const total=data.reduce((s,x)=>s+x.worth,0);
+  $("detail").innerHTML=`<h2>#${d.rank} ${d.cn}</h2><div class="en">${d.en}</div>
+  <div class="kv"><span>净资产（估算）</span><b>${fmtB(d.worth)}</b></div>
+  <div class="kv"><span>人民币参考</span><b>${fmtCNY(d.worth)}</b></div>
+  <div class="kv"><span>当日涨跌</span><b class="${chgCls(d.pct)}">${chgTxt(d)}</b></div>
+  <div class="kv"><span>国家/地区</span><b>${d.country}</b></div>
+  <div class="kv"><span>行业</span><b>${d.industry}</b></div>
+  <div class="kv"><span>主要公司</span><b>${d.company}</b></div>
+  <div class="kv"><span>占前50总财富</span><b>${(d.worth/total*100).toFixed(2)}%</b></div>`;
+  $("modal").classList.add("on");
+}
+$("modal").onclick=e=>{if(e.target.id==="modal")e.target.classList.remove("on")};
+["q","country","industry","sort"].forEach(id=>$(id).addEventListener("input",renderTable));
+
+// 尝试从 Forbes 公开接口刷新；失败/CORS 时保留快照
+$("refresh").onclick=async()=>{
+  const btn=$("refresh");btn.disabled=true;btn.textContent="刷新中…";
+  try{
+    const r=await fetch("https://www.forbes.com/forbesapi/person/rtb/0/position/true.json?limit=50",{signal:AbortSignal.timeout(8000)});
+    if(!r.ok)throw new Error(r.status);
+    const j=await r.json(),list=j?.personList?.personsLists||[];
+    if(list.length<10)throw new Error("empty");
+    const cnMap={};SNAPSHOT.forEach(a=>cnMap[a[2].replace(/ & family/g,"")]=a[1]);
+    data=list.slice(0,50).map(p=>({
+      rank:p.rank,cn:cnMap[p.personName]||p.personName,en:p.personName,
+      worth:(p.finalWorth||0)/1000,
+      chg:((p.finalWorth||0)-(p.estWorthPrev||p.finalWorth||0))/1000,
+      pct:p.estWorthPrev?((p.finalWorth-p.estWorthPrev)/p.estWorthPrev*100):0,
+      country:p.countryOfCitizenship||"—",industry:p.industries?.[0]||p.industry||"—",
+      company:p.source||"—"}));
+    fillFilters();renderAll();
+    $("snapBadge").textContent="已实时刷新："+new Date().toLocaleString("zh-CN")+" · Forbes 公开估算";
+    $("status").textContent="✅ 已从 Forbes 公开接口刷新（公开估算，非实时成交价）";
+  }catch(e){
+    $("status").textContent="⚠️ 实时接口没连上（可能被跨域限制），继续显示 2026-12-27 快照数据，来源 Forbes 公开榜单。";
+  }
+  btn.disabled=false;btn.textContent="↻ 尝试实时刷新";
+};
+fillFilters();renderAll();
+</script>
+</body>
+</html>

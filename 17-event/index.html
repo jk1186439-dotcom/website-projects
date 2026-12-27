@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星火技术沙龙 · 活动报名（演示）</title><meta name="description" content="线下技术沙龙活动介绍与报名演示网站">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#1c1830;background:#fff8ef;line-height:1.65}
+a{color:inherit}button{font:inherit;cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:0 18px}
+nav{position:sticky;top:0;z-index:20;background:rgba(20,12,45,.92);color:#fff;backdrop-filter:blur(8px)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:58px}.logo{font-weight:900;letter-spacing:1px}.logo b{color:#ffb02e}
+nav a{text-decoration:none;opacity:.9;font-size:15px}nav .sp{flex:1}.navbtn{background:#ff5a3c;color:#fff;border:0;border-radius:999px;padding:8px 18px;font-weight:700}
+.hero{background:radial-gradient(700px 380px at 85% 10%,#ff8a3c88,transparent),radial-gradient(600px 400px at 8% 90%,#7b2ff766,transparent),linear-gradient(135deg,#170d38,#3b1160 55%,#8a1c4d);color:#fff;overflow:hidden}
+.hero .wrap{padding:64px 18px 56px;display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center}
+.badge{display:inline-block;background:#ffb02e;color:#3a1c00;font-weight:800;border-radius:999px;padding:4px 14px;font-size:13px}
+h1{font-size:clamp(38px,6vw,66px);line-height:1.08;margin:16px 0 10px}h1 .hl{color:#ffb02e}
+.lead{font-size:18px;opacity:.92;max-width:560px}.meta{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.meta span{background:#ffffff22;border:1px solid #ffffff44;border-radius:12px;padding:8px 14px}
+.cta{background:#ff5a3c;color:#fff;border:0;border-radius:14px;padding:15px 34px;font-size:18px;font-weight:900;box-shadow:0 12px 30px #ff5a3c66}
+.cta:disabled{background:#8d879e;cursor:not-allowed;box-shadow:none}.ghost{background:transparent;color:#fff;border:1px solid #ffffff88;border-radius:14px;padding:14px 24px;margin-left:10px}
+.poster{background:linear-gradient(160deg,#ffb02e,#ff5a3c 55%,#c2185b);border-radius:24px;padding:26px;transform:rotate(2deg);box-shadow:0 30px 60px #0008}
+.poster .big{font-size:44px;font-weight:950;line-height:1.1}.poster p{margin:8px 0}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.count div{background:#160b33cc;border-radius:14px;text-align:center;padding:12px 4px}.count b{font-size:30px;display:block;color:#ffb02e}.count small{opacity:.85}
+.seats{margin-top:16px;background:#ffffff1f;border-radius:14px;padding:12px 16px}.bar{height:10px;background:#ffffff33;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffb02e,#ff5a3c);transition:width .5s}
+section{padding:56px 0}h2{font-size:32px;margin:0 0 8px}.sub{color:#6b6486;margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 8px 28px #3b116014;border:1px solid #f0e4d8}
+.card h3{margin:0 0 8px}.icon{font-size:30px}
+.timeline{position:relative;margin-left:10px;padding-left:28px;border-left:3px solid #ffd9a8}
+.tl{position:relative;padding:0 0 24px}.tl:before{content:"";position:absolute;left:-37px;top:6px;width:15px;height:15px;border-radius:50%;background:#ff5a3c;border:3px solid #ffe3c2}
+.tl time{font-weight:900;color:#c2410c}.tl h3{margin:2px 0}.tl p{margin:2px 0;color:#6b6486}
+.guest{text-align:center}.guest svg{width:92px;height:92px}.role{color:#c2410c;font-weight:700}
+.ticket{cursor:pointer;position:relative;transition:.2s}.ticket:hover{transform:translateY(-3px)}
+.ticket.sel{outline:3px solid #ff5a3c}.price{font-size:36px;font-weight:950;color:#c2185b}.ticket ul{padding-left:20px;color:#554e70}
+.tag{position:absolute;top:16px;right:16px;background:#fff1e0;color:#c2410c;border-radius:99px;padding:2px 12px;font-size:13px;font-weight:700}
+form .steps{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}.steps span{flex:1;min-width:120px;text-align:center;padding:10px;border-radius:12px;background:#efe9ff;color:#6b6486;font-weight:700}
+.steps span.on{background:#3b1160;color:#fff}.steps span.done{background:#d9f5e3;color:#0a7a42}
+label{display:block;font-weight:700;margin:14px 0 6px}input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid #ddd3ea;border-radius:12px;font:inherit;background:#fff}
+input.err,select.err{border-color:#e02424}.msg{color:#e02424;font-size:14px;min-height:20px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.btns{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.btn{background:#ff5a3c;color:#fff;border:0;border-radius:12px;padding:13px 30px;font-weight:900}.btn2{background:#efe9ff;color:#3b1160;border:0;border-radius:12px;padding:13px 26px;font-weight:700}
+.btn:disabled{background:#a49db5;cursor:not-allowed}
+.review{background:#fff8ef;border:1px dashed #ffb02e;border-radius:14px;padding:16px}.review div{display:flex;justify-content:space-between;gap:16px;padding:5px 0;border-bottom:1px solid #f3e2c7}
+.success{text-align:center;padding:30px}.success .no{font-size:30px;font-weight:950;color:#0a7a42;letter-spacing:1px}
+.map{height:240px;border-radius:18px;background:linear-gradient(135deg,#dbeafe,#fef3c7);display:grid;place-items:center;text-align:center;color:#554e70;border:1px solid #e7ddcb}
+footer{background:#170d38;color:#cfc6ea;padding:34px 0;text-align:center}
+.hidden{display:none!important}.mine{margin-top:18px}.mine div{background:#fff;border:1px solid #f0e4d8;border-radius:12px;padding:12px 16px;margin:8px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;padding-top:40px}.f2{grid-template-columns:1fr}nav a{display:none}nav a.logo{display:block}.ghost{margin:10px 0 0}}
+</style></head><body>
+<nav><div class="wrap"><a class="logo" href="#top">星火<b>技术沙龙</b></a><span class="sp"></span>
+<a href="#about">活动介绍</a><a href="#agenda">议程</a><a href="#guests">嘉宾</a><a href="#tickets">票种</a><a href="#venue">会场</a>
+<button class="navbtn" onclick="goRegister()">立即报名</button></div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+<div><span class="badge">线下技术沙龙 · 演示活动</span>
+<h1>星火技术沙龙<br><span class="hl">AI 与前端的下一站</span></h1>
+<p class="lead">一下午，聊清 AI 工具怎么真正落进日常开发与创作流程。现场演示、圆桌讨论、自由交流，适合想提效的开发者与创作者。</p>
+<div class="meta"><span>🗓 2027年1月16日（周六）13:30–17:30</span><span>📍 杭州 · 西湖区创新中心 3F</span><span>👥 限额 120 人</span></div>
+<button class="cta" id="heroBtn" onclick="goRegister()">立即报名</button>
+<button class="ghost" onclick="document.getElementById('agenda').scrollIntoView({behavior:'smooth'})">看议程</button>
+<div class="seats"><div id="seatText">已报名 — 人 · 剩余 — 个名额</div><div class="bar"><i id="seatBar" style="width:0%"></i></div></div>
+</div>
+<div class="poster"><p>2027 · HANGZHOU</p><div class="big">星火<br>技术沙龙</div><p>AI × 前端 × 创作效率</p>
+<div class="count" aria-label="倒计时">
+<div><b id="cd-d">--</b><small>天</small></div><div><b id="cd-h">--</b><small>时</small></div>
+<div><b id="cd-m">--</b><small>分</small></div><div><b id="cd-s">--</b><small>秒</small></div></div>
+<p style="margin-top:14px">距开场还有以上时间，名额先到先得。</p></div>
+</div></header>
+
+<section id="about"><div class="wrap"><h2>活动介绍</h2><p class="sub">虚构演示活动，信息均为示例，不构成真实邀约。</p>
+<div class="grid">
+<div class="card"><div class="icon">🎯</div><h3>背景</h3><p>AI 工具更新太快，很多人停在“收藏了但没用起来”。这场沙龙把工具、流程和真实案例放在一起拆解。</p></div>
+<div class="card"><div class="icon">✨</div><h3>亮点</h3><p>现场实机演示、嘉宾圆桌、自由组队交流，结束可带走一份工具清单与流程模板。</p></div>
+<div class="card"><div class="icon">🧑‍💻</div><h3>适合人群</h3><p>前端/全栈开发者、独立开发者、自媒体创作者、产品与设计同学，以及对 AI 提效感兴趣的学生。</p></div>
+<div class="card"><div class="icon">🎁</div><h3>现场权益</h3><p>签到礼包、茶歇、抽奖与嘉宾答疑。学生票请携带学生证，VIP 含前排座与晚餐交流。</p></div>
+</div></div></section>
+
+<section id="agenda" style="background:#fff"><div class="wrap"><h2>议程安排</h2><p class="sub">2027年1月16日 13:30–17:30</p>
+<div class="timeline" id="agendaList"></div></div></section>
+
+<section id="guests"><div class="wrap"><h2>嘉宾介绍</h2><p class="sub">演示嘉宾，头像为原创 SVG。</p>
+<div class="grid" id="guestList"></div></div></section>
+
+<section id="tickets" style="background:#fff"><div class="wrap"><h2>票种选择</h2><p class="sub">点选票种后进入报名表单。演示票价，不产生真实付款。</p>
+<div class="grid" id="ticketList"></div></div></section>
+
+<section id="venue"><div class="wrap"><h2>会场信息</h2><p class="sub">演示地址，请勿按此前往。</p>
+<div class="grid"><div class="map"><div>🗺<br><b>地图占位</b><br>杭州 · 西湖区创新中心 3F 多功能厅</div></div>
+<div class="card"><h3>交通方式</h3><p>🚇 地铁 2 号线「创新中心站」B 口步行约 600 米<br>🚌 公交 121 路「创新中心」站<br>🚗 会场地下停车场，活动期间凭报名编号减免 2 小时<br>⏰ 建议提前 30 分钟签到</p></div></div>
+</div></section>
+
+<section id="register" style="background:linear-gradient(180deg,#fff,#fff1e0)"><div class="wrap">
+<h2>报名</h2><p class="sub">三步完成：选择票种 → 填写信息 → 确认提交。信息只保存在本机浏览器。</p>
+<div class="card" id="formCard">
+<div class="steps"><span id="st1" class="on">1 选择票种</span><span id="st2">2 填写信息</span><span id="st3">3 确认提交</span></div>
+
+<div id="step1"><div class="grid" id="ticketPick"></div>
+<div class="btns"><button class="btn" onclick="toStep(2)">下一步：填写信息</button></div></div>
+
+<form id="step2" class="hidden" novalidate>
+<div class="f2">
+<div><label for="f-name">姓名 *</label><input id="f-name" placeholder="如：张三"><div class="msg" id="e-name"></div></div>
+<div><label for="f-phone">手机号 *</label><input id="f-phone" inputmode="tel" placeholder="11位手机号"><div class="msg" id="e-phone"></div></div>
+<div><label for="f-email">邮箱 *</label><input id="f-email" inputmode="email" placeholder="name@example.com"><div class="msg" id="e-email"></div></div>
+<div><label for="f-company">公司 / 学校</label><input id="f-company" placeholder="选填"></div>
+<div><label for="f-job">职位</label><input id="f-job" placeholder="如：前端开发 / 学生"></div>
+<div><label for="f-food">餐饮偏好</label><select id="f-food"><option>无特殊要求</option><option>素食</option><option>清真</option><option>不吃辣</option><option>过敏（备注说明）</option></select></div>
+</div>
+<label for="f-note">备注</label><textarea id="f-note" rows="3" placeholder="想问嘉宾的问题、特殊需求等（选填）"></textarea>
+<div class="btns"><button type="button" class="btn2" onclick="toStep(1)">上一步</button>
+<button type="submit" class="btn">下一步：确认信息</button></div></form>
+
+<div id="step3" class="hidden"><div class="review" id="review"></div>
+<div class="btns"><button class="btn2" onclick="toStep(2)">返回修改</button>
+<button class="btn" id="submitBtn" onclick="submitReg()">确认提交报名</button></div>
+<div class="msg" id="e-submit"></div></div>
+
+<div id="success" class="hidden success"><div style="font-size:56px">🎉</div><h3>报名成功！</h3>
+<p>你的报名编号</p><div class="no" id="regNo"></div><p id="successInfo"></p>
+<p>请保存编号，现场凭编号签到（演示）。</p>
+<button class="btn2" onclick="again()">再报一位</button></div>
+</div>
+<div class="mine"><h3>我的报名记录（本机）</h3><div id="myList"><p style="color:#6b6486">暂无记录</p></div></div>
+</div></section>
+
+<footer>星火技术沙龙（演示活动）· 本页为前端演示，不收集真实报名、不产生付款<br>© 2027 星火技术沙龙</footer>
+
+<script>
+const EVENT_TIME=new Date('2027-01-16T13:30:00+08:00').getTime();
+const CAPACITY=120, BASE_REGISTERED=86; // 演示已报名基数
+const TICKETS=[
+ {id:'normal',name:'普通票',price:99,tag:'最受欢迎',rights:['全场议程','茶歇','工具清单与模板','抽奖资格']},
+ {id:'student',name:'学生票',price:39,tag:'需学生证',rights:['全场议程','茶歇','工具清单与模板','凭学生证签到']},
+ {id:'vip',name:'VIP 票',price:299,tag:'限量',rights:['前排座位','全场议程与茶歇','嘉宾晚餐交流','专属礼包与答疑']}];
+const AGENDA=[
+ ['13:00','签到入场','领取礼包，自由交流','30 分钟'],
+ ['13:30','开场：AI 工具的真实使用率','主办方','10 分钟'],
+ ['13:40','把 AI 装进前端工作流','林澈','40 分钟'],
+ ['14:30','独立开发者的自动化流水线','苏蔓','40 分钟'],
+ ['15:20','茶歇与自由交流','','20 分钟'],
+ ['15:40','内容创作提效实战','高远','40 分钟'],
+ ['16:30','圆桌：工具焦虑与选择','全体嘉宾','40 分钟'],
+ ['17:10','抽奖与合影','','20 分钟']];
+const GUESTS=[
+ ['林澈','前端架构师','专注前端工程化与 AI 编程工具落地，维护多个开源项目。','#ff8a3c'],
+ ['苏蔓','独立开发者','一人公司实践者，分享自动化获客与交付流水线。','#7b2ff7'],
+ ['高远','内容创作者','短视频与图文创作者，粉丝量级演示数据不公开。','#0ea5a4'],
+ ['周宁','产品经理','负责 AI 产品从 0 到 1，关注真实用户价值。','#c2185b']];
+let selectedTicket='normal';
+const $=id=>document.getElementById(id);
+const regs=()=>{try{return JSON.parse(localStorage.getItem('event17_regs')||'[]')}catch(e){return[]}};
+function seats(){const n=BASE_REGISTERED+regs().length;return{registered:n,left:Math.max(0,CAPACITY-n)}}
+function renderSeats(){const s=seats();$('seatText').textContent=s.left>0?`已报名 ${s.registered} 人 · 剩余 ${s.left} 个名额`:`已报名 ${s.registered} 人 · 名额已满`;
+ $('seatBar').style.width=Math.min(100,s.registered/CAPACITY*100)+'%';
+ const full=s.left<=0;$('heroBtn').disabled=full;$('heroBtn').textContent=full?'名额已满':'立即报名';
+ $('submitBtn').disabled=full;if(full)$('e-submit').textContent='名额已满，无法继续报名。';}
+function tick(){let d=Math.max(0,EVENT_TIME-Date.now());const day=Math.floor(d/864e5);d%=864e5;
+ const h=Math.floor(d/36e5);d%=36e5;const m=Math.floor(d/6e4);const s=Math.floor(d%6e4/1e3);
+ $('cd-d').textContent=day;$('cd-h').textContent=String(h).padStart(2,'0');
+ $('cd-m').textContent=String(m).padStart(2,'0');$('cd-s').textContent=String(s).padStart(2,'0');}
+setInterval(tick,1000);tick();
+
+$('agendaList').innerHTML=AGENDA.map(a=>`<div class="tl"><time>${a[0]}</time><h3>${a[1]}</h3><p>${a[2]?a[2]+' · ':''}${a[3]}</p></div>`).join('');
+function avatar(name,color){return `<svg viewBox="0 0 100 100" role="img" aria-label="${name}头像"><circle cx="50" cy="50" r="48" fill="${color}22"/><circle cx="50" cy="38" r="17" fill="${color}"/><path d="M18 88c6-20 20-28 32-28s26 8 32 28z" fill="${color}"/><text x="50" y="45" text-anchor="middle" font-size="17" fill="#fff" font-weight="bold">${name[0]}</text></svg>`}
+$('guestList').innerHTML=GUESTS.map(g=>`<div class="card guest">${avatar(g[0],g[3])}<h3>${g[0]}</h3><div class="role">${g[1]}</div><p>${g[2]}</p></div>`).join('');
+
+function ticketCard(t,pick){return `<div class="card ticket ${selectedTicket===t.id?'sel':''}" ${pick?`onclick="pickTicket('${t.id}')"`:`onclick="pickTicket('${t.id}');goRegister()"`} role="button" tabindex="0">
+<span class="tag">${t.tag}</span><h3>${t.name}</h3><div class="price">¥${t.price}</div><ul>${t.rights.map(r=>`<li>${r}</li>`).join('')}</ul>
+<p>${selectedTicket===t.id?'✅ 已选择':'点击选择'}</p></div>`}
+function renderTickets(){$('ticketList').innerHTML=TICKETS.map(t=>ticketCard(t,false)).join('');
+ $('ticketPick').innerHTML=TICKETS.map(t=>ticketCard(t,true)).join('');}
+function pickTicket(id){selectedTicket=id;renderTickets()}
+renderTickets();
+
+function goRegister(){if(seats().left<=0){alert('名额已满，无法报名。');return}
+ document.getElementById('register').scrollIntoView({behavior:'smooth'})}
+function toStep(n){[1,2,3].forEach(i=>{$('step'+i).classList.toggle('hidden',i!==n);
+ const s=$('st'+i);s.className=i<n?'done':i===n?'on':''});$('success').classList.add('hidden');
+ document.getElementById('register').scrollIntoView({behavior:'smooth'})}
+const validPhone=v=>/^1[3-9]\d{9}$/.test(v.trim());
+const validEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+function field(id,ok,msg){$(id).classList.toggle('err',!ok);$('e-'+id.slice(2)).textContent=ok?'':msg;return ok}
+$('step2').addEventListener('submit',e=>{e.preventDefault();
+ const ok=[field('f-name',$('f-name').value.trim().length>=2,'请填写姓名（至少2个字）'),
+ field('f-phone',validPhone($('f-phone').value),'手机号格式错误，请输入11位手机号'),
+ field('f-email',validEmail($('f-email').value),'邮箱格式错误，如 name@example.com')].every(Boolean);
+ if(!ok)return;renderReview();toStep(3);});
+function formData(){const t=TICKETS.find(x=>x.id===selectedTicket);return{ticket:t.name,price:t.price,
+ name:$('f-name').value.trim(),phone:$('f-phone').value.trim(),email:$('f-email').value.trim(),
+ company:$('f-company').value.trim(),job:$('f-job').value.trim(),food:$('f-food').value,note:$('f-note').value.trim()}}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function renderReview(){const d=formData();const rows=[['活动','星火技术沙龙 · 2027年1月16日 13:30'],['地点','杭州 · 西湖区创新中心 3F'],
+ ['票种',`${d.ticket}（¥${d.price}，演示不付款）`],['姓名',d.name],['手机号',d.phone],['邮箱',d.email],
+ ['公司/学校',d.company||'—'],['职位',d.job||'—'],['餐饮偏好',d.food],['备注',d.note||'—']];
+ $('review').innerHTML=rows.map(r=>`<div><b>${r[0]}</b><span>${esc(r[1])}</span></div>`).join('');}
+function submitReg(){if(seats().left<=0){$('e-submit').textContent='名额已满，无法继续报名。';renderSeats();return}
+ const d=formData();const no='XH2027-'+String(Date.now()).slice(-6)+Math.floor(Math.random()*90+10);
+ const list=regs();list.push({...d,no,at:new Date().toISOString()});
+ localStorage.setItem('event17_regs',JSON.stringify(list));
+ [1,2,3].forEach(i=>{$('step'+i).classList.add('hidden');$('st'+i).className='done'});
+ $('success').classList.remove('hidden');$('regNo').textContent=no;
+ $('successInfo').textContent=`${d.name} · ${d.ticket} · 2027年1月16日 13:30 · 杭州西湖区创新中心 3F`;
+ renderSeats();renderMine();}
+function again(){$('step2').reset();toStep(1)}
+function renderMine(){const list=regs();$('myList').innerHTML=list.length?list.map((r,i)=>
+ `<div><span><b>${esc(r.no)}</b> · ${esc(r.name)} · ${esc(r.ticket)}</span><button class="btn2" onclick="cancelReg(${i})">取消报名</button></div>`).join('')
+ :'<p style="color:#6b6486">暂无记录</p>'}
+function cancelReg(i){if(!confirm('确定取消这条报名吗？'))return;const list=regs();list.splice(i,1);
+ localStorage.setItem('event17_regs',JSON.stringify(list));renderSeats();renderMine();}
+renderSeats();renderMine();
+</script></body></html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>天气查询 · 模拟数据演示</title>
+<meta name="description" content="离线可用的天气查询演示网站，本地模拟数据，预留真实天气API接入位置。">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#fff;min-height:100vh;transition:background .6s}
+body.sunny{background:linear-gradient(160deg,#f6a93b,#3a9bd6 60%,#1d5f9e)}body.rainy{background:linear-gradient(160deg,#3d4e63,#22344d 60%,#14243a)}body.cloudy{background:linear-gradient(160deg,#7d8ea3,#4a5d75 60%,#2e4159)}body.snowy{background:linear-gradient(160deg,#a8c6e0,#6f97bd 60%,#476b8f)}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}h1{font-size:28px;margin:6px 0}.badge{display:inline-block;background:rgba(255,255,255,.22);padding:3px 12px;border-radius:999px;font-size:13px}
+.search{display:flex;gap:8px;margin:18px 0 10px;flex-wrap:wrap}.search input{flex:1;min-width:180px;padding:13px 16px;border:0;border-radius:14px;font-size:16px}
+button{border:0;border-radius:14px;padding:12px 18px;font-size:15px;cursor:pointer;background:#fff;color:#1d4e79;font-weight:600}button:active{transform:scale(.98)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.chip{background:rgba(255,255,255,.2);color:#fff;padding:8px 16px;border-radius:999px;font-weight:500}.chip.on{background:#fff;color:#1d4e79}
+.card{background:rgba(255,255,255,.16);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:20px;margin:14px 0}
+.now{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.temp{font-size:76px;font-weight:200;line-height:1}.city{font-size:26px;font-weight:700}.muted{opacity:.85}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.stat{background:rgba(255,255,255,.14);border-radius:16px;padding:14px}.stat b{font-size:22px;display:block;margin-top:4px}
+.scroll{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;-webkit-overflow-scrolling:touch}.hour{min-width:82px;text-align:center;background:rgba(255,255,255,.14);border-radius:16px;padding:14px 8px}.hour .t{font-size:20px;font-weight:700}
+.day{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid rgba(255,255,255,.18)}.day:last-child{border:0}.day .d{width:110px}.day .bar{flex:1;height:6px;border-radius:3px;background:linear-gradient(90deg,#7fd0ff,#ffb347);position:relative}.day .range{width:96px;text-align:right}
+.state{text-align:center;padding:44px 16px;font-size:17px}.spin{width:38px;height:38px;border:4px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;margin:0 auto 14px;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+svg.ic{width:64px;height:64px}.hour svg.ic,.day svg.ic{width:34px;height:34px}footer{opacity:.8;font-size:13px;text-align:center;margin-top:24px;line-height:1.7}
+@media(max-width:560px){.temp{font-size:58px}.day .d{width:84px}.day .range{width:82px}}
+</style></head><body class="sunny"><div class="wrap">
+<h1>🌤️ 天气查询</h1><span class="badge">本地模拟数据 · 离线可用 · 非真实天气</span>
+<div class="search"><input id="q" placeholder="输入城市名称，如：杭州" aria-label="城市名称"><button id="go">查询</button><button id="loc">📍 定位</button></div>
+<div class="chips" id="quick"></div>
+<div class="chips" id="recent"></div>
+<div id="view"></div>
+<footer>数据为本地模拟演示，不代表真实天气。真实 API 接入位置见源码 CONFIG 与 README，需自备 Key，切勿写死在前端。</footer>
+</div>
+<script>
+"use strict";
+/* ===== 真实天气 API 预留接入位置 =====
+   接入时把 CONFIG.useRealApi 改为 true，并实现 fetchRealWeather(city)：
+   需要参数：apiKey（放后端代理或用户自填，禁止写死前端）、city 或 lat/lon、units=metric、lang=zh_cn。
+   返回结构需映射为下方 MOCK 同结构：{name,cond,temp,feel,humidity,wind,aqi,hourly:[{h,cond,temp,rain}],daily:[{cond,hi,lo,rain}]} */
+const CONFIG={useRealApi:false,apiBase:"",apiKey:""};
+async function fetchRealWeather(city){throw new Error("真实API未接入：请配置后端代理与Key后实现此函数");}
+const C=(cond,temp,feel,humidity,wind,aqi)=>({cond,temp,feel,humidity,wind,aqi});
+const MOCK={
+"北京":C("sunny",6,3,32,18,86),"上海":C("cloudy",11,10,58,14,64),"广州":C("rainy",19,20,81,12,42),
+"深圳":C("rainy",21,22,78,16,38),"杭州":C("cloudy",10,9,62,10,55),"成都":C("cloudy",12,12,70,7,92),
+"西安":C("sunny",8,6,40,11,110),"武汉":C("rainy",13,13,74,13,58),"南京":C("cloudy",11,10,60,12,61),
+"重庆":C("rainy",15,16,82,8,70),"哈尔滨":C("snowy",-9,-14,66,20,45),"昆明":C("sunny",17,17,45,9,35)};
+const LABEL={sunny:"晴",rainy:"雨",cloudy:"阴",snowy:"雪"};
+const QUICK=["北京","上海","广州","深圳","杭州","成都"];
+const $=id=>document.getElementById(id);
+function icon(cond){const sun='<circle cx="32" cy="32" r="13" fill="#ffd93b"/><g stroke="#ffd93b" stroke-width="4" stroke-linecap="round"><path d="M32 6v8M32 50v8M6 32h8M50 32h8M13 13l6 6M45 45l6 6M51 13l-6 6M19 45l-6 6"/></g>';
+const cloud='<ellipse cx="38" cy="40" rx="20" ry="13" fill="#e8eef4"/><ellipse cx="25" cy="34" rx="14" ry="11" fill="#f4f8fb"/>';
+const rain=cloud+'<g stroke="#7fd0ff" stroke-width="4" stroke-linecap="round"><path d="M24 54l-3 7M38 54l-3 7M52 54l-3 7"/></g>';
+const snow=cloud+'<g fill="#fff" font-size="15"><text x="16" y="62">❄</text><text x="34" y="62">❄</text></g>';
+return `<svg class="ic" viewBox="0 0 64 64" aria-label="${LABEL[cond]}">${{sunny:sun,cloudy:cloud,rainy:rain,snowy:snow}[cond]}</svg>`}
+function seeded(city){let s=0;for(const ch of city)s=(s*31+ch.charCodeAt(0))%997;return()=>{s=(s*73+41)%997;return s/997}}
+function build(city){const base=MOCK[city],rnd=seeded(city),conds=["sunny","cloudy","rainy","snowy"];
+const hourly=Array.from({length:12},(_,i)=>{const h=(new Date().getHours()+i)%24;const drift=Math.round(Math.sin(i/3)*3+(rnd()*4-2));
+return{h,cond:i<3?base.cond:conds[Math.floor(rnd()*(base.temp<2?4:3))],temp:base.temp+drift,rain:Math.round(rnd()*80)}});
+const daily=Array.from({length:7},(_,i)=>{const hi=base.temp+Math.round(rnd()*6-1),lo=hi-Math.round(4+rnd()*6);
+return{cond:i===0?base.cond:conds[Math.floor(rnd()*(base.temp<2?4:3))],hi,lo,rain:Math.round(rnd()*90)}});
+return{name:city,...base,hourly,daily}}
+let current="";
+function render(d){current=d.name;document.body.className=d.cond;
+const date=new Date().toLocaleDateString("zh-CN",{month:"long",day:"numeric",weekday:"long"});
+const aqiTxt=d.aqi<=50?"优":d.aqi<=100?"良":d.aqi<=150?"轻度污染":"中度污染";
+$("view").innerHTML=`
+<section class="card"><div class="now"><div><div class="city">${d.name}</div><div class="muted">${date} · ${LABEL[d.cond]}（模拟）</div><div class="temp">${d.temp}°</div></div><div>${icon(d.cond)}</div></div>
+<div class="grid" style="margin-top:16px">
+<div class="stat">体感温度<b>${d.feel}°C</b></div><div class="stat">湿度<b>${d.humidity}%</b></div>
+<div class="stat">风速<b>${d.wind} km/h</b></div><div class="stat">空气质量 AQI<b>${d.aqi} ${aqiTxt}</b></div></div></section>
+<section class="card"><h3>逐小时预报（未来12小时）</h3><div class="scroll">${d.hourly.map(x=>`<div class="hour"><div>${x.h}:00</div>${icon(x.cond)}<div class="t">${x.temp}°</div><div class="muted">💧${x.rain}%</div></div>`).join("")}</div></section>
+<section class="card"><h3>7天预报</h3>${d.daily.map((x,i)=>{const dt=new Date(Date.now()+i*864e5);
+return `<div class="day"><span class="d">${i===0?"今天":dt.toLocaleDateString("zh-CN",{weekday:"short",month:"numeric",day:"numeric"})}</span>${icon(x.cond)}<span>${LABEL[x.cond]} 💧${x.rain}%</span><span class="bar"></span><span class="range">${x.lo}° / ${x.hi}°</span></div>`}).join("")}</section>`;
+document.querySelectorAll("#quick .chip").forEach(c=>c.classList.toggle("on",c.textContent===d.name));saveRecent(d.name)}
+function state(html){$("view").innerHTML=`<section class="card state">${html}</section>`}
+function saveRecent(city){let r=[];try{r=JSON.parse(localStorage.getItem("weather-recent")||"[]")}catch(e){}
+r=[city,...r.filter(x=>x!==city)].slice(0,6);localStorage.setItem("weather-recent",JSON.stringify(r));renderRecent()}
+function renderRecent(){let r=[];try{r=JSON.parse(localStorage.getItem("weather-recent")||"[]")}catch(e){}
+$("recent").innerHTML=r.length?`<span class="muted" style="align-self:center">最近查询：</span>`+r.map(c=>`<button class="chip" data-city="${c}">${c}</button>`).join(""):"";
+document.querySelectorAll("#recent .chip").forEach(b=>b.onclick=()=>query(b.dataset.city))}
+async function query(raw){const city=(raw||"").trim();
+if(!city){state("🕳️ 还没有输入城市<br><span class='muted'>输入城市名称，或点下方常用城市试试。</span>");return}
+state('<div class="spin"></div>正在查询 '+city+' 的天气…');
+await new Promise(r=>setTimeout(r,450));
+if(CONFIG.useRealApi){try{render(await fetchRealWeather(city));return}catch(e){state("⚠️ 真实接口调用失败："+e.message);return}}
+if(!MOCK[city]){state(`😕 没有找到「${city}」的天气数据<br><span class="muted">模拟库已覆盖：${Object.keys(MOCK).join("、")}。换一个城市试试。</span>`);return}
+render(build(city))}
+$("quick").innerHTML=QUICK.map(c=>`<button class="chip" data-city="${c}">${c}</button>`).join("");
+document.querySelectorAll("#quick .chip").forEach(b=>b.onclick=()=>query(b.dataset.city));
+$("go").onclick=()=>query($("q").value);
+$("q").addEventListener("keydown",e=>{if(e.key==="Enter")query($("q").value)});
+$("loc").onclick=()=>{if(!navigator.geolocation){state("📍 当前浏览器不支持定位，请使用搜索查询城市。");return}
+state('<div class="spin"></div>正在获取你的位置…');
+navigator.geolocation.getCurrentPosition(p=>{state(`📍 已定位到 ${p.coords.latitude.toFixed(2)}, ${p.coords.longitude.toFixed(2)}<br><span class="muted">模拟版无法把坐标换成城市天气，请搜索城市查询；接入真实API后可按经纬度查询。</span>`)},
+()=>state("📍 定位失败或未授权，请使用搜索查询城市。"),{timeout:6000})};
+renderRecent();query("杭州");
+</script></body></html>

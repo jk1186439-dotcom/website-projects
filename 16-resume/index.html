@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>在线简历 · 演示人物（可替换）</title>
+<meta name="description" content="可在线预览、编辑、保存并打印为 PDF 的个人简历网站，两套模板，三种主色。">
+<style>
+:root{--accent:#1e3a5f;--accent-soft:#e8eef6;--ink:#1f2937;--muted:#6b7280;--line:#e5e7eb;--bg:#eef1f5;--card:#fff}
+body[data-color="gray"]{--accent:#374151;--accent-soft:#eceff3}
+body[data-color="green"]{--accent:#14532d;--accent-soft:#e6f2ea}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+.toolbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.toolbar .group{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.toolbar span.lbl{font-size:13px;color:var(--muted)}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.swatch{width:26px;height:26px;border-radius:50%;padding:0;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.swatch.on{box-shadow:0 0 0 2px var(--accent)}
+#tip{width:100%;text-align:center;font-size:13px;color:var(--muted);min-height:18px}
+.sheet{max-width:920px;margin:22px auto 40px;background:var(--card);border-radius:14px;box-shadow:0 10px 34px rgba(15,23,42,.12);overflow:hidden}
+.demo{display:block;background:#fff7e6;color:#92400e;font-size:13px;text-align:center;padding:7px 12px;border-bottom:1px dashed #f0d9a8}
+.head{background:var(--accent);color:#fff;padding:30px 36px 24px}
+.head h1{margin:0;font-size:34px;letter-spacing:2px}
+.head .role{font-size:17px;opacity:.92;margin-top:4px}
+.contact{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px;font-size:14px;opacity:.95}
+.contact b{font-weight:500;opacity:.75;margin-right:5px}
+.body{display:grid;grid-template-columns:290px 1fr;min-height:600px}
+.side{background:var(--accent-soft);padding:26px 24px}
+.main{padding:26px 32px 32px}
+section{margin-bottom:26px}
+h2{font-size:17px;color:var(--accent);margin:0 0 12px;padding-bottom:6px;border-bottom:2px solid var(--accent);display:flex;align-items:center;gap:8px}
+p{margin:0 0 8px}
+.item{margin-bottom:18px}
+.item .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.item h3{margin:0;font-size:16px}
+.item .when{color:var(--muted);font-size:13px;white-space:nowrap}
+.item .sub{color:var(--accent);font-size:14px;margin:2px 0 6px}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{background:#fff;border:1px solid var(--line);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:13px}
+.skill{margin-bottom:13px}
+.skill .row{display:flex;justify-content:space-between;font-size:14px}
+.bar{height:8px;background:#fff;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+.skill input[type=range]{width:100%;display:none;margin-top:4px}
+body.editing .skill input[type=range]{display:block}
+.cert li{margin:5px 0}
+[contenteditable="true"]{outline:1.5px dashed #f59e0b;outline-offset:2px;border-radius:4px;min-width:20px}
+body.editing [data-key]{cursor:text}
+/* 模板B：单栏简洁 */
+body[data-tpl="single"] .body{grid-template-columns:1fr}
+body[data-tpl="single"] .side{background:#fff;padding:26px 32px 0}
+body[data-tpl="single"] .main{padding-top:0}
+body[data-tpl="single"] .head{background:#fff;color:var(--ink);border-top:8px solid var(--accent);padding-bottom:10px}
+body[data-tpl="single"] .head .role{color:var(--accent)}
+body[data-tpl="single"] .demo{border-bottom:none}
+body[data-tpl="single"] .tags span{background:var(--accent-soft)}
+body[data-tpl="single"] .bar{background:var(--accent-soft)}
+@media(max-width:720px){
+  .body{grid-template-columns:1fr}
+  .head{padding:24px 20px 18px}.head h1{font-size:28px}
+  .side,.main{padding:20px}
+  body[data-tpl="single"] .side{padding:20px 20px 0}
+  .sheet{margin:12px;border-radius:10px}
+  .item .top{flex-direction:column;gap:0}
+}
+@page{size:A4;margin:12mm}
+@media print{
+  body{background:#fff}
+  .toolbar,.demo{display:none!important}
+  .sheet{box-shadow:none;margin:0;max-width:none;border-radius:0;overflow:visible}
+  .head{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .side,.bar i,.tags span{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  [contenteditable="true"]{outline:none}
+  .skill input[type=range]{display:none!important}
+  section,.item{break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body data-tpl="double" data-color="blue">
+
+<div class="toolbar" id="toolbar">
+  <div class="group"><span class="lbl">模板</span>
+    <button id="tplDouble" class="on">双栏经典</button>
+    <button id="tplSingle">单栏简洁</button>
+  </div>
+  <div class="group"><span class="lbl">主色</span>
+    <button class="swatch on" data-c="blue" style="background:#1e3a5f" title="深蓝" aria-label="深蓝"></button>
+    <button class="swatch" data-c="gray" style="background:#374151" title="深灰" aria-label="深灰"></button>
+    <button class="swatch" data-c="green" style="background:#14532d" title="墨绿" aria-label="墨绿"></button>
+  </div>
+  <div class="group">
+    <button id="editBtn">✏️ 编辑模式</button>
+    <button id="resetBtn">恢复示例</button>
+    <button id="printBtn" class="primary">🖨 打印 / 导出 PDF</button>
+  </div>
+  <div id="tip">点「编辑模式」可直接修改任意文字，自动保存到本机，刷新不丢失。</div>
+</div>
+
+<div class="sheet" id="sheet">
+  <span class="demo">演示人物 · 以下姓名与经历均为示例，点「编辑模式」替换成你自己的内容</span>
+  <header class="head">
+    <h1 data-key="name">林小满</h1>
+    <div class="role" data-key="role">求职意向：前端开发工程师</div>
+    <div class="contact">
+      <span><b>电话</b><span data-key="phone">138-0000-0000</span></span>
+      <span><b>邮箱</b><span data-key="email">linxiaoman@example.com</span></span>
+      <span><b>所在地</b><span data-key="city">杭州</span></span>
+      <span><b>个人网站</b><span data-key="site">example.com</span></span>
+    </div>
+  </header>
+
+  <div class="body">
+    <aside class="side">
+      <section>
+        <h2>个人简介</h2>
+        <p data-key="intro">3 年前端开发经验，熟悉 React 与 TypeScript，做过电商、教育两类产品。注重页面性能与可维护性，习惯把重复工作做成工具。沟通直接，能独立负责一个模块从需求到上线。</p>
+      </section>
+
+      <section>
+        <h2>技能列表</h2>
+        <div id="skills"></div>
+      </section>
+
+      <section>
+        <h2>教育经历</h2>
+        <div class="item">
+          <div class="top"><h3 data-key="eduSchool">某某大学</h3><span class="when" data-key="eduWhen">2018.09 – 2022.06</span></div>
+          <div class="sub" data-key="eduMajor">计算机科学与技术 · 本科</div>
+          <p data-key="eduNote">主修数据结构、操作系统、计算机网络；毕业设计为校园二手交易平台。</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>证书与荣誉</h2>
+        <ul class="cert">
+          <li data-key="cert1">大学英语六级 CET-6</li>
+          <li data-key="cert2">校级优秀毕业生（示例）</li>
+          <li data-key="cert3">全国大学生程序设计竞赛省赛二等奖（示例）</li>
+        </ul>
+      </section>
+    </aside>
+
+    <main class="main">
+      <section>
+        <h2>工作经历</h2>
+        <div class="item">
+          <div class="top"><h3 data-key="job1Co">星野科技（示例公司）</h3><span class="when" data-key="job1When">2022.07 – 至今</span></div>
+          <div class="sub" data-key="job1Role">前端开发工程师</div>
+          <ul>
+            <li data-key="job1a">负责商城核心页面开发与性能优化，首屏加载时间由 3.2s 降至 1.4s。</li>
+            <li data-key="job1b">搭建组件库，沉淀 40+ 通用组件，新页面开发周期缩短约 30%。</li>
+            <li data-key="job1c">推动 TypeScript 全量迁移，线上类型相关故障明显减少。</li>
+          </ul>
+        </div>
+        <div class="item">
+          <div class="top"><h3 data-key="job2Co">青禾教育（示例公司）</h3><span class="when" data-key="job2When">2021.06 – 2022.06</span></div>
+          <div class="sub" data-key="job2Role">前端开发实习生 → 初级工程师</div>
+          <ul>
+            <li data-key="job2a">参与在线课堂 H5 开发，适配手机与平板，支持直播回放与课件同步。</li>
+            <li data-key="job2b">负责活动落地页，累计上线 20+ 场，页面无重大线上事故。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>项目经历</h2>
+        <div class="item">
+          <div class="top"><h3 data-key="proj1Name">校园二手交易平台</h3><span class="when" data-key="proj1When">2022.01 – 2022.05</span></div>
+          <div class="sub" data-key="proj1Role">独立开发 · 全栈</div>
+          <p data-key="proj1Desc">面向校内学生的二手交易网站，含发布、搜索、收藏、站内消息与订单流程。</p>
+          <ul>
+            <li data-key="proj1a">职责：需求梳理、前后端开发、部署上线全流程。</li>
+            <li data-key="proj1b">结果：毕业答辩获优秀，校内试运行注册用户 800+（示例数据）。</li>
+          </ul>
+          <div class="tags"><span data-key="proj1t1">React</span><span data-key="proj1t2">Node.js</span><span data-key="proj1t3">SQLite</span></div>
+        </div>
+        <div class="item">
+          <div class="top"><h3 data-key="proj2Name">AI 工具导航站</h3><span class="when" data-key="proj2When">2023.03 – 2023.06</span></div>
+          <div class="sub" data-key="proj2Role">前端负责人</div>
+          <p data-key="proj2Desc">收录常用 AI 工具的导航站，支持搜索、分类筛选、收藏与工具对比。</p>
+          <ul>
+            <li data-key="proj2a">职责：信息架构、搜索与对比功能、深浅色主题。</li>
+            <li data-key="proj2b">结果：上线三个月自然访问持续增长（示例）。</li>
+          </ul>
+          <div class="tags"><span data-key="proj2t1">Vue</span><span data-key="proj2t2">Vite</span><span data-key="proj2t3">CSS</span></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+const LS='resume16-v1';
+const DEFAULT_SKILLS=[['HTML / CSS / JavaScript',92],['React / TypeScript',88],['Vue / Vite',80],['Node.js / Express',72],['Git / 自动化测试',78]];
+let state={tpl:'double',color:'blue',texts:{},skills:JSON.parse(JSON.stringify(DEFAULT_SKILLS))};
+try{const s=JSON.parse(localStorage.getItem(LS));if(s&&typeof s==='object')state=Object.assign(state,s);}catch(e){}
+
+const $=s=>document.querySelector(s);
+function save(){try{localStorage.setItem(LS,JSON.stringify(state));}catch(e){}}
+function tip(t){$('#tip').textContent=t;}
+
+/* 技能渲染 */
+function renderSkills(){
+  $('#skills').innerHTML=state.skills.map((s,i)=>
+    `<div class="skill"><div class="row"><span data-skill="${i}">${s[0]}</span><span>${s[1]}%</span></div>
+     <div class="bar"><i style="width:${s[1]}%"></i></div>
+     <input type="range" min="0" max="100" value="${s[1]}" data-range="${i}" aria-label="技能熟练度"></div>`).join('');
+  document.querySelectorAll('[data-range]').forEach(r=>r.addEventListener('input',()=>{
+    state.skills[+r.dataset.range][1]=+r.value;save();renderSkills();
+    const nr=document.querySelector(`[data-range="${r.dataset.range}"]`);if(nr)nr.focus();
+  }));
+  if(document.body.classList.contains('editing'))bindSkillNames();
+}
+function bindSkillNames(){
+  document.querySelectorAll('[data-skill]').forEach(el=>{
+    el.contentEditable='true';
+    el.onblur=()=>{state.skills[+el.dataset.skill][0]=el.textContent.trim()||state.skills[+el.dataset.skill][0];save();tip('已保存到本机 ✓');};
+  });
+}
+
+/* 恢复文本 */
+document.querySelectorAll('[data-key]').forEach(el=>{
+  const k=el.dataset.key;
+  if(state.texts[k])el.textContent=state.texts[k];
+});
+
+/* 模板与主色 */
+function applyLook(){
+  document.body.dataset.tpl=state.tpl;
+  document.body.dataset.color=state.color;
+  $('#tplDouble').classList.toggle('on',state.tpl==='double');
+  $('#tplSingle').classList.toggle('on',state.tpl==='single');
+  document.querySelectorAll('.swatch').forEach(b=>b.classList.toggle('on',b.dataset.c===state.color));
+}
+$('#tplDouble').onclick=()=>{state.tpl='double';save();applyLook();};
+$('#tplSingle').onclick=()=>{state.tpl='single';save();applyLook();};
+document.querySelectorAll('.swatch').forEach(b=>b.onclick=()=>{state.color=b.dataset.c;save();applyLook();});
+
+/* 编辑模式 */
+let editing=false;
+$('#editBtn').onclick=()=>{
+  editing=!editing;
+  document.body.classList.toggle('editing',editing);
+  $('#editBtn').textContent=editing?'✅ 完成编辑':'✏️ 编辑模式';
+  $('#editBtn').classList.toggle('on',editing);
+  document.querySelectorAll('[data-key]').forEach(el=>{
+    el.contentEditable=editing?'true':'false';
+    if(editing)el.onblur=()=>{state.texts[el.dataset.key]=el.textContent.trim();save();tip('已保存到本机，刷新不丢失 ✓');};
+  });
+  renderSkills();
+  tip(editing?'编辑中：直接点任意文字修改，技能熟练度可拖动滑杆，改完自动保存。':'已退出编辑，内容已保存到本机。');
+};
+
+/* 恢复示例 */
+$('#resetBtn').onclick=()=>{
+  if(!confirm('恢复为示例内容？你在本机修改的内容会被清空。'))return;
+  localStorage.removeItem(LS);location.reload();
+};
+
+/* 打印 */
+$('#printBtn').onclick=()=>{if(editing)$('#editBtn').click();tip('在打印窗口选择「另存为 PDF」即可导出。');setTimeout(()=>window.print(),60);};
+
+renderSkills();applyLook();
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"name":"aurora-studio","version":"1.0.0","private":true,"description":"极光数字工作室 - 个人数字服务接单网站","main":"server.js","scripts":{"start":"node server.js","seed":"node scripts/seed.js","test":"node tests/api.test.js"},"engines":{"node":">=22"},"dependencies":{"bcryptjs":"^3.0.3","express":"^4.22.3","multer":"^2.5.0"}}

@@ -1,0 +1,33 @@
+// 工具与官网经公开搜索核实（2026-12-27）；收费以官网为准，无法确认的标注待确认
+export const CATEGORIES = ['全部', 'AI对话', 'AI绘画', 'AI视频', 'AI编程', 'AI办公', 'AI音乐', 'AI搜索']
+const T = (id, name, cat, use, feature, price, free, url, audience) => ({ id, name, cat, use, feature, price, free, url, audience })
+export const TOOLS = [
+T('chatgpt','ChatGPT','AI对话','通用问答、写作、学习辅导与文件分析','多模态理解、联网与文件处理，生态插件丰富','免费版可用，高级功能订阅付费','免费+付费','https://chatgpt.com','大学生 / 办公'),
+T('claude','Claude','AI对话','长文写作、文档理解与代码讨论','长上下文、文风细腻，擅长改稿与分析材料','免费版可用，高级功能订阅付费','免费+付费','https://claude.ai','创作者 / 办公'),
+T('gemini','Gemini','AI对话','问答、写作与多模态资料整理','与 Google 生态衔接，图文理解能力强','免费版可用，高级功能订阅付费','免费+付费','https://gemini.google.com','大学生 / 办公'),
+T('deepseek','DeepSeek','AI对话','中文问答、解题、推理与代码辅助','推理能力突出，中文理解好，API 价格亲民','网页版免费，API 按量付费','免费','https://chat.deepseek.com','大学生 / 开发者'),
+T('doubao','豆包','AI对话','日常问答、写作与办公辅助','中文友好、响应快，集成多种创作能力','免费使用，部分功能以官网为准','免费','https://www.doubao.com','大学生 / 创作者'),
+T('kimi','Kimi','AI对话','长文档阅读、资料整理与研究','超长文本处理，适合读论文和报告','免费使用，高级功能以官网为准','免费','https://www.kimi.com','大学生 / 办公'),
+T('midjourney','Midjourney','AI绘画','概念图、封面与广告创意素材','审美与风格化表现强，出图质感高','订阅付费','付费','https://www.midjourney.com','创作者 / 设计'),
+T('jimeng','即梦AI','AI绘画','中文提示词生图、海报与创意图片','中文语义理解好，与剪映生态打通','每日免费额度，更多功能付费','免费+付费','https://jimeng.jianying.com','创作者'),
+T('sd','Stable Diffusion','AI绘画','本地部署生图与风格定制','开源生态、插件与模型丰富，可本地运行','开源免费，本地部署需显卡','免费','https://stability.ai','开发者 / 设计'),
+T('liblib','LiblibAI','AI绘画','在线生图与模型分享社区','国内模型库庞大，在线出图方便','免费额度，更多功能付费（待确认）','免费+付费','https://www.liblib.art','创作者'),
+T('kling','可灵AI','AI视频','文生视频、图生视频短片创作','人物动作自然，中文场景理解好','免费额度，更多功能付费','免费+付费','https://klingai.com','创作者'),
+T('runway','Runway','AI视频','AI 视频生成与专业编辑','镜头运动连贯，编辑工具集完整','免费额度有限，订阅付费','免费+付费','https://runwayml.com','创作者 / 影视'),
+T('pika','Pika','AI视频','创意短片与特效视频','上手快，趣味特效玩法多','免费额度，订阅付费','免费+付费','https://pika.art','创作者'),
+T('hailuo','海螺AI','AI视频','文生视频与图生视频','画面表现力强，适合短视频素材','免费额度，更多功能以官网为准','免费+付费','https://hailuoai.video','创作者'),
+T('cursor','Cursor','AI编程','AI 原生代码编辑与项目开发','跨文件改代码、对话式编程，迁移成本低','免费版可用，Pro 订阅付费','免费+付费','https://cursor.com','开发者 / 学生'),
+T('copilot','GitHub Copilot','AI编程','代码补全与编程助手','与 GitHub/VS Code 深度集成','订阅付费，学生等群体政策以官网为准','付费','https://github.com/features/copilot','开发者 / 学生'),
+T('lingma','通义灵码','AI编程','代码补全、生成与解释','中文注释理解好，支持单测生成','个人版免费（以官网为准）','免费','https://lingma.aliyun.com','开发者 / 学生'),
+T('trae','Trae','AI编程','AI 代码编辑与智能开发','字节出品，集成多种模型，中文友好','免费使用，政策以官网为准','免费','https://www.trae.ai','开发者 / 学生'),
+T('gamma','Gamma','AI办公','一句话生成 PPT 与演示文档','排版自动、设计精美，适合汇报','免费额度，Pro 订阅付费','免费+付费','https://gamma.app','办公 / 学生'),
+T('notion','Notion AI','AI办公','笔记、文档与知识库管理','文档问答、总结与行动项整理','订阅付费，政策以官网为准','付费','https://www.notion.com','办公 / 学生'),
+T('wps','WPS AI','AI办公','文档写作、表格与演示辅助','与 WPS Office 深度集成，中文办公顺手','免费档可用，会员功能付费','免费+付费','https://ai.wps.cn','办公'),
+T('tingwu','通义听悟','AI办公','音视频转写与会议纪要','录音转文字、发言人区分与摘要','免费额度，更多时长付费','免费+付费','https://tingwu.aliyun.com','办公 / 学生'),
+T('suno','Suno','AI音乐','输入描述生成完整歌曲','带人声与歌词，适合配乐与 Demo','免费额度，订阅付费','免费+付费','https://suno.com','创作者'),
+T('udio','Udio','AI音乐','高质量歌曲与片段生成','音质与人声质感突出，曲风多样','免费额度，订阅付费','免费+付费','https://www.udio.com','创作者'),
+T('eleven','ElevenLabs','AI音乐','语音合成与声音克隆','多语言配音自然，适合视频旁白','免费额度，订阅付费','免费+付费','https://elevenlabs.io','创作者'),
+T('perplexity','Perplexity','AI搜索','联网搜索问答与调研','回答附引用来源，便于追溯出处','免费版可用，Pro 订阅付费','免费+付费','https://www.perplexity.ai','学生 / 办公'),
+T('metaso','秘塔AI搜索','AI搜索','中文资料搜索与结构化整理','无广告、带引用大纲，适合行业调研','免费使用','免费','https://metaso.cn','学生 / 办公'),
+T('tiangong','天工AI','AI搜索','AI 搜索与智能助手','中文搜索问答与创作辅助','免费使用，政策以官网为准','免费','https://www.tiangong.cn','学生 / 办公'),
+]

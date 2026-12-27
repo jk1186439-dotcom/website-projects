@@ -1,0 +1,347 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PixelLab 像素实验室</title><meta name="description" content="PixelLab 像素实验室 - Website-Projects">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#0b1020;color:#e8ecf8;height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:14px;padding:10px 16px;background:linear-gradient(90deg,#101736,#1b2450);border-bottom:1px solid #2a3565;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;background:linear-gradient(90deg,#6ee7ff,#a78bfa);-webkit-background-clip:text;color:transparent}
+header .sub{color:#9aa7cc;font-size:12px}header .sp{flex:1}
+button{background:#232c57;color:#e8ecf8;border:1px solid #39468a;border-radius:9px;padding:7px 12px;cursor:pointer;font-size:13px}
+button:hover{background:#2d3870}button.primary{background:linear-gradient(90deg,#2563eb,#7c3aed);border:none;font-weight:700}
+button:disabled{opacity:.4;cursor:not-allowed}
+main{flex:1;display:grid;grid-template-columns:190px 1fr 290px;min-height:0}
+aside{background:#0e1430;border-right:1px solid #232c57;overflow:auto;padding:10px}
+aside.right{border-right:none;border-left:1px solid #232c57}
+.tool{display:flex;gap:9px;align-items:center;width:100%;text-align:left;margin:3px 0;background:transparent;border:1px solid transparent}
+.tool.on{background:#232c57;border-color:#4f63c9}.tool .ic{width:22px;text-align:center}
+h3{margin:6px 0 10px;font-size:15px}.hint{color:#93a2cf;font-size:12px;line-height:1.6}
+label{display:block;font-size:12px;color:#aeb9dd;margin:12px 0 4px}
+input,select,textarea{width:100%;background:#131b3d;color:#fff;border:1px solid #33407c;border-radius:8px;padding:8px}
+input[type=range]{padding:0}.row{display:flex;gap:8px}.row>*{flex:1}
+#stage{position:relative;overflow:auto;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#16204a,#0b1020 70%);padding:18px}
+#drop{border:2px dashed #3d4c96;border-radius:18px;padding:50px 34px;text-align:center;color:#aeb9dd;max-width:520px;background:rgba(20,28,64,.55)}
+#drop.drag{border-color:#6ee7ff;background:rgba(37,99,235,.18)}
+#wrap{position:relative;display:none;max-width:100%}
+#view,#origView{max-width:100%;max-height:calc(100vh - 210px);display:block;border-radius:8px;box-shadow:0 18px 50px rgba(0,0,0,.5);
+background:repeating-conic-gradient(#2a3157 0 25%,#1c2347 0 50%) 0 0/20px 20px}
+#origView{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;clip-path:inset(0 100% 0 0);pointer-events:none}
+#cmpBar{position:absolute;top:0;bottom:0;width:2px;background:#6ee7ff;display:none;pointer-events:none}
+#thumbs{display:flex;gap:8px;overflow:auto;padding:8px 12px;background:#0e1430;border-top:1px solid #232c57;min-height:74px;align-items:center}
+.thumb{position:relative;flex:0 0 auto;cursor:pointer;border:2px solid transparent;border-radius:9px;overflow:hidden}
+.thumb.on{border-color:#6ee7ff}.thumb img{height:56px;width:74px;object-fit:cover;display:block}
+.thumb span{position:absolute;left:0;right:0;bottom:0;font-size:10px;background:rgba(0,0,0,.65);padding:1px 4px;white-space:nowrap;overflow:hidden}
+#info{font-size:12px;color:#aeb9dd;padding:7px 14px;background:#0e1430;border-top:1px solid #1d2650;display:flex;gap:18px;flex-wrap:wrap}
+.swatches{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.sw{width:42px;height:42px;border-radius:9px;border:1px solid #fff3;cursor:pointer}
+#progress{position:fixed;inset:0;background:rgba(5,8,20,.7);display:none;align-items:center;justify-content:center;z-index:9}
+#progress .box{background:#141c42;padding:26px;border-radius:16px;width:320px;text-align:center}
+.bar{height:10px;background:#232c57;border-radius:6px;overflow:hidden;margin-top:14px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22d3ee,#a78bfa);transition:width .2s}
+#toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#1c2652;border:1px solid #46579f;padding:10px 18px;border-radius:11px;display:none;z-index:10;max-width:90vw}
+textarea{height:90px;font-size:11px}
+@media(max-width:860px){main{grid-template-columns:64px 1fr;grid-template-rows:1fr auto}aside.right{grid-column:1/3;border-left:none;border-top:1px solid #232c57;max-height:38vh}
+.tool span{display:none}.tool{justify-content:center}#view{max-height:48vh}}
+</style></head><body>
+<header><div class="logo">PixelLab 像素实验室</div><div class="sub">无需登录 · 全部浏览器本地处理 · 不上传服务器</div><div class="sp"></div>
+<button id="undoBtn">↩ 撤销</button><button id="redoBtn">↪ 重做</button><button id="resetBtn">恢复原图</button>
+<button id="clearBtn">清空缓存</button><button id="zipBtn" class="primary">批量打包下载 ZIP</button></header>
+<main>
+<aside id="tools"></aside>
+<section id="stage">
+ <div id="drop"><div style="font-size:44px">🖼️</div><h2>拖拽图片到这里</h2><p class="hint">支持批量导入，也可直接粘贴（Ctrl+V）剪贴板图片<br>JPG / PNG / WebP / GIF / BMP</p>
+ <button class="primary" id="pickBtn">选择图片</button></div>
+ <div id="wrap"><canvas id="view"></canvas><canvas id="origView"></canvas><div id="cmpBar"></div></div>
+</section>
+<aside class="right"><h3 id="panelTitle">工具</h3><div id="panel"></div>
+<hr style="border-color:#232c57;margin:18px 0">
+<h3>导出</h3>
+<label>格式（与实际编码一致）</label><select id="fmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select>
+<label>质量 <span id="qVal">85</span>%</label><input type="range" id="quality" min="10" max="100" value="85">
+<label>原图对比滑动 <span id="cmpVal">0</span>%</label><input type="range" id="compare" min="0" max="100" value="0">
+<div class="row" style="margin-top:14px"><button id="dlBtn" class="primary">下载当前</button><button id="addBtn">继续添加</button></div>
+<p class="hint">透明图导出 JPG 时自动填白底；PNG/WebP 保留透明。</p></aside>
+</main>
+<div id="info">尚未导入图片</div><div id="thumbs"></div>
+<input type="file" id="file" accept="image/*" multiple hidden>
+<div id="progress"><div class="box"><div id="progText">处理中…</div><div class="bar"><i id="progBar"></i></div></div></div>
+<div id="toast"></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const TOOLS=[
+["compress","🗜️","图片压缩"],["convert","🔄","格式转换"],["resize","📐","尺寸调整"],["cropRatio","✂️","固定比例裁剪"],
+["cropFree","⬚","自定义裁剪"],["rotate","🔃","旋转镜像"],["adjust","🎚️","亮度对比饱和"],["blur","🌫️","模糊处理"],
+["watermark","💧","文字水印"],["stitch","🧩","图片拼接"],["grid9","▦","九宫格切图"],["base64","🔤","转 Base64"],
+["colors","🎨","主色调提取"],["rename","🏷️","批量重命名"],["radius","◰","圆角处理"]];
+let images=[],activeId=null,curTool="compress";
+const act=()=>images.find(i=>i.id===activeId);
+const fmtBytes=n=>n<1024?n+" B":n<1048576?(n/1024).toFixed(1)+" KB":(n/1048576).toFixed(2)+" MB";
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",2600)}
+function progress(p,txt){$("#progress").style.display=p==null?"none":"flex";if(p!=null){$("#progBar").style.width=p+"%";$("#progText").textContent=txt||"处理中…"}}
+const tick=()=>new Promise(r=>setTimeout(r,10));
+function mkCanvas(w,h){const c=document.createElement("canvas");c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c}
+function cloneCanvas(c){const n=mkCanvas(c.width,c.height);n.getContext("2d").drawImage(c,0,0);return n}
+
+/* ---------- Web Worker：像素级处理（调色/模糊/主色） ---------- */
+const workerSrc=`onmessage=e=>{const{type,data,w,h,p}=e.data;const d=new Uint8ClampedArray(data);
+if(type==="adjust"){const b=p.b*2.55,c=p.c,s=p.s;const f=(259*(c*2.55+255))/(255*(259-c*2.55));
+for(let i=0;i<d.length;i+=4){let r=d[i],g=d[i+1],bl=d[i+2];r=f*(r-128)+128+b;g=f*(g-128)+128+b;bl=f*(bl-128)+128+b;
+const gray=.299*r+.587*g+.114*bl;d[i]=gray+(r-gray)*s;d[i+1]=gray+(g-gray)*s;d[i+2]=gray+(bl-gray)*s}
+postMessage({type,data:d.buffer},[d.buffer])}
+else if(type==="blur"){const r=Math.max(1,Math.round(p.r));const src=new Uint8ClampedArray(d);
+for(let y=0;y<h;y++)for(let x=0;x<w;x++){let R=0,G=0,B=0,A=0,n=0;
+for(let dy=-r;dy<=r;dy+=Math.max(1,r>>1))for(let dx=-r;dx<=r;dx+=Math.max(1,r>>1)){const xx=Math.min(w-1,Math.max(0,x+dx)),yy=Math.min(h-1,Math.max(0,y+dy));const i=(yy*w+xx)*4;R+=src[i];G+=src[i+1];B+=src[i+2];A+=src[i+3];n++}
+const i=(y*w+x)*4;d[i]=R/n;d[i+1]=G/n;d[i+2]=B/n;d[i+3]=A/n}
+postMessage({type,data:d.buffer},[d.buffer])}
+else if(type==="colors"){const map=new Map();const step=Math.max(1,Math.floor(w*h/60000));
+for(let px=0;px<w*h;px+=step){const i=px*4;if(d[i+3]<128)continue;const k=((d[i]>>4)<<8)|((d[i+1]>>4)<<4)|(d[i+2]>>4);
+const e2=map.get(k)||{n:0,r:0,g:0,b:0};e2.n++;e2.r+=d[i];e2.g+=d[i+1];e2.b+=d[i+2];map.set(k,e2)}
+const top=[...map.values()].sort((a,b)=>b.n-a.n).slice(0,8).map(e2=>"#"+[e2.r/e2.n,e2.g/e2.n,e2.b/e2.n].map(v=>Math.round(v).toString(16).padStart(2,"0")).join(""));
+postMessage({type,colors:top})}}`;
+let worker=null;try{worker=new Worker(URL.createObjectURL(new Blob([workerSrc],{type:"text/javascript"})))}catch(e){}
+function workerOp(type,canvas,p){return new Promise((res,rej)=>{
+ const ctx=canvas.getContext("2d");const img=ctx.getImageData(0,0,canvas.width,canvas.height);
+ if(!worker){res(img);return}
+ const h=e=>{if(e.data.type!==type)return;worker.removeEventListener("message",h);
+   if(type==="colors")res(e.data.colors);else res(new ImageData(new Uint8ClampedArray(e.data.data),canvas.width,canvas.height))};
+ worker.addEventListener("message",h);
+ worker.postMessage({type,data:img.data.buffer,w:canvas.width,h:canvas.height,p},[img.data.buffer]);})}
+
+/* ---------- 导入 ---------- */
+async function importFiles(files){
+ const list=[...files].filter(f=>f.type.startsWith("image/"));
+ if(!list.length){toast("没有可识别的图片文件");return}
+ for(let i=0;i<list.length;i++){progress(Math.round(i/list.length*100),`导入 ${i+1}/${list.length}：${list[i].name}`);await tick();
+  try{const bmp=await createImageBitmap(list[i]);const c=mkCanvas(bmp.width,bmp.height);c.getContext("2d").drawImage(bmp,0,0);
+   const im={id:Date.now()+Math.random(),name:list[i].name.replace(/\.[^.]+$/,""),origSize:list[i].size,
+     orig:cloneCanvas(c),cur:c,undo:[],redo:[]};images.push(im);activeId=im.id;
+  }catch(e){toast("无法读取："+list[i].name)}}
+ progress(null);renderAll();toast(`已导入 ${list.length} 张图片（本地处理，未上传）`)}
+$("#file").onchange=e=>{importFiles(e.target.files);e.target.value=""};
+$("#pickBtn").onclick=$("#addBtn").onclick=()=>$("#file").click();
+addEventListener("paste",e=>{const f=[...e.clipboardData.files];if(f.length)importFiles(f)});
+const stage=$("#stage");
+["dragenter","dragover"].forEach(ev=>stage.addEventListener(ev,e=>{e.preventDefault();$("#drop").classList.add("drag")}));
+["dragleave","drop"].forEach(ev=>stage.addEventListener(ev,e=>{e.preventDefault();$("#drop").classList.remove("drag")}));
+stage.addEventListener("drop",e=>importFiles(e.dataTransfer.files));
+
+/* ---------- 渲染 ---------- */
+function renderTools(){$("#tools").innerHTML=TOOLS.map(t=>
+ `<button class="tool ${t[0]===curTool?"on":""}" data-tool="${t[0]}"><span class="ic">${t[1]}</span><span>${t[2]}</span></button>`).join("");
+ document.querySelectorAll(".tool").forEach(b=>b.onclick=()=>{curTool=b.dataset.tool;renderTools();renderPanel()})}
+async function estSize(im){const blob=await encode(im.cur);return blob?blob.size:0}
+async function renderInfo(){const im=act();if(!im){$("#info").textContent="尚未导入图片";return}
+ const s=await estSize(im);const ratio=im.origSize?Math.round((1-s/im.origSize)*100):0;
+ $("#info").innerHTML=`<span>📄 ${im.name}</span><span>原图 ${im.orig.width}×${im.orig.height} · ${fmtBytes(im.origSize)}</span>
+ <span>处理后 ${im.cur.width}×${im.cur.height} · 约 ${fmtBytes(s)}</span><span>体积变化 ${ratio>=0?"减小 "+ratio+"%":"增大 "+(-ratio)+"%"}</span>
+ <span>共 ${images.length} 张</span>`}
+function renderAll(){const im=act();
+ $("#drop").style.display=im?"none":"block";$("#wrap").style.display=im?"block":"none";
+ if(im){const v=$("#view");v.width=im.cur.width;v.height=im.cur.height;v.getContext("2d").drawImage(im.cur,0,0);
+  const o=$("#origView");o.width=im.orig.width;o.height=im.orig.height;o.getContext("2d").drawImage(im.orig,0,0);applyCompare()}
+ $("#thumbs").innerHTML=images.map(i=>`<div class="thumb ${i.id===activeId?"on":""}" data-id="${i.id}">
+   <img src="${i.cur.toDataURL("image/jpeg",.6)}"><span>${i.name}</span></div>`).join("")||'<span class="hint">导入后图片会显示在这里，可批量处理与打包下载</span>';
+ document.querySelectorAll(".thumb").forEach(t=>t.onclick=()=>{activeId=+t.dataset.id;renderAll();renderPanel()});
+ $("#undoBtn").disabled=!im||!im.undo.length;$("#redoBtn").disabled=!im||!im.redo.length;renderInfo()}
+function pushHistory(im){im.undo.push(cloneCanvas(im.cur));if(im.undo.length>20)im.undo.shift();im.redo=[]}
+async function applyOp(fn,msg){const im=act();if(!im){toast("先导入图片");return}
+ progress(30,"处理中…");await tick();pushHistory(im);
+ try{const out=await fn(im);if(out)im.cur=out}catch(e){im.undo.pop();toast("处理失败："+e.message)}
+ progress(null);renderAll();if(msg)toast(msg)}
+$("#undoBtn").onclick=()=>{const im=act();if(!im||!im.undo.length)return;im.redo.push(cloneCanvas(im.cur));im.cur=im.undo.pop();renderAll()};
+$("#redoBtn").onclick=()=>{const im=act();if(!im||!im.redo.length)return;im.undo.push(cloneCanvas(im.cur));im.cur=im.redo.pop();renderAll()};
+$("#resetBtn").onclick=()=>{const im=act();if(!im)return;pushHistory(im);im.cur=cloneCanvas(im.orig);renderAll();toast("已恢复原图")};
+$("#clearBtn").onclick=()=>{images=[];activeId=null;renderAll();renderPanel();toast("已清空当前图片缓存")};
+function applyCompare(){const p=+$("#compare").value;$("#cmpVal").textContent=p;
+ $("#origView").style.clipPath=`inset(0 ${100-p}% 0 0)`;
+ const bar=$("#cmpBar");bar.style.display=p>0&&p<100?"block":"none";bar.style.left=p+"%"}
+$("#compare").oninput=applyCompare;
+$("#quality").oninput=e=>{$("#qVal").textContent=e.target.value;renderInfo()};
+$("#fmt").onchange=renderInfo;
+
+/* ---------- 编码/下载/ZIP（自写 store 打包，CRC32） ---------- */
+function encode(canvas,fmt,q){fmt=fmt||$("#fmt").value;q=(q??+$("#quality").value)/100;
+ let c=canvas;if(fmt==="image/jpeg"){c=mkCanvas(canvas.width,canvas.height);const x=c.getContext("2d");
+  x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(canvas,0,0)}
+ return new Promise(r=>c.toBlob(r,fmt,q))}
+const EXT={"image/jpeg":"jpg","image/png":"png","image/webp":"webp"};
+function saveBlob(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+$("#dlBtn").onclick=async()=>{const im=act();if(!im)return toast("先导入图片");
+ const b=await encode(im.cur);saveBlob(b,`${im.name}.${EXT[$("#fmt").value]}`);toast("已下载 "+fmtBytes(b.size))};
+const CRC_TABLE=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(buf){let c=0xFFFFFFFF;for(let i=0;i<buf.length;i++)c=CRC_TABLE[(c^buf[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function makeZip(files){const enc=new TextEncoder();let offset=0;const parts=[],central=[];
+ for(const f of files){const name=enc.encode(f.name),data=new Uint8Array(f.data),crc=crc32(data);
+  const head=new DataView(new ArrayBuffer(30));head.setUint32(0,0x04034b50,true);head.setUint16(4,20,true);
+  head.setUint16(6,0x0800,true);head.setUint32(14,crc,true);head.setUint32(18,data.length,true);
+  head.setUint32(22,data.length,true);head.setUint16(26,name.length,true);
+  parts.push(new Uint8Array(head.buffer),name,data);
+  const cen=new DataView(new ArrayBuffer(46));cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);
+  cen.setUint16(6,20,true);cen.setUint16(8,0x0800,true);cen.setUint32(16,crc,true);
+  cen.setUint32(20,data.length,true);cen.setUint32(24,data.length,true);cen.setUint16(28,name.length,true);
+  cen.setUint32(42,offset,true);central.push(new Uint8Array(cen.buffer),name);
+  offset+=30+name.length+data.length}
+ const cenSize=central.reduce((s,p)=>s+p.length,0);
+ const end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);
+ end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);
+ end.setUint32(12,cenSize,true);end.setUint32(16,offset,true);
+ return new Blob([...parts,...central,new Uint8Array(end.buffer)],{type:"application/zip"})}
+$("#zipBtn").onclick=async()=>{if(!images.length)return toast("先导入图片");
+ const files=[];for(let i=0;i<images.length;i++){progress(Math.round(i/images.length*100),`打包 ${i+1}/${images.length}`);await tick();
+  const b=await encode(images[i].cur);files.push({name:`${images[i].name}.${EXT[$("#fmt").value]}`,data:await b.arrayBuffer()})}
+ progress(null);saveBlob(makeZip(files),"pixellab-images.zip");toast(`已打包 ${files.length} 张`)};
+
+/* ---------- 工具面板 ---------- */
+const V=id=>document.getElementById(id)?.value;
+function renderPanel(){const im=act();const t=TOOLS.find(x=>x[0]===curTool);$("#panelTitle").textContent=t[1]+" "+t[2];
+ const P=$("#panel");const need=im?"":"<p class='hint'>先导入图片，再使用此工具。</p>";
+ const panels={
+ compress:`${need}<label>目标质量 <span id="cqv">70</span>%</label><input type="range" id="cq" min="10" max="100" value="70">
+  <label>最长边上限（px，0=不缩放）</label><input type="number" id="cmax" value="1920" min="0">
+  <label>格式</label><select id="cfmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select>
+  <div class="row" style="margin-top:12px"><button class="primary" id="go">压缩当前</button><button id="goAll">压缩全部</button></div>
+  <p class="hint">压缩后自动设为导出格式，底部显示前后大小与比例。</p>`,
+ convert:`${need}<label>转换为</label><select id="tfmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select>
+  <button class="primary" id="go" style="margin-top:12px;width:100%">转换并下载</button><p class="hint">实际编码与扩展名一致；透明图转 JPG 填白底。</p>`,
+ resize:`${need}<div class="row"><div><label>宽 px</label><input type="number" id="rw" value="${im?im.cur.width:""}"></div>
+  <div><label>高 px</label><input type="number" id="rh" value="${im?im.cur.height:""}"></div></div>
+  <label><input type="checkbox" id="lock" checked style="width:auto"> 锁定宽高比</label>
+  <label>按比例缩放 %</label><input type="number" id="rscale" value="50" min="1" max="400">
+  <div class="row" style="margin-top:12px"><button class="primary" id="go">应用尺寸</button><button id="goScale">按比例缩放</button></div>`,
+ cropRatio:`${need}<label>比例</label><select id="ratio"><option value="1">1:1 方图</option><option value="1.3333">4:3</option>
+  <option value="1.7778">16:9</option><option value="0.5625">9:16 竖屏</option><option value="0.75">3:4</option><option value="2.3333">21:9</option></select>
+  <button class="primary" id="go" style="margin-top:12px;width:100%">居中裁剪</button>`,
+ cropFree:`${need}<div class="row"><div><label>左 X</label><input type="number" id="cx" value="0"></div><div><label>上 Y</label><input type="number" id="cy" value="0"></div></div>
+  <div class="row"><div><label>宽</label><input type="number" id="cw" value="${im?im.cur.width:""}"></div><div><label>高</label><input type="number" id="ch" value="${im?im.cur.height:""}"></div></div>
+  <label>或拖拽选区：按住鼠标在预览图上拖</label><button class="primary" id="go" style="width:100%">应用裁剪</button>`,
+ rotate:`${need}<div class="row"><button id="r90">顺时针 90°</button><button id="r-90">逆时针 90°</button></div>
+  <div class="row" style="margin-top:8px"><button id="fh">水平镜像</button><button id="fv">垂直镜像</button></div>
+  <label>任意角度</label><input type="number" id="ang" value="15"><button class="primary" id="go" style="margin-top:10px;width:100%">旋转该角度</button>`,
+ adjust:`${need}<label>亮度 <span id="bv">0</span></label><input type="range" id="bri" min="-100" max="100" value="0">
+  <label>对比度 <span id="cv">0</span></label><input type="range" id="con" min="-100" max="100" value="0">
+  <label>饱和度 <span id="sv">100</span>%</label><input type="range" id="sat" min="0" max="300" value="100">
+  <button class="primary" id="go" style="margin-top:12px;width:100%">应用调色（Web Worker）</button>`,
+ blur:`${need}<label>模糊半径 <span id="blv">6</span>px</label><input type="range" id="blurR" min="1" max="40" value="6">
+  <button class="primary" id="go" style="margin-top:12px;width:100%">应用模糊（Web Worker）</button>`,
+ watermark:`${need}<label>水印文字</label><input id="wmText" value="© PixelLab">
+  <div class="row"><div><label>字号</label><input type="number" id="wmSize" value="42"></div>
+  <div><label>透明度%</label><input type="number" id="wmAlpha" value="55" min="5" max="100"></div></div>
+  <label>颜色</label><input type="color" id="wmColor" value="#ffffff">
+  <label>位置</label><select id="wmPos"><option value="br">右下</option><option value="bl">左下</option><option value="tr">右上</option>
+  <option value="tl">左上</option><option value="c">居中</option><option value="tile">平铺</option></select>
+  <button class="primary" id="go" style="margin-top:12px;width:100%">添加水印</button>`,
+ stitch:`${need}<label>方向</label><select id="stDir"><option value="v">纵向拼接全部图片</option><option value="h">横向拼接全部图片</option></select>
+  <label>间隔 px</label><input type="number" id="stGap" value="0" min="0">
+  <button class="primary" id="go" style="margin-top:12px;width:100%">拼接全部 ${images.length} 张</button>
+  <p class="hint">自动统一宽度（纵向）或高度（横向），结果成为当前图。</p>`,
+ grid9:`${need}<p class="hint">把当前图切成 3×3 九宫格，打包 ZIP 下载（朋友圈九宫格）。</p>
+  <button class="primary" id="go" style="width:100%">切图并下载 ZIP</button>`,
+ base64:`${need}<button class="primary" id="go" style="width:100%">生成 Base64</button>
+  <label>结果（Data URL）</label><textarea id="b64" readonly placeholder="点击上方按钮生成"></textarea>
+  <button id="copy64" style="width:100%;margin-top:8px">复制到剪贴板</button>`,
+ colors:`${need}<button class="primary" id="go" style="width:100%">提取主色调（Web Worker）</button>
+  <div class="swatches" id="swatches"></div><p class="hint">点击色块复制色值。</p>`,
+ rename:`${need}<label>命名模板（{n}=序号 {name}=原名）</label><input id="rnTpl" value="photo-{n}">
+  <label>起始序号</label><input type="number" id="rnStart" value="1">
+  <button class="primary" id="go" style="margin-top:12px;width:100%">批量重命名全部</button>
+  <p class="hint">下载与打包时使用新名称。</p>`,
+ radius:`${need}<label>圆角半径 px</label><input type="number" id="rad" value="60" min="0">
+  <button class="primary" id="go" style="margin-top:12px;width:100%">应用圆角</button>
+  <p class="hint">圆角外变透明，建议导出 PNG/WebP。</p>`};
+ P.innerHTML=panels[curTool]||"";bindPanel()}
+function scaled(im,maxSide){if(!maxSide||Math.max(im.cur.width,im.cur.height)<=maxSide)return cloneCanvas(im.cur);
+ const k=maxSide/Math.max(im.cur.width,im.cur.height);const c=mkCanvas(im.cur.width*k,im.cur.height*k);
+ c.getContext("2d").drawImage(im.cur,0,0,c.width,c.height);return c}
+function bindPanel(){const on=(id,fn)=>{const e=document.getElementById(id);if(e)e.onclick=fn};
+ const bindVal=(id,out)=>{const e=document.getElementById(id);if(e)e.oninput=()=>document.getElementById(out).textContent=e.value};
+ bindVal("cq","cqv");bindVal("bri","bv");bindVal("con","cv");bindVal("sat","sv");bindVal("blurR","blv");
+ const rw=document.getElementById("rw"),rh=document.getElementById("rh");
+ if(rw&&act()){const r=act().cur.width/act().cur.height;
+  rw.oninput=()=>{if($("#lock").checked)rh.value=Math.round(rw.value/r)};
+  rh.oninput=()=>{if($("#lock").checked)rw.value=Math.round(rh.value*r)}}
+ on("go",async()=>{const im=act();if(curTool!=="rename"&&curTool!=="stitch"&&!im)return toast("先导入图片");
+  switch(curTool){
+  case "compress":$("#fmt").value=V("cfmt");$("#quality").value=V("cq");$("#qVal").textContent=V("cq");
+    await applyOp(i=>scaled(i,+V("cmax")),"已压缩，查看底部大小变化");break;
+  case "convert":$("#fmt").value=V("tfmt");{const b=await encode(im.cur,V("tfmt"));
+    saveBlob(b,`${im.name}.${EXT[V("tfmt")]}`);toast("已转换下载 "+fmtBytes(b.size));renderInfo()}break;
+  case "resize":await applyOp(i=>{const c=mkCanvas(+V("rw"),+V("rh"));c.getContext("2d").drawImage(i.cur,0,0,c.width,c.height);return c},"尺寸已调整");break;
+  case "cropRatio":await applyOp(i=>{const r=+V("ratio"),w=i.cur.width,h=i.cur.height;let cw=w,ch=w/r;
+    if(ch>h){ch=h;cw=h*r}const c=mkCanvas(cw,ch);
+    c.getContext("2d").drawImage(i.cur,(w-cw)/2,(h-ch)/2,cw,ch,0,0,cw,ch);return c},"已按比例裁剪");break;
+  case "cropFree":await applyOp(i=>{const x=Math.max(0,+V("cx")),y=Math.max(0,+V("cy"));
+    const w=Math.min(+V("cw"),i.cur.width-x),h=Math.min(+V("ch"),i.cur.height-y);
+    if(w<1||h<1)throw new Error("裁剪区域无效");const c=mkCanvas(w,h);
+    c.getContext("2d").drawImage(i.cur,x,y,w,h,0,0,w,h);return c},"已裁剪");break;
+  case "rotate":await applyOp(i=>rotateCanvas(i.cur,+V("ang")),"已旋转");break;
+  case "adjust":await applyOp(async i=>{const c=cloneCanvas(i.cur);
+    const out=await workerOp("adjust",c,{b:+V("bri"),c:+V("con"),s:+V("sat")/100});
+    c.getContext("2d").putImageData(out,0,0);return c},"调色完成");break;
+  case "blur":await applyOp(async i=>{const c=cloneCanvas(i.cur);
+    const out=await workerOp("blur",c,{r:+V("blurR")});c.getContext("2d").putImageData(out,0,0);return c},"模糊完成");break;
+  case "watermark":await applyOp(i=>{const c=cloneCanvas(i.cur),x=c.getContext("2d");
+    const size=+V("wmSize");x.font=`700 ${size}px sans-serif`;x.fillStyle=V("wmColor");
+    x.globalAlpha=+V("wmAlpha")/100;x.shadowColor="rgba(0,0,0,.45)";x.shadowBlur=4;
+    const txt=V("wmText"),tw=x.measureText(txt).width,pos=V("wmPos"),m=size*.6;
+    const draw=(px,py)=>x.fillText(txt,px,py);
+    if(pos==="tile"){for(let yy=size;yy<c.height+size;yy+=size*3)for(let xx=0;xx<c.width;xx+=tw+size*2)draw(xx,yy)}
+    else{const px=pos.includes("r")?c.width-tw-m:pos==="c"?(c.width-tw)/2:m;
+     const py=pos.startsWith("t")?size+m:pos==="c"?c.height/2:c.height-m;draw(px,py)}
+    return c},"水印已添加");break;
+  case "stitch":if(images.length<2)return toast("至少导入 2 张图片拼接");
+    {const im0=act();pushHistory(im0);const dir=V("stDir"),gap=+V("stGap");let out;
+     if(dir==="v"){const W=Math.max(...images.map(i=>i.cur.width));
+      const hs=images.map(i=>Math.round(i.cur.height*W/i.cur.width));
+      out=mkCanvas(W,hs.reduce((a,b)=>a+b,0)+gap*(images.length-1));let y=0;
+      images.forEach((i,idx)=>{out.getContext("2d").drawImage(i.cur,0,y,W,hs[idx]);y+=hs[idx]+gap})}
+     else{const H=Math.max(...images.map(i=>i.cur.height));
+      const ws=images.map(i=>Math.round(i.cur.width*H/i.cur.height));
+      out=mkCanvas(ws.reduce((a,b)=>a+b,0)+gap*(images.length-1),H);let x=0;
+      images.forEach((i,idx)=>{out.getContext("2d").drawImage(i.cur,x,0,ws[idx],H);x+=ws[idx]+gap})}
+     im0.cur=out;renderAll();toast("拼接完成")}break;
+  case "grid9":{progress(20,"切图打包中…");const files=[];const w=Math.floor(im.cur.width/3),h=Math.floor(im.cur.height/3);
+    for(let r2=0;r2<3;r2++)for(let c2=0;c2<3;c2++){const c=mkCanvas(w,h);
+     c.getContext("2d").drawImage(im.cur,c2*w,r2*h,w,h,0,0,w,h);
+     const b=await encode(c);files.push({name:`${im.name}-${r2*3+c2+1}.${EXT[$("#fmt").value]}`,data:await b.arrayBuffer()})}
+    progress(null);saveBlob(makeZip(files),`${im.name}-九宫格.zip`);toast("九宫格已打包下载")}break;
+  case "base64":{const b=await encode(im.cur);const url=await new Promise(r=>{const fr=new FileReader();
+     fr.onload=()=>r(fr.result);fr.readAsDataURL(b)});document.getElementById("b64").value=url;
+    toast("Base64 已生成（"+fmtBytes(url.length)+"）")}break;
+  case "colors":{const cols=await workerOp("colors",cloneCanvas(im.cur),{});
+    $("#swatches").innerHTML=cols.map(c=>`<div class="sw" title="${c}" data-c="${c}" style="background:${c}"></div>`).join("");
+    document.querySelectorAll(".sw").forEach(s=>s.onclick=()=>{navigator.clipboard.writeText(s.dataset.c);toast("已复制 "+s.dataset.c)});
+    toast("主色调提取完成")}break;
+  case "rename":if(!images.length)return toast("先导入图片");
+    images.forEach((i,idx)=>{i.name=V("rnTpl").replace("{n}",String(+V("rnStart")+idx).padStart(2,"0")).replace("{name}",i.name)});
+    renderAll();toast("已批量重命名 "+images.length+" 张");break;
+  case "radius":await applyOp(i=>{const c=mkCanvas(i.cur.width,i.cur.height),x=c.getContext("2d"),r=+V("rad");
+    x.beginPath();x.roundRect(0,0,c.width,c.height,r);x.clip();x.drawImage(i.cur,0,0);return c},"圆角已应用");break;
+  }});
+ on("goAll",async()=>{if(!images.length)return toast("先导入图片");
+  $("#fmt").value=V("cfmt");$("#quality").value=V("cq");$("#qVal").textContent=V("cq");
+  for(let i=0;i<images.length;i++){progress(Math.round(i/images.length*100),`压缩 ${i+1}/${images.length}`);await tick();
+   pushHistory(images[i]);images[i].cur=scaled(images[i],+V("cmax"))}
+  progress(null);renderAll();toast("全部压缩完成，可批量打包下载")});
+ on("goScale",()=>applyOp(i=>{const k=+V("rscale")/100;const c=mkCanvas(i.cur.width*k,i.cur.height*k);
+   c.getContext("2d").drawImage(i.cur,0,0,c.width,c.height);return c},"已按比例缩放"));
+ on("r90",()=>applyOp(i=>rotateCanvas(i.cur,90),"已旋转 90°"));
+ on("r-90",()=>applyOp(i=>rotateCanvas(i.cur,-90),"已旋转 -90°"));
+ on("fh",()=>applyOp(i=>flipCanvas(i.cur,true),"已水平镜像"));
+ on("fv",()=>applyOp(i=>flipCanvas(i.cur,false),"已垂直镜像"));
+ on("copy64",()=>{const t=document.getElementById("b64");if(!t.value)return toast("先生成 Base64");
+   navigator.clipboard.writeText(t.value);toast("已复制")})}
+function rotateCanvas(src,deg){const rad=deg*Math.PI/180,cos=Math.abs(Math.cos(rad)),sin=Math.abs(Math.sin(rad));
+ const c=mkCanvas(src.width*cos+src.height*sin,src.width*sin+src.height*cos);const x=c.getContext("2d");
+ x.translate(c.width/2,c.height/2);x.rotate(rad);x.drawImage(src,-src.width/2,-src.height/2);return c}
+function flipCanvas(src,horiz){const c=mkCanvas(src.width,src.height),x=c.getContext("2d");
+ x.translate(horiz?c.width:0,horiz?0:c.height);x.scale(horiz?-1:1,horiz?1:-1);x.drawImage(src,0,0);return c}
+/* 预览拖拽选区（自定义裁剪） */
+let dragStart=null;const view=$("#view");
+view.addEventListener("pointerdown",e=>{if(curTool!=="cropFree"||!act())return;
+ const r=view.getBoundingClientRect();dragStart={x:(e.clientX-r.left)/r.width*view.width,y:(e.clientY-r.top)/r.height*view.height}});
+view.addEventListener("pointerup",e=>{if(!dragStart||curTool!=="cropFree")return;
+ const r=view.getBoundingClientRect();const ex=(e.clientX-r.left)/r.width*view.width,ey=(e.clientY-r.top)/r.height*view.height;
+ const set=(id,v)=>{const el=document.getElementById(id);if(el)el.value=Math.round(v)};
+ set("cx",Math.min(dragStart.x,ex));set("cy",Math.min(dragStart.y,ey));
+ set("cw",Math.abs(ex-dragStart.x));set("ch",Math.abs(ey-dragStart.y));dragStart=null;toast("选区已填入，点应用裁剪")});
+renderTools();renderPanel();renderAll();
+</script>
+</body></html>

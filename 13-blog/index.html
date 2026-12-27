@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>林间小站 · 个人博客</title>
+<meta name="description" content="前端学习、效率工具、AI工具与读书笔记的个人博客">
+<style>
+:root{--bg:#faf8f3;--card:#fff;--text:#24221d;--muted:#756f63;--line:#e7e0d2;--accent:#b45f2d;--accent2:#2f6f5e;--code:#1e2430;--shadow:0 10px 30px rgba(80,60,30,.10)}
+[data-theme=dark]{--bg:#14161c;--card:#1d2029;--text:#ece9e2;--muted:#a8a29a;--line:#303442;--accent:#e08a4c;--accent2:#5fc2a5;--code:#0d1017;--shadow:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}
+#progressWrap{position:fixed;top:0;left:0;right:0;height:4px;background:transparent;z-index:60;display:none}
+#progressBar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+#progressPct{position:fixed;top:10px;right:14px;z-index:61;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;display:none}
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{max-width:1120px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:18px}
+.logo{font-weight:800;font-size:20px}.logo span{color:var(--accent)}
+.nav nav{display:flex;gap:16px;margin-left:auto;color:var(--muted)}
+.iconBtn{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:7px 14px;cursor:pointer}
+.wrap{max-width:1120px;margin:auto;padding:28px 20px 70px}
+.hero{display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+.avatar{width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,#e8a15c,#2f6f5e);display:grid;place-items:center;color:#fff;font-size:44px;font-weight:800}
+.hero h1{margin:0 0 6px;font-size:32px}.hero p{margin:0;color:var(--muted)}
+.stats{display:flex;gap:22px;margin-top:14px;color:var(--muted);font-size:14px}.stats b{color:var(--text);font-size:18px}
+.toolbar{margin:28px 0 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.search{flex:1;min-width:220px;padding:12px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--text)}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:7px 14px;border-radius:999px;cursor:pointer}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.sectionTitle{font-size:22px;margin:30px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:.25s}
+.card:hover{transform:translateY(-4px)}
+.cover{height:160px;display:grid;place-items:center;color:#fff;font-size:52px;font-weight:800;position:relative;overflow:hidden}
+.cover:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(255,255,255,.35),transparent 45%)}
+.cardBody{padding:18px}.card h3{margin:0 0 8px;line-height:1.4}.summary{color:var(--muted);margin:0;font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:13px;color:var(--muted)}
+.pill{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);padding:2px 10px;border-radius:999px}
+.tag{cursor:pointer}.tag:hover{color:var(--accent)}
+.hotList{display:grid;gap:10px}.hotItem{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;cursor:pointer}
+.rank{font-size:22px;font-weight:800;color:var(--accent);width:34px}
+.loadMore{display:block;margin:30px auto;padding:12px 34px;border:0;border-radius:999px;background:var(--accent);color:#fff;cursor:pointer}
+.empty{text-align:center;color:var(--muted);padding:50px}
+/* detail */
+.detailLayout{display:grid;grid-template-columns:220px minmax(0,720px);gap:36px;justify-content:center;align-items:start}
+.toc{position:sticky;top:90px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.toc h4{margin:0 0 10px}.toc a{display:block;padding:6px 8px;color:var(--muted);border-radius:8px;font-size:14px}.toc a:hover{background:var(--bg);color:var(--accent)}
+article{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px;box-shadow:var(--shadow)}
+article h1{line-height:1.35;margin:10px 0}
+.articleCover{height:240px;border-radius:18px;display:grid;place-items:center;color:#fff;font-size:76px;font-weight:800;margin:20px 0}
+article h2{margin:34px 0 10px;scroll-margin-top:90px}
+article p{margin:0 0 16px;font-size:17px}
+blockquote{margin:20px 0;padding:14px 20px;border-left:4px solid var(--accent);background:var(--bg);color:var(--muted);border-radius:0 12px 12px 0}
+pre{background:var(--code);color:#dbe7ff;padding:18px;border-radius:14px;overflow-x:auto;line-height:1.6}
+code{font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.backBtn{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:8px 16px;cursor:pointer;margin-bottom:18px}
+.comments{margin-top:36px;border-top:1px solid var(--line);padding-top:24px}
+.comment{background:var(--bg);border-radius:14px;padding:14px 18px;margin:12px 0}
+.comment b{margin-right:10px}.comment time{color:var(--muted);font-size:13px}
+.commentForm{display:grid;gap:10px;margin-top:16px}
+.commentForm input,.commentForm textarea{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text)}
+.commentForm button{justify-self:start;background:var(--accent2);color:#fff;border:0;border-radius:999px;padding:10px 26px;cursor:pointer}
+footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid var(--line)}
+.tocMobile{display:none}
+@media(max-width:820px){.hero{grid-template-columns:1fr;text-align:center}.avatar{margin:auto}.stats{justify-content:center}.detailLayout{grid-template-columns:minmax(0,1fr)}.tocDesktop{display:none}.tocMobile{display:block;margin-bottom:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}.tocMobile a{display:block;padding:6px 0;color:var(--muted)}article{padding:22px}.nav nav{display:none}}
+</style>
+</head>
+<body>
+<div id="progressWrap"><div id="progressBar"></div></div><div id="progressPct">0%</div>
+<header><div class="nav"><a class="logo" href="#" onclick="goHome();return false">林间<span>小站</span></a>
+<nav><a href="#" onclick="goHome();return false">首页</a><a href="#articles" onclick="goHome('articles');return false">文章</a><a href="#hot" onclick="goHome('hot');return false">热门</a></nav>
+<button class="iconBtn" id="themeBtn" onclick="toggleTheme()">深色模式</button></div></header>
+
+<main class="wrap" id="homeView">
+  <section class="hero">
+    <div class="avatar">林</div>
+    <div><h1>你好，我是林小满</h1>
+    <p>前端开发者，喜欢把复杂问题拆成小步。这里记录前端学习、效率工具、AI 工具和读书笔记——都是我自己踩过坑、验证过的方法。</p>
+    <div class="stats"><span><b id="statArticles">0</b> 篇文章</span><span><b id="statCats">0</b> 个分类</span><span><b id="statTags">0</b> 个标签</span></div></div>
+  </section>
+
+  <div class="toolbar">
+    <input class="search" id="searchInput" placeholder="搜索标题、摘要、标签…" oninput="onSearch(this.value)">
+  </div>
+  <div class="toolbar" id="catBar" style="margin-top:0"></div>
+  <div class="toolbar" id="tagBar" style="margin-top:0"></div>
+
+  <h2 class="sectionTitle" id="articles">最新文章</h2>
+  <div class="grid" id="articleGrid"></div>
+  <div class="empty" id="emptyTip" style="display:none">没有找到匹配的文章，换个关键词试试。</div>
+  <button class="loadMore" id="loadMoreBtn" onclick="loadMore()">加载更多</button>
+
+  <h2 class="sectionTitle" id="hot">热门文章</h2>
+  <div class="hotList" id="hotList"></div>
+</main>
+
+<main class="wrap" id="detailView" style="display:none"></main>
+<footer>© 2026 林间小站 · 示例博客，文章为原创演示内容 · 评论保存在本地浏览器</footer>
+
+<script>
+const ARTICLES=[
+{id:1,title:"CSS Grid 入门：十分钟排好一个卡片墙",summary:"不用框架，靠 grid-template-columns 和 auto-fill 就能做出自适应卡片布局，附完整代码。",cat:"前端学习",tags:["CSS","布局","入门"],date:"2026-12-20",mins:6,views:1280,hue:24,icon:"Grid",sections:[
+{h:"为什么用 Grid",p:["Flex 擅长一维排列，Grid 擅长二维。卡片墙既要管行又要管列，正是 Grid 的主场。写对一行模板列，浏览器会自己算每行放几张卡。"],quote:"布局交给浏览器算，人只负责定规则。"},
+{h:"核心代码",p:["下面这段就是本站文章列表用的布局：每列最小 300px，剩余空间平均分，容器变窄时自动减少列数。"],code:".grid{\n  display:grid;\n  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));\n  gap:20px;\n}"},
+{h:"常见坑",p:["卡片内容太长会把列撑爆，记得给子元素 min-width:0；图片要设 max-width:100%。手机上把最小列宽降到 260px 以下，避免横向滚动。"]}]},
+{id:2,title:"我用番茄钟坚持了 90 天的真实感受",summary:"25 分钟专注、5 分钟休息，听起来简单，难的是被打断时怎么办。记录我的调整方法。",cat:"效率工具",tags:["时间管理","专注","习惯"],date:"2026-12-15",mins:5,views:980,hue:150,icon:"25:00",sections:[
+{h:"开始的原因",p:["我总是同时开五个任务，最后哪个都没做完。番茄钟逼我一次只做一件事，计时器一响就停下来喘口气。"]},
+{h:"被打断怎么办",p:["内部打断（突然想起别的事）写在纸上继续；外部打断超过两分钟，这个番茄作废重来。规则越简单越容易坚持。"],quote:"作废不可怕，可怕的是假装专注。"},
+{h:"90 天的变化",p:["每天能稳定完成 8 到 10 个番茄，写代码时走神明显变少。工具不重要，重要的是给大脑一个明确的开始和结束信号。"]}]},
+{id:3,title:"AI 工具选型：先问自己三个问题",summary:"工具越出越多，先想清楚任务、频率和预算，再决定用哪个，少花冤枉钱。",cat:"AI工具",tags:["AI","选型","办公"],date:"2026-12-10",mins:7,views:2100,hue:262,icon:"AI",sections:[
+{h:"问题一：任务是什么",p:["写文案、做图、写代码、查资料是四类完全不同的任务，没有一个工具全都最强。先把任务列出来，再对号入座。"]},
+{h:"问题二：用多频繁",p:["每天用的值得付费尝鲜，每月用一次的免费版足够。用频率除以价格，才是真实成本。"],code:"真实成本 = 月费 ÷ 每月使用次数\n次数越少，越应该用免费版"},
+{h:"问题三：数据能不能外发",p:["公司资料、客户信息先确认合规再上传。能本地处理的优先本地，这是底线不是选项。"]}]},
+{id:4,title:"读《原子习惯》：改变的不是目标，是系统",summary:"每天进步 1%，一年后是 37 倍。书里最打动我的不是数字，而是身份认同那一章。",cat:"读书笔记",tags:["习惯","成长","书评"],date:"2026-12-05",mins:8,views:760,hue:200,icon:"1%",sections:[
+{h:"目标 vs 系统",p:["赢家和输家有同样的目标，区别在系统。把注意力从结果移到过程，每天重复小动作，复利自然发生。"],quote:"你不会上升到目标的高度，你会跌落到系统的水平。"},
+{h:"身份认同",p:["不是「我要跑步」，而是「我是一个跑步的人」。每次行动都是给新身份投票，票数够了，习惯就稳了。"]},
+{h:"我的实践",p:["把书放在枕头边（让提示显而易见），只读两页（让行动毫不费力），读完打勾（让奖励令人满足）。三个月没断过。"]}]},
+{id:5,title:"JavaScript 数组方法速查：map、filter、reduce",summary:"三个方法解决八成数据处理需求，一张表讲清区别，附真实场景例子。",cat:"前端学习",tags:["JavaScript","数组","速查"],date:"2026-11-28",mins:6,views:1540,hue:45,icon:"JS",sections:[
+{h:"一句话区别",p:["map 变形、filter 筛选、reduce 汇总。输入都是数组，输出分别是新数组、新数组、任意值。"],code:"const prices=[10,25,40];\nprices.map(p=>p*0.9);        // [9,22.5,36]\nprices.filter(p=>p>20);      // [25,40]\nprices.reduce((s,p)=>s+p,0); // 75"},
+{h:"组合使用",p:["先 filter 再 map 最后 reduce，链式调用读起来像流水线。注意别在回调里改原数组，保持纯函数更好调试。"]},
+{h:"什么时候不用",p:["需要提前 break 的循环用 for…of；性能敏感的大数组（十万级）一次遍历比链式三次更省。"]}]},
+{id:6,title:"笔记软件怎么选：我的三层笔记法",summary:"速记、整理、沉淀分三层，工具可以换，结构别乱。分享我的文件夹和标签规则。",cat:"效率工具",tags:["笔记","知识管理","工具"],date:"2026-11-20",mins:5,views:640,hue:170,icon:"Note",sections:[
+{h:"三层结构",p:["第一层收件箱：什么都往里扔，不分类。第二层项目笔记：按正在做的事整理。第三层知识库：只放验证过、会复用的结论。"]},
+{h:"标签规则",p:["标签只打状态（待处理、已验证）和领域，不打情绪词。标签超过三十个就合并，找不回来的笔记等于没记。"],quote:"笔记的价值不在记下多少，在需要时能找到。"},
+{h:"每周清理",p:["周日花二十分钟清空收件箱，该删的删、该升级的升级。系统活着，靠的是定期维护不是一次建好。"]}]},
+{id:7,title:"用 AI 写周报：提示词模板分享",summary:"把流水账变成结构化周报，关键是先给结构、再给素材、最后限定语气。附可复制模板。",cat:"AI工具",tags:["AI","写作","职场"],date:"2026-11-14",mins:4,views:1890,hue:290,icon:"周报",sections:[
+{h:"模板结构",p:["角色、结构、素材、约束四段。先告诉它按「完成、进行中、风险、下周计划」输出，再把本周记录原样贴进去。"],code:"你是我的工作助理。按【已完成/进行中/风险/下周计划】\n整理以下记录，每条一句话，带数据优先，语气平实：\n<粘贴本周流水账>"},
+{h:"注意事项",p:["数字和人名自己核对，AI 会把「大概」写成「确定」。敏感项目代号先替换再粘贴。"]}]},
+{id:8,title:"《深度工作》读书笔记：注意力是最贵的资产",summary:"在分心经济里，能长时间专注的人赢麻了。记录书中四种深度工作模式和我的选择。",cat:"读书笔记",tags:["专注","书评","成长"],date:"2026-11-06",mins:7,views:520,hue:210,icon:"Deep",sections:[
+{h:"核心观点",p:["深度工作产出高质量成果，浅层工作谁都能替代。把深度时段排进日历，像开会一样不可侵犯。"],quote:"注意力在哪里，人生就在哪里。"},
+{h:"我的模式",p:["我选节奏式：每天上午九点到十一点固定深度时段，手机放另一个房间。两小时抵过去一整天。"]}]},
+{id:9,title:"响应式设计检查清单：上线前过一遍",summary:"横向滚动、点击区域、字号、图片——上线前用这张清单在真机上走一遍，少返工。",cat:"前端学习",tags:["响应式","移动端","清单"],date:"2026-10-30",mins:5,views:870,hue:330,icon:"RWD",sections:[
+{h:"布局检查",p:["320px、375px、768px、1024px 四个宽度各看一遍，有没有横向滚动条、文字有没有溢出、按钮够不够大（至少 44px）。"],code:"img{max-width:100%;height:auto}\n*{box-sizing:border-box}"},
+{h:"真机验证",p:["模拟器看不出触摸和字体渲染问题。至少用一台真机打开，点一遍主要流程再上线。"]}]}
+];
+let state={q:"",cat:"全部",tag:"",shown:6};
+const $=id=>document.getElementById(id);
+const cats=["全部",...new Set(ARTICLES.map(a=>a.cat))];
+const tags=[...new Set(ARTICLES.flatMap(a=>a.tags))];
+function coverStyle(a){return `background:linear-gradient(135deg,hsl(${a.hue},65%,45%),hsl(${(a.hue+60)%360},65%,35%))`}
+function filtered(){return ARTICLES.filter(a=>(state.cat==="全部"||a.cat===state.cat)&&(!state.tag||a.tags.includes(state.tag))&&(!state.q||(a.title+a.summary+a.tags.join(" ")).toLowerCase().includes(state.q.toLowerCase())))}
+function renderBars(){
+ $("catBar").innerHTML=cats.map(c=>`<button class="chip ${state.cat===c?'active':''}" onclick="setCat('${c}')">${c}</button>`).join("");
+ $("tagBar").innerHTML=tags.map(t=>`<button class="chip ${state.tag===t?'active':''}" onclick="setTag('${t}')">#${t}</button>`).join("");
+}
+function renderList(){
+ const list=filtered();
+ $("articleGrid").innerHTML=list.slice(0,state.shown).map(a=>`
+ <div class="card" onclick="openArticle(${a.id})">
+  <div class="cover" style="${coverStyle(a)}">${a.icon}</div>
+  <div class="cardBody"><h3>${a.title}</h3><p class="summary">${a.summary}</p>
+  <div class="meta"><span class="pill">${a.cat}</span>${a.tags.map(t=>`<span class="tag" onclick="event.stopPropagation();setTag('${t}')">#${t}</span>`).join("")}<span>${a.date}</span><span>阅读 ${a.mins} 分钟</span></div></div></div>`).join("");
+ $("emptyTip").style.display=list.length?"none":"block";
+ $("loadMoreBtn").style.display=list.length>state.shown?"block":"none";
+ $("loadMoreBtn").textContent=`加载更多（还剩 ${list.length-state.shown} 篇）`;
+}
+function renderHot(){
+ $("hotList").innerHTML=[...ARTICLES].sort((a,b)=>b.views-a.views).slice(0,5).map((a,i)=>`
+ <div class="hotItem" onclick="openArticle(${a.id})"><div class="rank">${i+1}</div><div><b>${a.title}</b><div style="color:var(--muted);font-size:13px">${a.cat} · ${a.date} · 示例阅读量 ${a.views}</div></div></div>`).join("");
+}
+function setCat(c){state.cat=c;state.shown=6;renderBars();renderList()}
+function setTag(t){state.tag=state.tag===t?"":t;state.shown=6;renderBars();renderList()}
+function onSearch(v){state.q=v.trim();state.shown=6;renderList()}
+function loadMore(){state.shown+=6;renderList()}
+function goHome(anchor){
+ $("detailView").style.display="none";$("homeView").style.display="block";
+ $("progressWrap").style.display="none";$("progressPct").style.display="none";
+ history.replaceState(null,"","#");
+ if(anchor){const el=$(anchor);if(el)el.scrollIntoView({behavior:"smooth"})}else window.scrollTo({top:0,behavior:"smooth"});
+}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function getComments(id){try{return JSON.parse(localStorage.getItem("blog-comments-"+id)||"[]")}catch(e){return[]}}
+function openArticle(id){
+ const a=ARTICLES.find(x=>x.id===id);if(!a)return;
+ const toc=a.sections.map((s,i)=>`<a href="#sec-${id}-${i}">${s.h}</a>`).join("");
+ const body=a.sections.map((s,i)=>`<h2 id="sec-${id}-${i}">${s.h}</h2>${s.p.map(p=>`<p>${p}</p>`).join("")}${s.quote?`<blockquote>${s.quote}</blockquote>`:""}${s.code?`<pre><code>${esc(s.code)}</code></pre>`:""}`).join("");
+ $("homeView").style.display="none";$("detailView").style.display="block";
+ $("progressWrap").style.display="block";$("progressPct").style.display="block";
+ $("detailView").innerHTML=`
+ <button class="backBtn" onclick="goHome()">← 返回文章列表</button>
+ <details class="tocMobile"><summary>本文目录</summary>${toc}</details>
+ <div class="detailLayout">
+  <aside class="toc tocDesktop"><h4>本文目录</h4>${toc}</aside>
+  <article>
+   <span class="pill">${a.cat}</span>
+   <h1>${a.title}</h1>
+   <div class="meta"><span>作者：林小满</span><span>${a.date}</span><span>阅读 ${a.mins} 分钟</span>${a.tags.map(t=>`<span class="tag" onclick="goHome();setTag('${t}')">#${t}</span>`).join("")}</div>
+   <div class="articleCover" style="${coverStyle(a)}">${a.icon}</div>
+   ${body}
+   <div class="comments"><h2 style="margin-top:0">评论（本地模拟）</h2>
+    <div id="commentList"></div>
+    <form class="commentForm" onsubmit="return submitComment(event,${id})">
+     <input id="cName" placeholder="你的昵称" maxlength="20" required>
+     <textarea id="cText" placeholder="写下你的想法…" rows="3" maxlength="300" required></textarea>
+     <button type="submit">发布评论</button>
+    </form>
+   </div>
+  </article>
+ </div>`;
+ renderComments(id);
+ window.scrollTo({top:0});
+ history.replaceState(null,"","#article-"+id);
+ updateProgress();
+}
+function renderComments(id){
+ const list=getComments(id);
+ $("commentList").innerHTML=list.length?list.map(c=>`<div class="comment"><b>${esc(c.name)}</b><time>${c.time}</time><div>${esc(c.text)}</div></div>`).join(""):'<p style="color:var(--muted)">还没有评论，来写第一条。</p>';
+}
+function submitComment(e,id){
+ e.preventDefault();
+ const name=$("cName").value.trim(),text=$("cText").value.trim();
+ if(!name||!text)return false;
+ const list=getComments(id);
+ list.unshift({name,text,time:new Date().toLocaleString("zh-CN")});
+ localStorage.setItem("blog-comments-"+id,JSON.stringify(list));
+ renderComments(id);e.target.reset();return false;
+}
+function updateProgress(){
+ if($("detailView").style.display==="none")return;
+ const h=document.documentElement;
+ const max=h.scrollHeight-h.clientHeight;
+ const pct=max>0?Math.min(100,Math.round(h.scrollTop/max*100)):100;
+ $("progressBar").style.width=pct+"%";$("progressPct").textContent=pct+"%";
+}
+window.addEventListener("scroll",updateProgress,{passive:true});
+function toggleTheme(){
+ const cur=document.documentElement.dataset.theme==="dark"?"light":"dark";
+ document.documentElement.dataset.theme=cur;
+ localStorage.setItem("blog-theme",cur);
+ $("themeBtn").textContent=cur==="dark"?"浅色模式":"深色模式";
+}
+(function init(){
+ const saved=localStorage.getItem("blog-theme");
+ if(saved){document.documentElement.dataset.theme=saved;$("themeBtn").textContent=saved==="dark"?"浅色模式":"深色模式"}
+ $("statArticles").textContent=ARTICLES.length;
+ $("statCats").textContent=cats.length-1;
+ $("statTags").textContent=tags.length;
+ renderBars();renderList();renderHot();
+ const m=location.hash.match(/article-(\d+)/);
+ if(m)openArticle(+m[1]);
+})();
+</script>
+</body>
+</html>

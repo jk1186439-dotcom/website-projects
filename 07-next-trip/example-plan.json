@@ -1,0 +1,287 @@
+{
+  "id": "snbfvd47kee",
+  "title": "杭州四天三晚 · 双人示例",
+  "from": "出发城市（示例）",
+  "dest": "杭州",
+  "start": "2026-12-31",
+  "end": "2027-01-03",
+  "people": 2,
+  "hotel": "湖滨 / 龙翔桥一带（示例）",
+  "budget": 2800,
+  "transport": "高铁+地铁",
+  "prefs": [
+    "自然",
+    "经典",
+    "美食",
+    "拍照"
+  ],
+  "members": [
+    "我",
+    "同行者"
+  ],
+  "demo": "示例计划：价格与时间为演示数据（整理于 2026-12-27），门票/船票/开放时间出发前请核实；灵隐寺需提前实名预约。",
+  "days": [
+    {
+      "date": "2026-12-31",
+      "items": [
+        {
+          "id": "xf1g1n07kee",
+          "type": "交通",
+          "name": "抵达杭州 · 地铁到湖滨",
+          "time": "15:00",
+          "duration": 60,
+          "cost": 20,
+          "note": "演示费用",
+          "reminder": "",
+          "planB": "打车直达酒店"
+        },
+        {
+          "id": "kh0nv3v7kee",
+          "type": "酒店",
+          "name": "入住酒店放行李",
+          "time": "16:30",
+          "duration": 40,
+          "cost": 0,
+          "note": "",
+          "reminder": "",
+          "planB": ""
+        },
+        {
+          "id": "de87wx97kee",
+          "type": "景点",
+          "name": "西湖·断桥看日落",
+          "time": "17:20",
+          "duration": 70,
+          "cost": 0,
+          "note": "免费",
+          "reminder": "",
+          "planB": "湖滨银泰逛吃"
+        },
+        {
+          "id": "gboqs9k7kee",
+          "type": "餐厅",
+          "name": "湖滨晚餐",
+          "time": "19:00",
+          "duration": 90,
+          "cost": 220,
+          "note": "演示费用",
+          "reminder": "",
+          "planB": ""
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "items": [
+        {
+          "id": "qw1ciur7kee",
+          "type": "景点",
+          "name": "三潭印月（游船）",
+          "time": "09:00",
+          "duration": 120,
+          "cost": 110,
+          "note": "双人船票演示价",
+          "reminder": "早点到码头",
+          "planB": "浙江省博物馆"
+        },
+        {
+          "id": "r8qn6me7kee",
+          "type": "景点",
+          "name": "雷峰塔",
+          "time": "13:30",
+          "duration": 90,
+          "cost": 80,
+          "note": "双人门票演示价",
+          "reminder": "",
+          "planB": ""
+        },
+        {
+          "id": "mrfqywh7kee",
+          "type": "景点",
+          "name": "苏堤散步",
+          "time": "15:30",
+          "duration": 100,
+          "cost": 0,
+          "note": "",
+          "reminder": "",
+          "planB": ""
+        },
+        {
+          "id": "70hwqvd7kee",
+          "type": "景点",
+          "name": "河坊街夜逛",
+          "time": "19:00",
+          "duration": 120,
+          "cost": 150,
+          "note": "小吃演示费用",
+          "reminder": "",
+          "planB": ""
+        }
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "items": [
+        {
+          "id": "s1mcnr07kee",
+          "type": "景点",
+          "name": "灵隐寺",
+          "time": "08:00",
+          "duration": 150,
+          "cost": 150,
+          "note": "双人演示价",
+          "reminder": "提前实名预约上午场",
+          "planB": "改约其他时段"
+        },
+        {
+          "id": "y8w85tq7kee",
+          "type": "景点",
+          "name": "飞来峰",
+          "time": "10:45",
+          "duration": 75,
+          "cost": 90,
+          "note": "双人演示价",
+          "reminder": "",
+          "planB": ""
+        },
+        {
+          "id": "jb0u3017kee",
+          "type": "景点",
+          "name": "杭州植物园",
+          "time": "13:30",
+          "duration": 110,
+          "cost": 20,
+          "note": "双人门票演示价",
+          "reminder": "",
+          "planB": ""
+        },
+        {
+          "id": "pf2rjyw7kee",
+          "type": "景点",
+          "name": "法喜寺",
+          "time": "16:00",
+          "duration": 80,
+          "cost": 20,
+          "note": "预约方式出发前核实",
+          "reminder": "",
+          "planB": ""
+        },
+        {
+          "id": "u0tu9dc7kee",
+          "type": "景点",
+          "name": "小河直街",
+          "time": "19:00",
+          "duration": 110,
+          "cost": 120,
+          "note": "晚餐小吃演示费用",
+          "reminder": "",
+          "planB": ""
+        }
+      ]
+    },
+    {
+      "date": "2027-01-03",
+      "items": [
+        {
+          "id": "1c8hzme7kee",
+          "type": "景点",
+          "name": "西溪国家湿地公园",
+          "time": "09:00",
+          "duration": 200,
+          "cost": 160,
+          "note": "双人门票演示价",
+          "reminder": "退房后寄存行李",
+          "planB": "睡懒觉+买伴手礼"
+        },
+        {
+          "id": "e0s1ed57kee",
+          "type": "交通",
+          "name": "返程",
+          "time": "15:00",
+          "duration": 120,
+          "cost": 0,
+          "note": "车票另计入预算",
+          "reminder": "",
+          "planB": ""
+        }
+      ]
+    }
+  ],
+  "expenses": [
+    {
+      "id": "cfevu3s7kee",
+      "cat": "住宿",
+      "name": "酒店3晚（演示）",
+      "amount": 1050,
+      "payer": "我",
+      "split": [
+        "我",
+        "同行者"
+      ]
+    },
+    {
+      "id": "utc2q0t7kee",
+      "cat": "交通",
+      "name": "市内交通（演示）",
+      "amount": 160,
+      "payer": "同行者",
+      "split": [
+        "我",
+        "同行者"
+      ]
+    },
+    {
+      "id": "53hpjnw7kee",
+      "cat": "餐饮",
+      "name": "餐饮预留（演示）",
+      "amount": 700,
+      "payer": "我",
+      "split": [
+        "我",
+        "同行者"
+      ]
+    }
+  ],
+  "packing": [
+    {
+      "id": "ne980pa7kee",
+      "name": "身份证",
+      "done": false
+    },
+    {
+      "id": "8x1imgu7kee",
+      "name": "手机充电器",
+      "done": false
+    },
+    {
+      "id": "anvvwg87kee",
+      "name": "充电宝",
+      "done": false
+    },
+    {
+      "id": "fzin1yt7kee",
+      "name": "舒适步行鞋",
+      "done": false
+    },
+    {
+      "id": "731cegj7kee",
+      "name": "保暖外套",
+      "done": false
+    },
+    {
+      "id": "sfes9817kee",
+      "name": "雨伞",
+      "done": false
+    },
+    {
+      "id": "n5pz5al7kee",
+      "name": "常用药",
+      "done": false
+    },
+    {
+      "id": "izoy5m37kee",
+      "name": "相机/自拍杆",
+      "done": false
+    }
+  ]
+}

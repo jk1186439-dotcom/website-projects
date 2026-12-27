@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>灵魂图鉴 · 动物人格测评</title><meta name="description" content="灵魂图鉴 · 动物人格测评 - Website-Projects">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(160deg,#fff8ec,#fdf1e3 45%,#eaf6ee);color:#4a3f35;min-height:100vh}
+.leaf{position:fixed;font-size:42px;opacity:.35;pointer-events:none;animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px) rotate(8deg)}}
+.wrap{max-width:880px;margin:0 auto;padding:22px 16px 60px}
+header{text-align:center;padding:26px 0 8px}h1{font-size:44px;margin:0;letter-spacing:4px;background:linear-gradient(90deg,#e8875a,#d96ba0,#6aa87a);-webkit-background-clip:text;color:transparent}
+.sub{color:#8a7a68;margin-top:8px}.card{background:rgba(255,255,255,.86);border-radius:28px;padding:26px;box-shadow:0 14px 40px rgba(160,120,80,.16);margin:20px 0;animation:fade .45s}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}}
+.btn{border:0;border-radius:999px;padding:13px 26px;font-size:16px;cursor:pointer;background:linear-gradient(90deg,#f2a65a,#e8879a);color:#fff;font-weight:700;box-shadow:0 8px 20px rgba(232,135,90,.35);transition:.2s}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:#fff;color:#b07a52;border:2px solid #f0d9c2;box-shadow:none}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.animal{border-radius:22px;padding:16px;text-align:center}
+.animal svg{width:92px;height:92px}.animal b{font-size:19px}.tag{font-size:13px;color:#8a7a68}
+.progress{height:12px;background:#f3e4d2;border-radius:99px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,#f2a65a,#e8879a,#7dbb8a);border-radius:99px;transition:width .4s}
+.q{font-size:23px;line-height:1.55;font-weight:700;margin:18px 0}
+.opt{display:block;width:100%;text-align:left;margin:12px 0;padding:17px 19px;border:2px solid #f0e0cd;background:#fffdf8;border-radius:19px;font-size:16.5px;line-height:1.5;cursor:pointer;transition:.18s;color:#4a3f35}
+.opt:hover{border-color:#f2a65a;transform:translateX(5px)}.opt.sel{border-color:#e8879a;background:#fff0f3;box-shadow:0 6px 18px rgba(232,135,154,.25)}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:20px}
+.center{text-align:center}.muted{color:#97856f;font-size:14px;line-height:1.7}
+.hero{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.hero svg{width:190px;height:190px}
+.score{display:flex;align-items:center;gap:10px;margin:9px 0}.score .nm{width:64px}.track{flex:1;height:13px;background:#f3e4d2;border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:99px;transition:width .8s}
+h2{margin:6px 0}h3{margin:22px 0 7px;color:#b06a3b}p{line-height:1.85;margin:6px 0}
+.hist{padding:13px 16px;border:1.5px solid #f0e0cd;border-radius:16px;margin:10px 0;background:#fffdf8;cursor:pointer}
+@media(max-width:560px){h1{font-size:34px}.card{padding:19px}.q{font-size:20px}.hero svg{width:140px;height:140px}}
+</style></head><body>
+<div class="leaf" style="left:3%;top:8%">🌿</div><div class="leaf" style="right:4%;top:16%;animation-delay:2s">🍃</div><div class="leaf" style="left:6%;bottom:10%;animation-delay:4s">🌱</div>
+<div class="wrap"><header><h1>灵魂图鉴</h1><div class="sub">24道生活情景题 · 遇见你的动物人格</div></header><main id="app"></main>
+<p class="muted center">本测评为娱乐与自我探索工具，不作为医学或心理诊断依据。</p></div>
+<script>
+/*DATA_START*/const DATA={"animals": [{"id": "fox", "name": "狐狸", "title": "灵动谋略家", "color": "#f28c4b", "soft": "#ffe8d6", "emoji": "🦊", "tag": "机敏、好奇、随机应变", "traits": "你像林间清晨的狐狸，眼睛总能先一步捕捉变化，脑子转得快，对新鲜事物有天然的好奇心。你不喜欢被固定路线困住，遇到问题时更愿意换个角度、找条小路，常常在别人还在纠结时已经想出两三个备选方案。你表达灵巧，懂得观察气氛，也擅长把复杂事情说得轻巧有趣。你的世界需要变化和探索，一旦生活太重复，你就会自己制造小惊喜。你对世界保持孩子般的好奇，也愿意为真正热爱的事情投入时间；当你把聪明用在创造而不是逃避上，身边的人会明显感受到你的魅力和可靠。", "talent": "隐藏天赋是“嗅觉式判断”：你能从细节、语气和趋势里迅速拼出全貌，尤其擅长发现机会、漏洞和别人没注意到的连接点。把这种敏锐用在学习、创作、谈判和产品构思上，往往能事半功倍。", "strengths": "优势是适应力强、学习速度快、点子多、沟通有分寸，临场反应尤其出色。你能在资源有限时找到巧办法，也能把枯燥任务变得好玩。", "weaknesses": "弱点是容易三分钟热度，兴趣来得快去得也快；有时想得太多、做得太少，或为了保持自由而回避长期承诺。需要提醒自己：灵感需要落地，聪明也要配合耐心。", "love": "感情里你喜欢有火花、有交流、能一起探索世界的人。你需要空间，也需要对方理解你的变化。坦诚说出需求、减少试探，会让关系更稳定。", "friendship": "友情中你是气氛组和智囊团，朋友有难题常来找你出主意。你重情但不黏人，适合与尊重边界、能一起成长的人长期相处。", "work": "适合变化快、鼓励创意和自主性的环境，如内容创作、产品、市场、设计、创业团队。给你目标和自由度，你会跑得比被盯着时更快。", "growth": "成长建议：给每个新兴趣设一个最小完成标准，先做完再换方向；重要决定写下利弊并睡一晚再定。把机敏沉淀成作品，你的光芒会更持久。"}, {"id": "dolphin", "name": "海豚", "title": "温暖共鸣者", "color": "#38a7d8", "soft": "#dff3fd", "emoji": "🐬", "tag": "亲和、共情、热爱连接", "traits": "你像在阳光海面跃起的海豚，天生亲和，喜欢与人连接，也很容易感受到他人的情绪。你的快乐有感染力，低落时也愿意把心事说出来、寻求陪伴。你相信善意和沟通能解决很多问题，团队里常是润滑剂和鼓励者。你对生活保持玩心，喜欢分享、旅行、音乐和热闹的日常。你的敏感不是脆弱，而是能听见别人没说出口的话。你珍惜每一次真诚的相遇，也相信快乐可以传递；当你学会照顾自己的边界，你的温暖会更有力量，也更能吸引同频的人靠近。", "talent": "隐藏天赋是情绪翻译能力：你能把紧张、尴尬和冲突转化为可沟通的语言，让人愿意打开心扉。这在教育、服务、社群和协作中非常珍贵。", "strengths": "优势是共情力强、表达真诚、团队意识好、恢复力不错。你能迅速拉近距离，也愿意为朋友和伙伴多走一步。", "weaknesses": "弱点是容易受他人情绪影响，害怕被冷落，有时会为了维持和谐而委屈自己。需要练习拒绝和独处，不把所有人的感受都背在身上。", "love": "感情里你需要回应、陪伴和分享欲，喜欢一起笑、一起经历。你表达爱意直接，也希望对方不玩消失。稳定的沟通比浪漫惊喜更让你安心。", "friendship": "友情中你是倾听者和组织者，记得朋友的小事，也愿意陪伴低谷。适合与真诚、互惠的人相处，远离只索取情绪价值的关系。", "work": "适合与人打交道、氛围友好的环境，如教育、运营、客服、公关、心理相关辅助、社群和文旅。被信任时，你的能量会持续发光。", "growth": "成长建议：每天留一点独处充电时间，练习说“不”；重要关系里先表达需求再照顾别人。你的温暖先留给自己，才更长久。"}, {"id": "owl", "name": "猫头鹰", "title": "深夜观察者", "color": "#8a6bc9", "soft": "#ece5fb", "emoji": "🦉", "tag": "冷静、理性、洞察本质", "traits": "你像月光下的猫头鹰，安静却看得清。面对信息你习惯先观察、分类、验证，不轻易被情绪和热闹带走。你喜欢独处思考，享受把复杂问题拆解清楚的满足感。你的话不多，但开口常常切中要害。你对知识、规律和深层原因有执着，不满足于表面答案。别人眼中的慢，常常是你谨慎和负责的表现。你尊重事实和深度，也愿意为真理多等一会儿；当你把洞察转化为清晰表达，你的安静会成为团队最稳的定海神针。", "talent": "隐藏天赋是模式识别：你能从杂乱数据和经历中看出结构，预测风险，提出别人忽略的关键问题。适合研究、分析和长期规划。", "strengths": "优势是逻辑清晰、专注、可靠、判断独立。你做事有条理，能在混乱中保持冷静，也愿意把事情做到准确。", "weaknesses": "弱点是容易过度分析、行动偏慢，表达感受不够直接；有时显得疏离，让亲近的人猜不透。需要给思考设截止时间，也练习说出在意。", "love": "感情里你慢热而专一，不喜欢浮夸承诺，更看重理解和稳定。你需要独处空间，也希望对方尊重你的节奏。用行动表达爱是你的语言。", "friendship": "友情中你朋友不多但质量高，愿意在关键时刻给出清醒建议。适合与尊重边界、能聊深度话题的人相处。", "work": "适合需要专注和分析的环境，如研究、数据、编程、编辑、财务、学术和策略岗位。安静空间和明确目标能让你发挥最佳水平。", "growth": "成长建议：用“先完成60分版本”打破完美主义；每周主动表达一次感受。思考是你的翅膀，行动会带你飞得更远。"}, {"id": "lion", "name": "狮子", "title": "天生领航者", "color": "#e8a81c", "soft": "#fff0c9", "emoji": "🦁", "tag": "自信、果断、气场十足", "traits": "你像草原上的狮子，自带气场，目标感强。遇到局面你本能地想站出来定方向、做决定、承担结果。你喜欢被看见、被认可，也享受带领大家把事情做成的成就感。你说话直接，行动果断，不太能忍受拖延和含糊。你的自信能感染团队，但也需要学会倾听不同的声音。真正的王者不只会冲锋，也懂得守护和收敛锋芒。你渴望把事情做成，也愿意为伙伴遮风挡雨；当你学会倾听和授权，你的领导力会从个人光芒变成整个团队的火焰。", "talent": "隐藏天赋是号召力：你能把分散的人和资源凝聚成一股劲，在关键时刻给出清晰方向。适合带项目、做决策和开拓局面。", "strengths": "优势是领导力、执行力、抗压能力和责任感。你敢担事，遇到困难不轻易退缩，能给周围人安全感。", "weaknesses": "弱点是容易强势、急躁，听不进反对意见；自尊心强时不愿示弱。需要练习授权和复盘，承认错误不会削弱你的权威。", "love": "感情里你热烈而保护欲强，喜欢明确的关系和共同目标。你愿意付出，也希望被崇拜和理解。少一点控制、多一点商量，会更长久。", "friendship": "友情中你是大哥大姐型人物，朋友有事你第一个站出来。适合与坦诚、有主见的人相处，彼此尊重又能互相提醒。", "work": "适合有挑战和晋升空间的环境，如管理、销售、创业、项目统筹、体育和舞台相关工作。给你舞台和目标，你会全力以赴。", "growth": "成长建议：做决定前先听完三个人意见；把功劳分给团队。你的力量加上柔软，会成为更成熟的领导力。"}, {"id": "koala", "name": "考拉", "title": "治愈慢生活家", "color": "#7dbb8a", "soft": "#e4f4e7", "emoji": "🐨", "tag": "温和、松弛、治愈人心", "traits": "你像抱着桉树叶的考拉，节奏慢而稳，身上有让人放松的气息。你不喜欢争抢和高压，更看重舒服、稳定和内心的安宁。你对美好小事敏感：一杯热饮、午后阳光、熟悉的音乐都能让你恢复能量。你做事不急不躁，一旦认定方向会慢慢坚持。你的温和不是没有主见，而是选择用柔软的方式对待世界。你懂得生活不必时时冲刺，休息也是前进的一部分；当你温和而坚定地行动，你的松弛感会成为治愈他人的力量。", "talent": "隐藏天赋是情绪疗愈力：你能让紧张的人慢下来，也擅长营造舒适空间。适合照护、创作和需要耐心的长期工作。", "strengths": "优势是耐心、包容、稳定、审美细腻。你不容易被外界节奏带跑，能把日子过得有质感，也给身边人安全感。", "weaknesses": "弱点是容易拖延、回避冲突，面对变化时启动慢；有时把“佛系”当借口，错过机会。需要温和但坚定地推进重要事项。", "love": "感情里你需要安稳、亲近和日常陪伴，不喜欢拉扯和忽冷忽热。你表达爱意细水长流，适合与情绪稳定、尊重节奏的人在一起。", "friendship": "友情中你是治愈系朋友，不评判、好相处。适合与真诚安静的人相处，热闹可以有，但也要留恢复时间。", "work": "适合节奏可控、氛围友好的环境，如设计、手作、园艺、图书馆、照护、内容创作和远程工作。稳定作息能让你状态最佳。", "growth": "成长建议：把大任务拆成每天15分钟的小步；重要事情提前启动。慢不是停滞，持续前进的慢很有力量。"}, {"id": "ant", "name": "蚂蚁", "title": "坚韧建设者", "color": "#c95d4e", "soft": "#fde7e1", "emoji": "🐜", "tag": "勤奋、协作、脚踏实地", "traits": "你像勤劳的蚂蚁，相信一点一滴的积累。面对目标你不靠运气，而是拆步骤、排计划、每天推进。你重视规则、责任和团队协作，答应的事会尽量做到。你的成就感来自把事情一件件完成、把生活打理得井井有条。你可能不爱出风头，但团队里少了你，事情就容易散。你的坚韧在长期主义里特别耀眼。你相信平凡日子里的坚持最动人，也愿意为共同目标默默付出；当你给自己留出喘息空间，你的可靠会更加长久。", "talent": "隐藏天赋是系统化执行：你能把宏大目标变成清单、流程和习惯，让复杂项目稳步落地。适合运营、工程和组织协调。", "strengths": "优势是自律、可靠、耐心、协作意识强。你抗挫力不错，愿意做基础工作，也能长期坚持别人放弃的事。", "weaknesses": "弱点是容易过度劳累、不懂拒绝，变化来临时不够灵活；有时只顾埋头做，忘了抬头看方向。需要休息和优先级管理。", "love": "感情里你踏实专一，用行动和照顾表达爱。你看重共同规划和稳定生活。记得也表达浪漫和感受，别只做事不说话。", "friendship": "友情中你是靠谱担当，朋友需要帮忙你常在场。适合与守信、互相扶持的人相处，也要学会接受别人的帮助。", "work": "适合流程清晰、重视协作的环境，如运营、工程、行政、财务、生产、项目执行。明确分工和反馈能让你越做越稳。", "growth": "成长建议：每周留半天不安排任务；学会说“这周排满了”。休息不是偷懒，是为了走得更远。"}, {"id": "swan", "name": "天鹅", "title": "优雅理想家", "color": "#e58bb5", "soft": "#fdeaf4", "emoji": "🦢", "tag": "优雅、浪漫、追求美好", "traits": "你像湖面上的天鹅，外表优雅从容，内心有强烈的理想和审美。你对美、仪式感和精神契合很敏感，不愿意将就粗糙的生活和关系。你表达含蓄，却有自己的坚持；看起来温柔，骨子里其实很倔。你喜欢把事情做得漂亮，也希望被真正理解。你的世界需要诗意、秩序和一点浪漫，现实再忙也不能磨掉心里的光。你对美好有近乎执着的追求，也愿意为理想慢慢打磨；当你把敏感转化为作品，你的优雅会拥有真实而坚定的力量。", "talent": "隐藏天赋是审美与氛围塑造：你能把普通场景变得有质感，把情绪表达成作品。适合艺术、品牌和体验设计。", "strengths": "优势是审美佳、细腻、专注、气质独特。你对品质有要求，能在细节上打磨出高级感，也容易给人留下深刻印象。", "weaknesses": "弱点是容易理想化、敏感，现实与期待落差时会失落；有时把感受藏起来，显得高冷。需要练习直接沟通和接受不完美。", "love": "感情里你向往灵魂契合和专一浪漫，重视细节与尊重。你不喜欢敷衍和粗鲁。找到能欣赏你的敏感、又脚踏实地的人，会很幸福。", "friendship": "友情中你重质不重量，喜欢深度交流和共同审美。适合与温柔、有教养、能理解你内心世界的人相处。", "work": "适合重视美感和品质的环境，如设计、时尚、文艺、品牌、婚礼、酒店、教育和内容创作。被尊重的创作空间很重要。", "growth": "成长建议：把理想拆成可执行的步骤；失落时说出来而不是独自消化。优雅加上行动力，会让你梦想落地。"}, {"id": "wolf", "name": "狼", "title": "孤勇守护者", "color": "#6b7f9e", "soft": "#e6ecf5", "emoji": "🐺", "tag": "独立、忠诚、直觉敏锐", "traits": "你像月夜里的狼，独立、警觉、忠诚。你不轻易融入人群，也不喜欢被束缚；但一旦认定的伙伴和目标，你会全力守护。你的直觉敏锐，能察觉危险和虚伪，行动时果断而专注。你享受独处和自由，也在关键时刻有很强的担当。别人觉得你冷，其实你只是把热情留给值得的人。你的力量来自内心的野性和原则。你守着自己的原则和领地，也对认定的人毫无保留；当你学会表达柔软，你的忠诚和勇气会让伙伴无比安心。", "talent": "隐藏天赋是危机直觉与忠诚守护：你能在复杂局面中迅速判断可信的人和方向，适合攻坚、探索和保护型角色。", "strengths": "优势是独立、坚韧、专注、重承诺。你不随波逐流，能在压力下保持清醒，也愿意为团队承担风险。", "weaknesses": "弱点是防备心强、不易求助，情绪压抑时容易爆发或疏远。需要练习信任和表达脆弱，独行太久也会累。", "love": "感情里你慢热但极忠诚，认定后保护欲强。你需要自由空间，也需要对方的真诚。少一点猜疑、多一点确认，会让关系更稳。", "friendship": "友情中你圈子小而铁，朋友有难你会站出来。适合与坦荡、守信、不控制你的人相处。", "work": "适合自主性高、目标明确的环境，如技术攻坚、户外、安保、创业、自由职业和研究。给你信任和空间，你会交出硬成果。", "growth": "成长建议：学会在需要时开口求助；把感受说给信任的人听。真正的强大，也包括柔软和连接。"}], "questions": [{"scene": "周末突然空出一整天，你最想怎么过？", "options": [{"text": "去探索没去过的小巷和新店，边走边发现惊喜", "animal": "fox"}, {"text": "约朋友野餐聊天，热闹才有周末感", "animal": "dolphin"}, {"text": "带头规划一条充实路线，把想做的都安排上", "animal": "lion"}, {"text": "找个安静湖边发呆拍照，享受优雅慢时光", "animal": "swan"}]}, {"scene": "小组作业没人推进时，你通常会？", "options": [{"text": "先和大家聊聊，鼓励每个人说说想法", "animal": "dolphin"}, {"text": "默默分析题目结构，先理出框架", "animal": "owl"}, {"text": "把任务拆成小块，主动认领并督促进度", "animal": "koala"}, {"text": "先观察谁靠谱，再决定自己投入多少", "animal": "wolf"}]}, {"scene": "收到一份意外礼物，你第一反应是？", "options": [{"text": "好奇研究它怎么用、有什么隐藏玩法", "animal": "owl"}, {"text": "感动得想立刻分享喜悦并回赠心意", "animal": "lion"}, {"text": "先放着慢慢欣赏，舍不得一下用完", "animal": "ant"}, {"text": "想想送礼人的用意，记住这份情义", "animal": "fox"}]}, {"scene": "面对一个棘手难题，你的打法是？", "options": [{"text": "站出来拍板，先定方向再边做边调", "animal": "lion"}, {"text": "找个舒服节奏慢慢磨，不把自己逼太紧", "animal": "koala"}, {"text": "列清单一步步攻克，积少成多", "animal": "swan"}, {"text": "凭直觉选一条路，专注走到底", "animal": "dolphin"}]}, {"scene": "朋友情绪低落来找你，你会？", "options": [{"text": "陪他慢慢待着，不急着讲道理", "animal": "koala"}, {"text": "认真帮他分析原因，给出理性建议", "animal": "ant"}, {"text": "带他出去走走，用行动把状态拉回来", "animal": "wolf"}, {"text": "先听他说完，用玩笑和陪伴逗他开心", "animal": "owl"}]}, {"scene": "选择一份新工作，你最看重？", "options": [{"text": "能不能发挥创意、尝试新方法", "animal": "ant"}, {"text": "团队氛围好不好、能不能一起成长", "animal": "swan"}, {"text": "有没有舞台和晋升空间，能被看见", "animal": "fox"}, {"text": "工作环境是否舒适、节奏是否可持续", "animal": "lion"}]}, {"scene": "旅行做攻略时，你更像？", "options": [{"text": "只定大方向，路上随机应变最有趣", "animal": "swan"}, {"text": "查好资料做足功课，避免踩坑", "animal": "wolf"}, {"text": "把行程排满打卡点，高效玩遍", "animal": "dolphin"}, {"text": "选风景美的地方，慢慢感受氛围", "animal": "koala"}]}, {"scene": "在派对上，你通常是？", "options": [{"text": "和不同的人聊天，把气氛带热", "animal": "wolf"}, {"text": "找个角落和一两个人深聊", "animal": "fox"}, {"text": "成为焦点，组织游戏带动全场", "animal": "owl"}, {"text": "观察人群，找到同频的人再靠近", "animal": "ant"}]}, {"scene": "计划被打乱时，你会？", "options": [{"text": "马上想替代方案，变化也是机会", "animal": "fox"}, {"text": "先安抚大家情绪，再一起商量", "animal": "dolphin"}, {"text": "重新排优先级，把损失降到最低", "animal": "lion"}, {"text": "有点失落，但努力保持体面和从容", "animal": "swan"}]}, {"scene": "学习新技能时，你喜欢？", "options": [{"text": "先玩起来，在试错中摸索窍门", "animal": "dolphin"}, {"text": "看系统教程，理解原理再动手", "animal": "owl"}, {"text": "每天固定练习，靠坚持积累", "animal": "koala"}, {"text": "找个安静地方，按自己的节奏慢慢来", "animal": "wolf"}]}, {"scene": "团队意见不一致时，你倾向？", "options": [{"text": "提出折中创意，让大家都试试新解法", "animal": "owl"}, {"text": "倾听各方感受，寻找共识", "animal": "lion"}, {"text": "明确目标后快速决策，避免内耗", "animal": "ant"}, {"text": "坚持自己判断的底线，不轻易妥协", "animal": "fox"}]}, {"scene": "你的房间或桌面通常是？", "options": [{"text": "有点乱但每样东西都知道在哪", "animal": "lion"}, {"text": "温馨舒适，摆满喜欢的小物件", "animal": "koala"}, {"text": "整洁有序，分类清楚方便取用", "animal": "swan"}, {"text": "简约有格调，讲究美感和留白", "animal": "dolphin"}]}, {"scene": "看到一则热点新闻，你会？", "options": [{"text": "先核实来源和数据，再下结论", "animal": "koala"}, {"text": "关心对普通人有什么影响", "animal": "ant"}, {"text": "想想背后有没有机会或风险", "animal": "wolf"}, {"text": "保持距离观察，不被情绪裹挟", "animal": "owl"}]}, {"scene": "朋友约你参加陌生聚会，你？", "options": [{"text": "好奇想去看看，说不定有新朋友", "animal": "ant"}, {"text": "只要有熟人在就愿意去热闹一下", "animal": "swan"}, {"text": "看能不能认识有用的人、拓展圈子", "animal": "fox"}, {"text": "不太想去，更喜欢小范围聚会", "animal": "lion"}]}, {"scene": "完成一个大项目后，你想？", "options": [{"text": "庆祝一下，顺便复盘下次怎么更巧", "animal": "swan"}, {"text": "和团队一起聚餐，感谢每个人的付出", "animal": "wolf"}, {"text": "立刻规划下一个目标，乘胜追击", "animal": "dolphin"}, {"text": "好好休息几天，恢复能量再说", "animal": "koala"}]}, {"scene": "你更欣赏哪种生活状态？", "options": [{"text": "自由探索，永远有新鲜感", "animal": "wolf"}, {"text": "身边有爱的人，热闹又温暖", "animal": "fox"}, {"text": "有成就有地位，被人尊重", "animal": "owl"}, {"text": "安稳舒适，岁月静好", "animal": "ant"}]}, {"scene": "遇到不公平的事，你会？", "options": [{"text": "冷静收集证据，理性维权", "animal": "fox"}, {"text": "站出来发声，保护弱者", "animal": "dolphin"}, {"text": "默默记下，找合适时机解决", "animal": "lion"}, {"text": "先评估风险，再决定是否出手", "animal": "swan"}]}, {"scene": "选电影时你偏爱？", "options": [{"text": "悬疑反转多、烧脑的", "animal": "dolphin"}, {"text": "温暖治愈、讲友情爱情的", "animal": "owl"}, {"text": "英雄史诗、热血燃的", "animal": "koala"}, {"text": "画面唯美、意境深远的", "animal": "wolf"}]}, {"scene": "你的消费习惯更像？", "options": [{"text": "为新鲜体验花钱，不爱重复", "animal": "owl"}, {"text": "愿意为朋友和分享买单", "animal": "lion"}, {"text": "为品质和形象投资，不将就", "animal": "ant"}, {"text": "精打细算，实用耐用优先", "animal": "fox"}]}, {"scene": "深夜睡不着时，你常在想？", "options": [{"text": "复盘今天的细节，推演明天", "animal": "lion"}, {"text": "想念重要的人，想聊聊天", "animal": "koala"}, {"text": "规划未来目标，越想越兴奋", "animal": "swan"}, {"text": "放空听音乐，让思绪慢慢飘", "animal": "dolphin"}]}, {"scene": "被误解时，你通常？", "options": [{"text": "用幽默化解，再慢慢解释", "animal": "koala"}, {"text": "找机会好好沟通，说清感受", "animal": "ant"}, {"text": "直接澄清，不喜欢被冤枉", "animal": "wolf"}, {"text": "懒得解释，懂的人自然懂", "animal": "owl"}]}, {"scene": "你理想中的假期是？", "options": [{"text": "去海边和朋友疯玩，充满笑声", "animal": "ant"}, {"text": "独自去山里或书店，沉浸思考", "animal": "swan"}, {"text": "慢慢睡到自然醒，吃好吃的", "animal": "fox"}, {"text": "去小众目的地探险，走没人走的路", "animal": "lion"}]}, {"scene": "做决定时你更依赖？", "options": [{"text": "直觉和经验，感觉对就行动", "animal": "swan"}, {"text": "逻辑分析，列利弊表", "animal": "wolf"}, {"text": "大家的感受和共识", "animal": "dolphin"}, {"text": "内心真正想要的，不将就", "animal": "koala"}]}, {"scene": "如果人生是一场旅程，你希望？", "options": [{"text": "看遍风景，故事越精彩越好", "animal": "wolf"}, {"text": "和重要的人一起走，互相陪伴", "animal": "fox"}, {"text": "登上高峰，留下自己的名字", "animal": "owl"}, {"text": "守住初心和伙伴，自由而忠诚", "animal": "ant"}]}]};/*DATA_END*/
+const $=s=>document.querySelector(s), app=$('#app');
+const A=id=>DATA.animals.find(a=>a.id===id);
+let state=load('soul_progress',{answers:[],idx:0});
+let history=load('soul_history',[]);
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}
+function save(){localStorage.setItem('soul_progress',JSON.stringify(state))}
+function computeScores(answers){const s={};DATA.animals.forEach(a=>s[a.id]=0);answers.forEach((ai,qi)=>{if(ai!=null&&DATA.questions[qi])s[DATA.questions[qi].options[ai].animal]++});return s}
+function topAnimals(scores){const m=Math.max(...Object.values(scores));return DATA.animals.filter(a=>scores[a.id]===m)}
+function animalSVG(a,size=190){
+ const ear={fox:'<path d="M25 48 L38 8 L58 38 Z" fill="'+a.color+'"/><path d="M95 48 L82 8 L62 38 Z" fill="'+a.color+'"/>',
+ dolphin:'<path d="M60 12 Q78 2 84 20 Q70 24 60 12" fill="'+a.color+'"/>',
+ owl:'<path d="M28 34 L36 12 L50 28 ZM92 34 L84 12 L70 28 Z" fill="'+a.color+'"/>',
+ lion:'<circle cx="60" cy="62" r="52" fill="#c97b2d"/><circle cx="60" cy="62" r="44" fill="#e8a81c"/>',
+ koala:'<circle cx="22" cy="52" r="20" fill="#9db8a4"/><circle cx="98" cy="52" r="20" fill="#9db8a4"/>',
+ ant:'<path d="M45 30 Q35 8 22 8M75 30 Q85 8 98 8" stroke="'+a.color+'" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="22" cy="8" r="6" fill="'+a.color+'"/><circle cx="98" cy="8" r="6" fill="'+a.color+'"/>',
+ swan:'<path d="M82 38 Q102 18 92 6 Q108 22 94 44" fill="#fff" stroke="'+a.color+'" stroke-width="4"/>',
+ wolf:'<path d="M28 44 L36 10 L54 34 ZM92 44 L84 10 L66 34 Z" fill="'+a.color+'"/>'}[a.id]||'';
+ const face=a.id==='swan'?'#ffffff':a.soft;
+ const nose=a.id==='koala'?'<ellipse cx="60" cy="70" rx="11" ry="15" fill="#5b6b60"/>':a.id==='dolphin'?'<path d="M42 82 Q60 96 78 82" stroke="#247aa3" stroke-width="5" fill="none" stroke-linecap="round"/>':'<ellipse cx="60" cy="76" rx="8" ry="6" fill="#8a5a44"/><path d="M60 82 Q60 90 50 90M60 90 Q70 90 70 82" stroke="#8a5a44" stroke-width="3" fill="none" stroke-linecap="round"/>';
+ const eyes=a.id==='owl'?'<circle cx="42" cy="58" r="14" fill="#fff"/><circle cx="78" cy="58" r="14" fill="#fff"/><circle cx="42" cy="58" r="6" fill="#3a2f28"/><circle cx="78" cy="58" r="6" fill="#3a2f28"/>':'<circle cx="42" cy="60" r="6" fill="#3a2f28"/><circle cx="78" cy="60" r="6" fill="#3a2f28"/><circle cx="44" cy="58" r="2" fill="#fff"/><circle cx="80" cy="58" r="2" fill="#fff"/>';
+ return `<svg viewBox="0 0 120 120" role="img" aria-label="${a.name}插画">${ear}<circle cx="60" cy="64" r="42" fill="${face}" stroke="${a.color}" stroke-width="4"/><circle cx="32" cy="76" r="8" fill="#ffb6c1" opacity=".65"/><circle cx="88" cy="76" r="8" fill="#ffb6c1" opacity=".65"/>${eyes}${nose}</svg>`;
+}
+function home(){
+ const done=state.answers.filter(x=>x!=null).length;
+ app.innerHTML=`<section class="card center"><p style="font-size:18px;line-height:1.8">如果灵魂有形状，它会是哪种动物？<br>凭第一直觉答完24题，生成专属人格报告与雷达图。</p>
+ <div class="row" style="justify-content:center">${done>0&&done<24?`<button class="btn" onclick="quiz()">继续答题（已答${done}/24）</button><button class="btn ghost" onclick="restart()">重新开始</button>`:`<button class="btn" onclick="restart()">开始测评</button>`}
+ ${history.length?`<button class="btn ghost" onclick="showHistory()">历史记录（${history.length}）</button>`:''}</div></section>
+ <section class="card"><h2>八种灵魂动物</h2><div class="grid">${DATA.animals.map(a=>`<div class="animal" style="background:${a.soft}">${animalSVG(a)}<br><b>${a.name}</b><div class="tag">${a.title}<br>${a.tag}</div></div>`).join('')}</div></section>`;
+}
+function restart(){state={answers:[],idx:0};save();quiz()}
+function quiz(){
+ const i=Math.min(state.idx,23),q=DATA.questions[i],done=state.answers.filter(x=>x!=null).length;
+ app.innerHTML=`<section class="card"><div class="row" style="margin:0"><span>第 ${i+1} / 24 题</span><span class="muted">已答 ${done} 题</span></div>
+ <div class="progress" style="margin-top:12px"><div class="bar" style="width:${done/24*100}%"></div></div>
+ <div class="q">${q.scene}</div>
+ ${q.options.map((o,oi)=>`<button class="opt ${state.answers[i]===oi?'sel':''}" onclick="choose(${oi})">${'ABCD'[oi]}. ${o.text}</button>`).join('')}
+ <div class="row"><button class="btn ghost" ${i===0?'disabled':''} onclick="go(${i-1})">← 上一题</button>
+ ${i<23?`<button class="btn" ${state.answers[i]==null?'disabled':''} onclick="go(${i+1})">下一题 →</button>`:`<button class="btn" ${done<24?'disabled':''} onclick="finish()">生成报告 ✨</button>`}</div>
+ <p class="muted">进度会自动保存，刷新页面后可继续答题。</p></section>`;
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(oi){state.answers[state.idx]=oi;save();quiz();setTimeout(()=>{if(state.idx<23){state.idx++;save();quiz()}},260)}
+function go(i){state.idx=i;save();quiz()}
+function finish(){
+ const scores=computeScores(state.answers),tops=topAnimals(scores);
+ const rec={date:new Date().toISOString(),scores,top:tops.map(a=>a.id)};
+ history.unshift(rec);history=history.slice(0,30);localStorage.setItem('soul_history',JSON.stringify(history));
+ localStorage.removeItem('soul_progress');state={answers:[],idx:0};
+ result(rec);
+}
+function radar(scores){
+ const cx=160,cy=150,R=105,pts=[],grid=[];
+ for(let ring=1;ring<=4;ring++){let p=[];DATA.animals.forEach((a,i)=>{const t=-Math.PI/2+i*Math.PI/4;p.push((cx+Math.cos(t)*R*ring/4)+','+(cy+Math.sin(t)*R*ring/4))});grid.push(`<polygon points="${p.join(' ')}" fill="none" stroke="#e8d8c4"/>`)}
+ DATA.animals.forEach((a,i)=>{const t=-Math.PI/2+i*Math.PI/4,v=scores[a.id]/12;pts.push((cx+Math.cos(t)*R*v)+','+(cy+Math.sin(t)*R*v))});
+ const labels=DATA.animals.map((a,i)=>{const t=-Math.PI/2+i*Math.PI/4;return `<text x="${cx+Math.cos(t)*(R+24)}" y="${cy+Math.sin(t)*(R+18)+5}" text-anchor="middle" font-size="14" fill="#6b5847">${a.name} ${Math.round(scores[a.id]/12*100)}%</text>`}).join('');
+ return `<svg viewBox="0 0 320 300" style="width:min(430px,100%)">${grid.join('')}<polygon points="${pts.join(' ')}" fill="rgba(232,135,154,.35)" stroke="#e8879a" stroke-width="3"/>${labels}</svg>`;
+}
+function reportHTML(a,scores){
+ const sec=(t,k)=>`<h3>${t}</h3><p>${a[k]}</p>`;
+ return `<section class="card"><div class="hero"><div style="background:${a.soft};border-radius:28px;padding:14px">${animalSVG(a)}</div>
+ <div><div class="muted">你的动物人格</div><h2 style="font-size:36px;color:${a.color}">${a.name} · ${a.title}</h2><p><b>${a.tag}</b></p><p>匹配度 ${Math.round(scores[a.id]/12*100)}%（${scores[a.id]}/12分）</p></div></div>
+ ${sec('性格特点','traits')}${sec('隐藏天赋','talent')}${sec('优势','strengths')}${sec('弱点','weaknesses')}${sec('感情观','love')}${sec('友情观','friendship')}${sec('适合的工作环境','work')}${sec('成长建议','growth')}</section>`;
+}
+let currentRec=null;
+function result(rec){
+ currentRec=rec;const scores=rec.scores,tops=rec.top.map(A);
+ const tie=tops.length>1?`<section class="card center"><h2>${tops.length===2?'双重':'多重'}人格：${tops.map(a=>a.name).join(' × ')}</h2><p>最高分并列，说明你同时拥有${tops.map(a=>a.name).join('与')}的特质，以下逐一为你解读。</p></section>`:'';
+ app.innerHTML=tie+tops.map(a=>reportHTML(a,scores)).join('')+
+ `<section class="card center"><h2>八维灵魂雷达图</h2>${radar(scores)}
+ <div style="text-align:left;max-width:560px;margin:0 auto">${DATA.animals.map(a=>`<div class="score"><span class="nm">${a.name}</span><div class="track"><div class="fill" style="width:${scores[a.id]/12*100}%;background:${a.color}"></div></div><b>${Math.round(scores[a.id]/12*100)}%</b></div>`).join('')}</div>
+ <div class="row" style="justify-content:center"><button class="btn" onclick="poster()">生成高清分享海报</button><button class="btn ghost" onclick="restart()">重新测试</button><button class="btn ghost" onclick="home()">返回首页</button></div></section>`;
+ window.scrollTo({top:0});
+}
+function showHistory(){
+ app.innerHTML=`<section class="card"><h2>历史记录</h2>${history.length?history.map((r,i)=>`<div class="hist" onclick="result(history[${i}])"><b>${r.top.map(id=>A(id).name).join(' × ')}</b> · ${r.top.map(id=>A(id).title).join(' / ')}<br><span class="muted">${new Date(r.date).toLocaleString('zh-CN')}</span></div>`).join(''):'<p>暂无记录</p>'}
+ <div class="row"><button class="btn ghost" onclick="home()">返回首页</button>${history.length?'<button class="btn ghost" onclick="clearHistory()">清空历史</button>':''}</div></section>`;
+}
+function clearHistory(){history=[];localStorage.removeItem('soul_history');showHistory()}
+function poster(){
+ const rec=currentRec,tops=rec.top.map(A),c=document.createElement('canvas');c.width=1080;c.height=1440;const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,1080,1440);g.addColorStop(0,'#fff8ec');g.addColorStop(.55,tops[0].soft);g.addColorStop(1,'#eaf6ee');x.fillStyle=g;x.fillRect(0,0,1080,1440);
+ x.fillStyle='#8a7a68';x.font='36px sans-serif';x.textAlign='center';x.fillText('灵 魂 图 鉴',540,110);
+ x.font='300px sans-serif';x.fillText(tops[0].emoji,540,500);
+ x.fillStyle=tops[0].color;x.font='bold 92px sans-serif';x.fillText(tops.map(a=>a.name).join(' × '),540,640);
+ x.fillStyle='#4a3f35';x.font='bold 48px sans-serif';x.fillText(tops.map(a=>a.title).join(' / '),540,725);
+ x.font='36px sans-serif';x.fillStyle='#8a7a68';x.fillText(tops[0].tag,540,795);
+ let y=900;DATA.animals.forEach(a=>{x.textAlign='left';x.fillStyle='#4a3f35';x.font='34px sans-serif';x.fillText(a.name,150,y);x.fillStyle='#f3e4d2';x.beginPath();x.roundRect(280,y-30,560,30,15);x.fill();x.fillStyle=a.color;x.beginPath();x.roundRect(280,y-30,560*rec.scores[a.id]/12,30,15);x.fill();x.fillStyle='#4a3f35';x.fillText(Math.round(rec.scores[a.id]/12*100)+'%',865,y);y+=58});
+ x.textAlign='center';x.fillStyle='#97856f';x.font='30px sans-serif';x.fillText('娱乐与自我探索 · '+new Date(rec.date).toLocaleDateString('zh-CN'),540,1400);
+ const a=document.createElement('a');a.download='灵魂图鉴-'+tops.map(t=>t.name).join('-')+'.png';a.href=c.toDataURL('image/png');a.click();
+}
+window.__SOUL__={DATA,computeScores,topAnimals};
+home();
+</script></body></html>
